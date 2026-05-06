@@ -1,35 +1,64 @@
 {
   "name": "gamelibio",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Async TypeScript APIs for local Steam library data.",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "homepage": "https://github.com/DaniGuardiola/gamelibio#readme",
+  "bugs": {
+    "url": "https://github.com/DaniGuardiola/gamelibio/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Dani Guardiola",
+    "email": "github.contact@alias.dio.la",
+    "url": "https://dio.la/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/DaniGuardiola/gamelibio.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
+    "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "default": "./dist/index.js"
     },
     "./steam": {
       "types": "./dist/steam.d.ts",
-      "import": "./dist/steam.js"
+      "default": "./dist/steam.js"
     }
   },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "type": "module",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "bun build src/index.ts src/steam.ts --outdir dist --target bun --format esm && tsc -p tsconfig.build.json",
+    "build": "bun run clean && bun build src/index.ts src/steam.ts --outdir dist --target bun --format esm && tsc -p tsconfig.build.json",
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
     "docs:api": "typedoc",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt . --check",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "release": "bun run build && npm publish --access public",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@tsconfig/strictest": "^2.0.8",
     "@types/bun": "latest",
+    "bun-types": "^1.3.13",
+    "oxfmt": "^0.48.0",
+    "oxlint": "^1.63.0",
+    "oxlint-tsgolint": "^0.22.1",
     "typedoc": "^0.28.19",
     "typedoc-plugin-markdown": "^4.11.0",
-    "typescript": "^5.9.3"
-  }
+    "typescript": "^6.0.3"
+  },
+  "packageManager": "bun@1.3.13"
 }

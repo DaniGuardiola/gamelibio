@@ -16,14 +16,20 @@ import type {
 } from "./types";
 
 /** Read non-Steam shortcuts for a user. Missing shortcuts files return an empty list. */
-export async function readShortcuts(rootPath: string, userId: SteamUserId): Promise<SteamShortcut[]> {
+export async function readShortcuts(
+  rootPath: string,
+  userId: SteamUserId,
+): Promise<SteamShortcut[]> {
   const shortcutsPath = getShortcutsPath(rootPath, userId);
   if (!(await pathExists(shortcutsPath))) return [];
   return parseShortcutsBuffer(await readFile(shortcutsPath));
 }
 
 /** Read the raw parsed shortcuts.vdf object for advanced callers. */
-export async function readRawShortcuts(rootPath: string, userId: SteamUserId): Promise<BinaryVdfObject> {
+export async function readRawShortcuts(
+  rootPath: string,
+  userId: SteamUserId,
+): Promise<BinaryVdfObject> {
   const shortcutsPath = getShortcutsPath(rootPath, userId);
   if (!(await pathExists(shortcutsPath))) return { shortcuts: {} };
   return parseBinaryVdf(await readFile(shortcutsPath));
@@ -83,13 +89,19 @@ export async function writeShortcuts(
 ): Promise<WriteResult> {
   const shortcutsPath = getShortcutsPath(rootPath, userId);
   if (options.guardSteamProcess !== false) await assertSteamClosed();
-  const backupPath = options.backup === false || !(await pathExists(shortcutsPath)) ? undefined : await createTimestampedBackup(shortcutsPath);
+  const backupPath =
+    options.backup === false || !(await pathExists(shortcutsPath))
+      ? undefined
+      : await createTimestampedBackup(shortcutsPath);
   await writeBinaryFileAtomic(shortcutsPath, stringifyShortcuts(shortcuts));
   return { path: shortcutsPath, backupPath };
 }
 
 /** Create a shortcut in memory. */
-export function createShortcut(shortcuts: SteamShortcut[], input: CreateShortcutInput): SteamShortcut[] {
+export function createShortcut(
+  shortcuts: SteamShortcut[],
+  input: CreateShortcutInput,
+): SteamShortcut[] {
   const appId = input.appId ?? createShortcutAppId(input.exe, input.appName);
   if (shortcuts.some((shortcut) => shortcut.appId === appId)) {
     throw new SteamDataParseError(`Shortcut already exists: ${appId}`);
@@ -98,7 +110,11 @@ export function createShortcut(shortcuts: SteamShortcut[], input: CreateShortcut
 }
 
 /** Update a shortcut in memory by app id. */
-export function updateShortcut(shortcuts: SteamShortcut[], appId: number, patch: UpdateShortcutInput): SteamShortcut[] {
+export function updateShortcut(
+  shortcuts: SteamShortcut[],
+  appId: number,
+  patch: UpdateShortcutInput,
+): SteamShortcut[] {
   let found = false;
   const next = shortcuts.map((shortcut) => {
     if (shortcut.appId !== appId) return shortcut;
@@ -112,7 +128,8 @@ export function updateShortcut(shortcuts: SteamShortcut[], appId: number, patch:
 /** Delete a shortcut in memory by app id. */
 export function deleteShortcut(shortcuts: SteamShortcut[], appId: number): SteamShortcut[] {
   const next = shortcuts.filter((shortcut) => shortcut.appId !== appId);
-  if (next.length === shortcuts.length) throw new SteamDataParseError(`Shortcut not found: ${appId}`);
+  if (next.length === shortcuts.length)
+    throw new SteamDataParseError(`Shortcut not found: ${appId}`);
   return normalizeShortcutIndexes(next);
 }
 
@@ -145,7 +162,11 @@ function shortcutToRaw(shortcut: Omit<SteamShortcut, "raw"> | SteamShortcut): Bi
     ShortcutPath: shortcut.shortcutPath,
     LaunchOptions: shortcut.launchOptions,
     IsHidden: rawBooleanValue(previousRaw, "IsHidden", shortcut.hidden),
-    AllowDesktopConfig: rawBooleanValue(previousRaw, "AllowDesktopConfig", shortcut.allowDesktopConfig),
+    AllowDesktopConfig: rawBooleanValue(
+      previousRaw,
+      "AllowDesktopConfig",
+      shortcut.allowDesktopConfig,
+    ),
     AllowOverlay: rawBooleanValue(previousRaw, "AllowOverlay", shortcut.allowOverlay),
     openvr: rawBooleanValue(previousRaw, "openvr", shortcut.openVr),
     Devkit: rawBooleanValue(previousRaw, "Devkit", shortcut.devkit),
@@ -201,7 +222,11 @@ function shortcutToInput(shortcut: SteamShortcut): CreateShortcutInput {
 }
 
 function normalizeShortcutIndexes(shortcuts: SteamShortcut[]): SteamShortcut[] {
-  return shortcuts.map((shortcut, index) => ({ ...shortcut, index, raw: shortcutToRaw({ ...shortcut, index }) }));
+  return shortcuts.map((shortcut, index) => ({
+    ...shortcut,
+    index,
+    raw: shortcutToRaw({ ...shortcut, index }),
+  }));
 }
 
 function readTags(value: BinaryVdfValue | undefined): string[] {
@@ -245,7 +270,9 @@ function isObject(value: BinaryVdfValue | undefined): value is BinaryVdfObject {
   return typeof value === "object" && value !== null;
 }
 
-function hasRawShortcutData(shortcut: Omit<SteamShortcut, "raw"> | SteamShortcut): shortcut is SteamShortcut {
+function hasRawShortcutData(
+  shortcut: Omit<SteamShortcut, "raw"> | SteamShortcut,
+): shortcut is SteamShortcut {
   return "raw" in shortcut && isObject(shortcut.raw);
 }
 

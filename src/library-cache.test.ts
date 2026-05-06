@@ -64,7 +64,9 @@ describe("library cache", () => {
     await writeFile(appPath, appCacheFixture());
     await writeFile(getAchievementProgressPath(rootPath, userId), progressFixture());
 
-    await expect(readLibraryCacheApp(rootPath, userId, 444444)).resolves.toMatchObject({ appId: 444444 });
+    await expect(readLibraryCacheApp(rootPath, userId, 444444)).resolves.toMatchObject({
+      appId: 444444,
+    });
     await expect(readLibraryCache(rootPath, userId)).resolves.toMatchObject([{ appId: 444444 }]);
     await expect(readAchievementProgress(rootPath, userId)).resolves.toHaveLength(2);
   });
@@ -90,7 +92,8 @@ function appCacheFixture(): string {
               strID: "EXAMPLE_ACHIEVEMENT_1",
               strName: "First step",
               strDescription: "Finish the tutorial.",
-              strImage: "https://shared.steamstatic.com/community_assets/images/apps/444444/image.jpg",
+              strImage:
+                "https://shared.steamstatic.com/community_assets/images/apps/444444/image.jpg",
               bAchieved: true,
               rtUnlocked: 1722222222,
               bHidden: false,

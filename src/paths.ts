@@ -25,7 +25,11 @@ export function getScreenshotsPath(rootPath: string, userId: SteamUserId, appId:
 }
 
 /** Return the screenshot thumbnails directory for one app and user. */
-export function getScreenshotThumbnailsPath(rootPath: string, userId: SteamUserId, appId: number): string {
+export function getScreenshotThumbnailsPath(
+  rootPath: string,
+  userId: SteamUserId,
+  appId: number,
+): string {
   return path.join(getScreenshotsPath(rootPath, userId, appId), "thumbnails");
 }
 
@@ -46,7 +50,13 @@ export function getGameRecordingVideosPath(rootPath: string, userId: SteamUserId
 
 /** Return the modern collection cloudstorage file path for a user. */
 export function getCollectionsPath(rootPath: string, userId: SteamUserId): string {
-  return path.join(getUserDataPath(rootPath), userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+  return path.join(
+    getUserDataPath(rootPath),
+    userId,
+    "config",
+    "cloudstorage",
+    "cloud-storage-namespace-1.json",
+  );
 }
 
 /** Return the non-Steam shortcuts.vdf path for a user. */
@@ -60,7 +70,11 @@ export function getLibraryCachePath(rootPath: string, userId: SteamUserId): stri
 }
 
 /** Return the per-app Steam library cache JSON path for a user. */
-export function getLibraryCacheAppPath(rootPath: string, userId: SteamUserId, appId: number): string {
+export function getLibraryCacheAppPath(
+  rootPath: string,
+  userId: SteamUserId,
+  appId: number,
+): string {
   return path.join(getLibraryCachePath(rootPath, userId), `${appId}.json`);
 }
 
@@ -91,7 +105,10 @@ export async function listSteamUserIds(rootPath: string): Promise<SteamUserId[]>
 }
 
 /** Resolve a user id, or throw when no single safe default exists. */
-export async function resolveSteamUserId(rootPath: string, userId?: SteamUserId): Promise<SteamUserId> {
+export async function resolveSteamUserId(
+  rootPath: string,
+  userId?: SteamUserId,
+): Promise<SteamUserId> {
   if (userId) return userId;
 
   const userDataPath = getUserDataPath(rootPath);

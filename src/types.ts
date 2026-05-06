@@ -70,7 +70,9 @@ export interface SteamRawCollectionEntry {
 }
 
 /** Raw collection namespace JSON shape used by modern Steam clients. */
-export type SteamCloudStorageNamespace = Array<[string, SteamRawCollectionEntry | Record<string, unknown>]>;
+export type SteamCloudStorageNamespace = Array<
+  [string, SteamRawCollectionEntry | Record<string, unknown>]
+>;
 
 /** One configured Steam library folder. */
 export interface SteamLibraryFolder {
@@ -84,7 +86,9 @@ export interface SteamLibraryFolder {
   raw: VdfObject;
 }
 
-export type SteamLibraryCacheNamespace = Array<[string, SteamLibraryCacheSection | Record<string, unknown>]>;
+export type SteamLibraryCacheNamespace = Array<
+  [string, SteamLibraryCacheSection | Record<string, unknown>]
+>;
 
 export interface SteamLibraryCacheSection {
   version?: number;

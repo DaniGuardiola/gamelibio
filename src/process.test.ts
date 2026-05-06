@@ -9,6 +9,8 @@ describe("Steam process detection", () => {
 
   test("detects Steam in tasklist output", () => {
     expect(tasklistOutputHasSteam('"steam.exe","1234","Console","1","100 K"\r\n')).toBe(true);
-    expect(tasklistOutputHasSteam('"steamwebhelper.exe","1234","Console","1","100 K"\r\n')).toBe(false);
+    expect(tasklistOutputHasSteam('"steamwebhelper.exe","1234","Console","1","100 K"\r\n')).toBe(
+      false,
+    );
   });
 });

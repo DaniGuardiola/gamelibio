@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / BackupPruneOptions
 
@@ -14,7 +14,7 @@ Backup retention options.
 
 > `optional` **keepLatest?**: `number`
 
-***
+---
 
 ### olderThan?
 

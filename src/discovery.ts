@@ -41,12 +41,17 @@ export async function findSteamRoot(options: SteamDiscoveryOptions = {}): Promis
 
   if (roots.length === 1 && roots[0]) return roots[0];
   if (roots.length > 1) {
-    throw new SteamDataNotFoundError(`Multiple Steam roots found: ${roots.join(", ")}. Pass rootPath explicitly.`);
+    throw new SteamDataNotFoundError(
+      `Multiple Steam roots found: ${roots.join(", ")}. Pass rootPath explicitly.`,
+    );
   }
 
   throw new SteamDataNotFoundError("No Steam root found. Pass rootPath explicitly.");
 }
 
 async function isSteamRoot(candidate: string): Promise<boolean> {
-  return (await pathExists(getLibraryFoldersPath(candidate))) && (await pathExists(getUserDataPath(candidate)));
+  return (
+    (await pathExists(getLibraryFoldersPath(candidate))) &&
+    (await pathExists(getUserDataPath(candidate)))
+  );
 }

@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamBackupsApi
 
@@ -46,7 +46,7 @@ List collection backups for a user, newest first.
 
 `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
-***
+---
 
 ### previewPrune()
 
@@ -68,7 +68,7 @@ Preview collection backups that would be deleted by retention options.
 
 `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
-***
+---
 
 ### prune()
 
@@ -90,7 +90,7 @@ Delete collection backups that match retention options.
 
 `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
-***
+---
 
 ### restore()
 
@@ -112,7 +112,7 @@ Restore one collection backup.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### restoreLatest()
 

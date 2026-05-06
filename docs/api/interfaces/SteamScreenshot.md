@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamScreenshot
 
@@ -14,25 +14,25 @@ Steam screenshot file with optional thumbnail.
 
 > **appId**: `number`
 
-***
+---
 
 ### path
 
 > **path**: `string`
 
-***
+---
 
 ### thumbnailPath?
 
 > `optional` **thumbnailPath?**: `string`
 
-***
+---
 
 ### fileName
 
 > **fileName**: `string`
 
-***
+---
 
 ### createdAt?
 

@@ -1,4 +1,11 @@
-import { createShortcut, deleteShortcut, readRawShortcuts, readShortcuts, updateShortcut, writeShortcuts } from "./shortcuts";
+import {
+  createShortcut,
+  deleteShortcut,
+  readRawShortcuts,
+  readShortcuts,
+  updateShortcut,
+  writeShortcuts,
+} from "./shortcuts";
 import {
   listShortcutBackups,
   previewShortcutBackupPrune,
@@ -42,31 +49,59 @@ export class SteamShortcutsApi {
 
   /** List shortcut backups for a user, newest first. */
   async listBackups(userId = this.userId): Promise<SteamBackup[]> {
-    return await listShortcutBackups(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+    return await listShortcutBackups(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, userId),
+    );
   }
 
   /** Preview shortcut backups that would be deleted by retention options. */
-  async previewBackupPrune(options: BackupPruneOptions = {}, userId = this.userId): Promise<SteamBackup[]> {
-    return await previewShortcutBackupPrune(this.rootPath, await resolveSteamUserId(this.rootPath, userId), options);
+  async previewBackupPrune(
+    options: BackupPruneOptions = {},
+    userId = this.userId,
+  ): Promise<SteamBackup[]> {
+    return await previewShortcutBackupPrune(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, userId),
+      options,
+    );
   }
 
   /** Delete shortcut backups that match retention options. */
-  async pruneBackups(options: BackupPruneOptions = {}, userId = this.userId): Promise<SteamBackup[]> {
-    return await pruneShortcutBackups(this.rootPath, await resolveSteamUserId(this.rootPath, userId), options);
+  async pruneBackups(
+    options: BackupPruneOptions = {},
+    userId = this.userId,
+  ): Promise<SteamBackup[]> {
+    return await pruneShortcutBackups(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, userId),
+      options,
+    );
   }
 
   /** Restore one shortcut backup. */
   async restoreBackup(backupPath: string, userId = this.userId): Promise<WriteResult> {
-    return await restoreShortcutBackup(this.rootPath, await resolveSteamUserId(this.rootPath, userId), backupPath);
+    return await restoreShortcutBackup(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, userId),
+      backupPath,
+    );
   }
 
   /** Restore the newest shortcut backup. */
   async restoreLatestBackup(userId = this.userId): Promise<WriteResult> {
-    return await restoreLatestShortcutBackup(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+    return await restoreLatestShortcutBackup(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, userId),
+    );
   }
 
   /** Create a shortcut and write immediately. */
-  async create(input: CreateShortcutInput, options: WriteOptions = {}, userId = this.userId): Promise<WriteResult> {
+  async create(
+    input: CreateShortcutInput,
+    options: WriteOptions = {},
+    userId = this.userId,
+  ): Promise<WriteResult> {
     return await this.mutate((shortcuts) => createShortcut(shortcuts, input), options, userId);
   }
 
@@ -77,16 +112,28 @@ export class SteamShortcutsApi {
     options: WriteOptions = {},
     userId = this.userId,
   ): Promise<WriteResult> {
-    return await this.mutate((shortcuts) => updateShortcut(shortcuts, appId, patch), options, userId);
+    return await this.mutate(
+      (shortcuts) => updateShortcut(shortcuts, appId, patch),
+      options,
+      userId,
+    );
   }
 
   /** Delete a shortcut and write immediately. */
-  async delete(appId: number, options: WriteOptions = {}, userId = this.userId): Promise<WriteResult> {
+  async delete(
+    appId: number,
+    options: WriteOptions = {},
+    userId = this.userId,
+  ): Promise<WriteResult> {
     return await this.mutate((shortcuts) => deleteShortcut(shortcuts, appId), options, userId);
   }
 
   /** Run multiple edits in memory and write once at the end. */
-  async batch(edit: ShortcutBatchEdit, options: WriteOptions = {}, userId = this.userId): Promise<WriteResult> {
+  async batch(
+    edit: ShortcutBatchEdit,
+    options: WriteOptions = {},
+    userId = this.userId,
+  ): Promise<WriteResult> {
     const editor = await this.edit(options, userId);
     await edit(editor);
     return await editor.commit();
@@ -107,9 +154,14 @@ export class SteamShortcutsApi {
     userId: SteamUserId | undefined,
   ): Promise<WriteResult> {
     const resolvedUserId = await resolveSteamUserId(this.rootPath, userId);
-    return await writeShortcuts(this.rootPath, resolvedUserId, update(await this.list(resolvedUserId)), {
-      backup: options.backup ?? this.backupOnWrite,
-      guardSteamProcess: options.guardSteamProcess,
-    });
+    return await writeShortcuts(
+      this.rootPath,
+      resolvedUserId,
+      update(await this.list(resolvedUserId)),
+      {
+        backup: options.backup ?? this.backupOnWrite,
+        guardSteamProcess: options.guardSteamProcess,
+      },
+    );
   }
 }

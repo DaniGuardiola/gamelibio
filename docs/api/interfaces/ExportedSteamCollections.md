@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / ExportedSteamCollections
 
@@ -14,7 +14,7 @@ Portable collection export data.
 
 > **version**: `1`
 
-***
+---
 
 ### collections
 

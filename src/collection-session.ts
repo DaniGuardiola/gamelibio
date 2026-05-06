@@ -120,11 +120,15 @@ export function diffCollectionChanges(
   };
 }
 
-function previewCollectionChanges(before: SteamCollection[], after: SteamCollection[]): CollectionEditPreview {
+function previewCollectionChanges(
+  before: SteamCollection[],
+  after: SteamCollection[],
+): CollectionEditPreview {
   const beforeByKey = new Map(before.map((collection) => [collection.key, collection]));
-  const afterByKey = new Map(after.map((collection) => [collection.key, collection]));
   const created = after.filter((collection) => !beforeByKey.has(collection.key));
-  const deleted = after.filter((collection) => collection.isDeleted && !beforeByKey.get(collection.key)?.isDeleted);
+  const deleted = after.filter(
+    (collection) => collection.isDeleted && !beforeByKey.get(collection.key)?.isDeleted,
+  );
   const renamed = after
     .map((collection) => ({ before: beforeByKey.get(collection.key), after: collection }))
     .filter((change): change is { before: SteamCollection; after: SteamCollection } => {

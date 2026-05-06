@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / CreateCollectionInput
 
@@ -14,13 +14,13 @@ Input for creating a Steam collection.
 
 > `optional` **id?**: `string`
 
-***
+---
 
 ### name
 
 > **name**: `string`
 
-***
+---
 
 ### appIds?
 

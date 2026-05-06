@@ -10,15 +10,17 @@ describe("artwork", () => {
     const header = path.join(directoryPath, "header.jpg");
     const custom = path.join(directoryPath, "abcdef0123456789abcdef0123456789abcdef01.jpg");
 
-    expect(parseArtworkPaths(111111, directoryPath, [
-      header,
-      path.join(directoryPath, "library_600x900.jpg"),
-      path.join(directoryPath, "library_header.jpg"),
-      path.join(directoryPath, "library_hero.jpg"),
-      path.join(directoryPath, "library_hero_blur.jpg"),
-      path.join(directoryPath, "logo.png"),
-      custom,
-    ])).toEqual({
+    expect(
+      parseArtworkPaths(111111, directoryPath, [
+        header,
+        path.join(directoryPath, "library_600x900.jpg"),
+        path.join(directoryPath, "library_header.jpg"),
+        path.join(directoryPath, "library_hero.jpg"),
+        path.join(directoryPath, "library_hero_blur.jpg"),
+        path.join(directoryPath, "logo.png"),
+        custom,
+      ]),
+    ).toEqual({
       appId: 111111,
       directoryPath,
       header,

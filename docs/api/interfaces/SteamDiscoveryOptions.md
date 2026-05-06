@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamDiscoveryOptions
 
@@ -14,13 +14,13 @@ Options for Steam root discovery.
 
 > `optional` **candidates?**: `string`[]
 
-***
+---
 
 ### userId?
 
 > `optional` **userId?**: `string`
 
-***
+---
 
 ### backupOnWrite?
 

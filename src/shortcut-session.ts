@@ -1,9 +1,4 @@
-import {
-  createShortcut,
-  deleteShortcut,
-  updateShortcut,
-  writeShortcuts,
-} from "./shortcuts";
+import { createShortcut, deleteShortcut, updateShortcut, writeShortcuts } from "./shortcuts";
 import type {
   CreateShortcutInput,
   SteamShortcut,

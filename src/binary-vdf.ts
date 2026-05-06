@@ -68,7 +68,9 @@ class BinaryVdfReader {
   expectDone(): void {
     while (!this.done()) {
       if (this.readByte() !== END) {
-        throw new SteamDataParseError(`Unexpected trailing binary VDF data at byte ${this.offset - 1}`);
+        throw new SteamDataParseError(
+          `Unexpected trailing binary VDF data at byte ${this.offset - 1}`,
+        );
       }
     }
   }

@@ -37,7 +37,9 @@ describe("parseBinaryVdf", () => {
   });
 
   test("throws on unsupported value types", () => {
-    expect(() => parseBinaryVdf(binaryVdf([field(7, "bad", [1, 2, 3, 4])]))).toThrow(SteamDataParseError);
+    expect(() => parseBinaryVdf(binaryVdf([field(7, "bad", [1, 2, 3, 4])]))).toThrow(
+      SteamDataParseError,
+    );
   });
 });
 

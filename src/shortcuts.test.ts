@@ -42,15 +42,21 @@ describe("shortcuts", () => {
     await mkdir(path.dirname(shortcutsPath), { recursive: true });
     await writeFile(shortcutsPath, shortcutsFixture());
 
-    await expect(readShortcuts(rootPath, userId)).resolves.toMatchObject([{ appName: "Example Adventure" }]);
-    await expect(readRawShortcuts(rootPath, userId)).resolves.toMatchObject({ shortcuts: { "0": { AppName: "Example Adventure" } } });
+    await expect(readShortcuts(rootPath, userId)).resolves.toMatchObject([
+      { appName: "Example Adventure" },
+    ]);
+    await expect(readRawShortcuts(rootPath, userId)).resolves.toMatchObject({
+      shortcuts: { "0": { AppName: "Example Adventure" } },
+    });
   });
 
   test("round trips shortcuts.vdf writes", () => {
     const [shortcut] = parseShortcutsBuffer(shortcutsFixture());
     const roundTrip = parseShortcutsBuffer(stringifyShortcuts([shortcut!]));
 
-    expect(roundTrip).toMatchObject([{ appName: "Example Adventure", tags: ["Backlog", "Imported"] }]);
+    expect(roundTrip).toMatchObject([
+      { appName: "Example Adventure", tags: ["Backlog", "Imported"] },
+    ]);
   });
 
   test("creates, updates, and deletes shortcuts in memory", () => {
@@ -61,7 +67,10 @@ describe("shortcuts", () => {
       startDir: "/home/deck/Games/example",
       tags: ["Imported"],
     });
-    const updated = updateShortcut(created, appId, { appName: "Example Game Updated", tags: ["Done"] });
+    const updated = updateShortcut(created, appId, {
+      appName: "Example Game Updated",
+      tags: ["Done"],
+    });
     const deleted = deleteShortcut(updated, appId);
 
     expect(created).toMatchObject([{ appId, appName: "Example Game", tags: ["Imported"] }]);
@@ -74,11 +83,15 @@ describe("shortcuts", () => {
     const userId = "123";
     const [shortcut] = parseShortcutsBuffer(shortcutsFixture());
 
-    const result = await writeShortcuts(rootPath, userId, [shortcut!], { guardSteamProcess: false });
+    const result = await writeShortcuts(rootPath, userId, [shortcut!], {
+      guardSteamProcess: false,
+    });
 
     expect(result.path).toBe(getShortcutsPath(rootPath, userId));
     expect(result.backupPath).toBeUndefined();
-    await expect(readShortcuts(rootPath, userId)).resolves.toMatchObject([{ appName: "Example Adventure" }]);
+    await expect(readShortcuts(rootPath, userId)).resolves.toMatchObject([
+      { appName: "Example Adventure" },
+    ]);
   });
 
   test("returns empty data when shortcuts file is missing", async () => {

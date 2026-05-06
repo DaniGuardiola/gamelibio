@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / WriteResult
 
@@ -14,7 +14,7 @@ Result returned by write operations.
 
 > **path**: `string`
 
-***
+---
 
 ### backupPath?
 

@@ -6,7 +6,10 @@ const execFileAsync = promisify(execFile);
 
 /** Best-effort check for a running Steam process. */
 export async function isSteamRunning(): Promise<boolean> {
-  const checks = process.platform === "win32" ? [isSteamRunningFromTasklist] : [isSteamRunningFromPs, isSteamRunningFromTasklist];
+  const checks =
+    process.platform === "win32"
+      ? [isSteamRunningFromTasklist]
+      : [isSteamRunningFromPs, isSteamRunningFromTasklist];
   const results = await Promise.all(checks.map((check) => check()));
   return results.some(Boolean);
 }
@@ -14,7 +17,9 @@ export async function isSteamRunning(): Promise<boolean> {
 /** Throw when Steam appears to be running. */
 export async function assertSteamClosed(): Promise<void> {
   if (await isSteamRunning()) {
-    throw new SteamRunningError("Steam appears to be running. Close Steam before writing, or pass guardSteamProcess: false.");
+    throw new SteamRunningError(
+      "Steam appears to be running. Close Steam before writing, or pass guardSteamProcess: false.",
+    );
   }
 }
 

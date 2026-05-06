@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamCollection
 
@@ -14,49 +14,49 @@ Clean view of one Steam collection, with raw data preserved.
 
 > **id**: `string`
 
-***
+---
 
 ### name
 
 > **name**: `string`
 
-***
+---
 
 ### appIds
 
 > **appIds**: `number`[]
 
-***
+---
 
 ### removedAppIds
 
 > **removedAppIds**: `number`[]
 
-***
+---
 
 ### isDeleted
 
 > **isDeleted**: `boolean`
 
-***
+---
 
 ### key
 
 > **key**: `string`
 
-***
+---
 
 ### timestamp?
 
 > `optional` **timestamp?**: `number`
 
-***
+---
 
 ### version?
 
 > `optional` **version?**: `string`
 
-***
+---
 
 ### raw
 

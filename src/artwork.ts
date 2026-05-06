@@ -19,7 +19,10 @@ export async function readArtwork(rootPath: string): Promise<SteamArtworkPaths[]
 }
 
 /** Read cached artwork paths for one app. Missing directories return an empty shape. */
-export async function readArtworkForApp(rootPath: string, appId: SteamAppId): Promise<SteamArtworkPaths> {
+export async function readArtworkForApp(
+  rootPath: string,
+  appId: SteamAppId,
+): Promise<SteamArtworkPaths> {
   const directoryPath = getArtworkCacheAppPath(rootPath, appId);
   const files = (await listFiles(directoryPath)).sort();
   return parseArtworkPaths(appId, directoryPath, files);
@@ -32,7 +35,14 @@ export function parseArtworkPaths(
   files: string[],
 ): SteamArtworkPaths {
   const byName = new Map(files.map((filePath) => [path.basename(filePath), filePath]));
-  const known = new Set(["header.jpg", "library_header.jpg", "library_600x900.jpg", "library_hero.jpg", "library_hero_blur.jpg", "logo.png"]);
+  const known = new Set([
+    "header.jpg",
+    "library_header.jpg",
+    "library_600x900.jpg",
+    "library_hero.jpg",
+    "library_hero_blur.jpg",
+    "logo.png",
+  ]);
 
   return {
     appId,

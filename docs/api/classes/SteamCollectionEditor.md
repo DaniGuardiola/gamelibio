@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamCollectionEditor
 
@@ -48,7 +48,7 @@ Return the current in-memory raw namespace.
 
 [`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)
 
-***
+---
 
 ### collections()
 
@@ -60,7 +60,7 @@ Return current in-memory clean collections.
 
 [`SteamCollection`](../interfaces/SteamCollection.md)[]
 
-***
+---
 
 ### preview()
 
@@ -72,7 +72,7 @@ Return a summary of changes currently staged in memory.
 
 [`CollectionEditPreview`](../interfaces/CollectionEditPreview.md)
 
-***
+---
 
 ### diff()
 
@@ -84,7 +84,7 @@ Return a detailed dry-run diff of current staged changes.
 
 [`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)
 
-***
+---
 
 ### create()
 
@@ -102,7 +102,7 @@ Create a collection in memory.
 
 `this`
 
-***
+---
 
 ### rename()
 
@@ -124,7 +124,7 @@ Rename a collection in memory.
 
 `this`
 
-***
+---
 
 ### delete()
 
@@ -142,7 +142,7 @@ Soft-delete a collection in memory.
 
 `this`
 
-***
+---
 
 ### addApps()
 
@@ -164,7 +164,7 @@ Add apps to a collection in memory.
 
 `this`
 
-***
+---
 
 ### removeApps()
 
@@ -186,7 +186,7 @@ Remove apps from a collection in memory.
 
 `this`
 
-***
+---
 
 ### commit()
 
@@ -204,7 +204,7 @@ Write current in-memory namespace to disk.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### \[asyncDispose\]()
 

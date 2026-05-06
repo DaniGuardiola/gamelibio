@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / CollectionEditDiff
 
@@ -22,7 +22,7 @@ Detailed dry-run diff for collection edits.
 
 [`CollectionEditPreview`](CollectionEditPreview.md).[`created`](CollectionEditPreview.md#created)
 
-***
+---
 
 ### deleted
 
@@ -32,7 +32,7 @@ Detailed dry-run diff for collection edits.
 
 [`CollectionEditPreview`](CollectionEditPreview.md).[`deleted`](CollectionEditPreview.md#deleted)
 
-***
+---
 
 ### renamed
 
@@ -50,7 +50,7 @@ Detailed dry-run diff for collection edits.
 
 [`CollectionEditPreview`](CollectionEditPreview.md).[`renamed`](CollectionEditPreview.md#renamed)
 
-***
+---
 
 ### appChanges
 
@@ -76,31 +76,31 @@ Detailed dry-run diff for collection edits.
 
 [`CollectionEditPreview`](CollectionEditPreview.md).[`appChanges`](CollectionEditPreview.md#appchanges)
 
-***
+---
 
 ### changed
 
 > **changed**: `boolean`
 
-***
+---
 
 ### before
 
 > **before**: [`SteamCollection`](SteamCollection.md)[]
 
-***
+---
 
 ### after
 
 > **after**: [`SteamCollection`](SteamCollection.md)[]
 
-***
+---
 
 ### rawBefore
 
 > **rawBefore**: [`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)
 
-***
+---
 
 ### rawAfter
 

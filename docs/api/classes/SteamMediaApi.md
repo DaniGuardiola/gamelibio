@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamMediaApi
 
@@ -46,7 +46,7 @@ List screenshots across all apps for a user.
 
 `Promise`\<[`SteamScreenshot`](../interfaces/SteamScreenshot.md)[]\>
 
-***
+---
 
 ### screenshotsForApp()
 
@@ -68,7 +68,7 @@ List screenshots for one app and user.
 
 `Promise`\<[`SteamScreenshot`](../interfaces/SteamScreenshot.md)[]\>
 
-***
+---
 
 ### recordings()
 
@@ -86,7 +86,7 @@ List game recordings across all apps for a user.
 
 `Promise`\<[`SteamRecording`](../interfaces/SteamRecording.md)[]\>
 
-***
+---
 
 ### recordingsForApp()
 

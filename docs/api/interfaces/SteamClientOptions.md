@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamClientOptions
 
@@ -14,13 +14,13 @@ Options for SteamClient.
 
 > **rootPath**: `string`
 
-***
+---
 
 ### userId?
 
 > `optional` **userId?**: `string`
 
-***
+---
 
 ### backupOnWrite?
 

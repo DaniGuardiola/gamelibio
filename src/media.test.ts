@@ -19,7 +19,9 @@ import {
 
 describe("media", () => {
   test("parses Steam screenshot dates", () => {
-    expect(parseSteamScreenshotDate("20260503150717_1.jpg")).toEqual(new Date("2026-05-03T15:07:17.000Z"));
+    expect(parseSteamScreenshotDate("20260503150717_1.jpg")).toEqual(
+      new Date("2026-05-03T15:07:17.000Z"),
+    );
     expect(parseSteamScreenshotDate("not-a-screenshot.jpg")).toBeUndefined();
   });
 
@@ -67,14 +69,20 @@ describe("media", () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
     const userId = "123";
     const timelinePath = getGameRecordingTimelinesPath(rootPath, userId);
-    const videoPath = path.join(getGameRecordingVideosPath(rootPath, userId), "bg_111111_20260503_150717");
+    const videoPath = path.join(
+      getGameRecordingVideosPath(rootPath, userId),
+      "bg_111111_20260503_150717",
+    );
     await mkdir(timelinePath, { recursive: true });
     await mkdir(videoPath, { recursive: true });
-    await writeFile(path.join(timelinePath, "timeline_11111120260503_150717.json"), JSON.stringify({
-      daterecorded: "1777811237",
-      starttime: "0",
-      endtime: "9000",
-    }));
+    await writeFile(
+      path.join(timelinePath, "timeline_11111120260503_150717.json"),
+      JSON.stringify({
+        daterecorded: "1777811237",
+        starttime: "0",
+        endtime: "9000",
+      }),
+    );
     await writeFile(path.join(videoPath, "chunk-stream0-00001.m4s"), "");
 
     await expect(readRecordings(rootPath, userId)).resolves.toMatchObject([

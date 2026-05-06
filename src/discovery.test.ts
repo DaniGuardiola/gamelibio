@@ -8,7 +8,10 @@ async function createSteamRoot(parent: string, name: string): Promise<string> {
   const rootPath = path.join(parent, name);
   await mkdir(path.join(rootPath, "steamapps"), { recursive: true });
   await mkdir(path.join(rootPath, "userdata"), { recursive: true });
-  await writeFile(path.join(rootPath, "steamapps", "libraryfolders.vdf"), `"libraryfolders"\n{\n}\n`);
+  await writeFile(
+    path.join(rootPath, "steamapps", "libraryfolders.vdf"),
+    `"libraryfolders"\n{\n}\n`,
+  );
   return rootPath;
 }
 
@@ -24,7 +27,9 @@ describe("findSteamRoots", () => {
     const tmp = await mkdtemp(path.join("/tmp", "gamelibio-"));
     const rootPath = await createSteamRoot(tmp, "Steam");
 
-    await expect(findSteamRoots({ candidates: [path.join(tmp, "Missing"), rootPath] })).resolves.toEqual([rootPath]);
+    await expect(
+      findSteamRoots({ candidates: [path.join(tmp, "Missing"), rootPath] }),
+    ).resolves.toEqual([rootPath]);
   });
 
   test("findSteamRoot requires a single match", async () => {
@@ -32,7 +37,9 @@ describe("findSteamRoots", () => {
     const first = await createSteamRoot(tmp, "SteamA");
     const second = await createSteamRoot(tmp, "SteamB");
 
-    await expect(findSteamRoot({ candidates: [first, second] })).rejects.toThrow(SteamDataNotFoundError);
+    await expect(findSteamRoot({ candidates: [first, second] })).rejects.toThrow(
+      SteamDataNotFoundError,
+    );
     await expect(findSteamRoot({ candidates: [first] })).resolves.toBe(first);
   });
 });

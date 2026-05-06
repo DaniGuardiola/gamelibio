@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamLibraryCacheApi
 
@@ -46,7 +46,7 @@ Read all per-app library cache entries for a user.
 
 `Promise`\<[`SteamLibraryCacheEntry`](../interfaces/SteamLibraryCacheEntry.md)[]\>
 
-***
+---
 
 ### app()
 
@@ -68,7 +68,7 @@ Read one per-app library cache entry for a user.
 
 `Promise`\<[`SteamLibraryCacheEntry`](../interfaces/SteamLibraryCacheEntry.md) \| `undefined`\>
 
-***
+---
 
 ### achievementProgress()
 

@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamBackup
 
@@ -14,13 +14,13 @@ One timestamped backup file created by gamelibio.
 
 > **path**: `string`
 
-***
+---
 
 ### originalPath
 
 > **originalPath**: `string`
 
-***
+---
 
 ### createdAt?
 

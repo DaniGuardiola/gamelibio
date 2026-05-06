@@ -1,4 +1,9 @@
-export { SteamDataError, SteamDataNotFoundError, SteamDataParseError, SteamRunningError } from "./errors";
+export {
+  SteamDataError,
+  SteamDataNotFoundError,
+  SteamDataParseError,
+  SteamRunningError,
+} from "./errors";
 export {
   listCollectionBackups,
   listShortcutBackups,
@@ -51,7 +56,12 @@ export {
   readLibraryCacheApp,
 } from "./library-cache";
 export { SteamLibraryCacheApi } from "./library-cache-api";
-export { parseLibraryFolders, readAppManifest, readInstalledApps, readLibraryFolders } from "./library-folders";
+export {
+  parseLibraryFolders,
+  readAppManifest,
+  readInstalledApps,
+  readLibraryFolders,
+} from "./library-folders";
 export {
   parseSteamRecordingTimelineName,
   parseSteamRecordingVideoName,

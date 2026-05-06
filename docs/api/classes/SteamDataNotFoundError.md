@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamDataNotFoundError
 
@@ -94,7 +94,7 @@ not capture any frames.
 
 [`SteamDataError`](SteamDataError.md).[`stackTraceLimit`](SteamDataError.md#stacktracelimit)
 
-***
+---
 
 ### name
 
@@ -104,7 +104,7 @@ not capture any frames.
 
 [`SteamDataError`](SteamDataError.md).[`name`](SteamDataError.md#name)
 
-***
+---
 
 ### cause?
 
@@ -116,7 +116,7 @@ The cause of the error.
 
 [`SteamDataError`](SteamDataError.md).[`cause`](SteamDataError.md#cause)
 
-***
+---
 
 ### message
 
@@ -126,7 +126,7 @@ The cause of the error.
 
 [`SteamDataError`](SteamDataError.md).[`message`](SteamDataError.md#message)
 
-***
+---
 
 ### stack?
 
@@ -151,7 +151,7 @@ a string representing the location in the code at which
 ```js
 const myObject = {};
 Error.captureStackTrace(myObject);
-myObject.stack;  // Similar to `new Error().stack`
+myObject.stack; // Similar to `new Error().stack`
 ```
 
 The first line of the trace will be prefixed with
@@ -230,7 +230,7 @@ Create .stack property on a target object
 
 [`SteamDataError`](SteamDataError.md).[`captureStackTrace`](SteamDataError.md#capturestacktrace)
 
-***
+---
 
 ### prepareStackTrace()
 
@@ -258,7 +258,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 [`SteamDataError`](SteamDataError.md).[`prepareStackTrace`](SteamDataError.md#preparestacktrace)
 
-***
+---
 
 ### isError()
 

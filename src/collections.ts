@@ -17,7 +17,10 @@ import type {
 } from "./types";
 
 /** Read clean collection objects from a user's modern Steam collection file. */
-export async function readCollections(rootPath: string, userId: SteamUserId): Promise<SteamCollection[]> {
+export async function readCollections(
+  rootPath: string,
+  userId: SteamUserId,
+): Promise<SteamCollection[]> {
   const namespace = await readRawCollectionsNamespace(rootPath, userId);
   return parseCollections(namespace);
 }
@@ -32,7 +35,10 @@ export async function readRawCollectionsNamespace(
 }
 
 /** Parse Steam's raw cloudstorage collection namespace JSON. */
-export function parseRawCollectionsNamespace(input: string, source = "collection namespace"): SteamCloudStorageNamespace {
+export function parseRawCollectionsNamespace(
+  input: string,
+  source = "collection namespace",
+): SteamCloudStorageNamespace {
   const parsed: unknown = JSON.parse(input);
 
   if (!Array.isArray(parsed)) {
@@ -289,15 +295,22 @@ function findImportMatch(
   id: string | undefined,
 ): SteamCollection | undefined {
   const collections = parseCollections(namespace);
-  return collections.find((collection) => collection.name === name) ?? collections.find((collection) => collection.id === id);
+  return (
+    collections.find((collection) => collection.name === name) ??
+    collections.find((collection) => collection.id === id)
+  );
 }
 
 function parseCollectionValue(value: string, key: string): Record<string, unknown> {
   try {
     const parsed: unknown = JSON.parse(value);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
   } catch (error) {
-    throw new SteamDataParseError(`Could not parse collection value for ${key}: ${(error as Error).message}`);
+    throw new SteamDataParseError(
+      `Could not parse collection value for ${key}: ${(error as Error).message}`,
+    );
   }
 }
 
@@ -329,7 +342,10 @@ function updateCollectionEntry(
   });
 }
 
-function findCollectionKey(namespace: SteamCloudStorageNamespace, collectionRef: CollectionRef): string | undefined {
+function findCollectionKey(
+  namespace: SteamCloudStorageNamespace,
+  collectionRef: CollectionRef,
+): string | undefined {
   const exact = findCollectionEntry(namespace, collectionRef);
   if (exact) return exact[0];
 
@@ -338,7 +354,8 @@ function findCollectionKey(namespace: SteamCloudStorageNamespace, collectionRef:
   if (byKey) return byKey[0];
 
   for (const entry of namespace) {
-    if (!Array.isArray(entry) || typeof entry[0] !== "string" || !isRawCollectionEntry(entry[1])) continue;
+    if (!Array.isArray(entry) || typeof entry[0] !== "string" || !isRawCollectionEntry(entry[1]))
+      continue;
     const value = parseCollectionValue(entry[1].value, entry[0]);
     if (value.id === collectionRef) return entry[0];
   }
@@ -350,9 +367,11 @@ function findCollectionEntry(
   namespace: SteamCloudStorageNamespace,
   key: string,
 ): [string, SteamRawCollectionEntry | Record<string, unknown>] | undefined {
-  return namespace.find((entry): entry is [string, SteamRawCollectionEntry | Record<string, unknown>] => {
-    return Array.isArray(entry) && entry[0] === key;
-  });
+  return namespace.find(
+    (entry): entry is [string, SteamRawCollectionEntry | Record<string, unknown>] => {
+      return Array.isArray(entry) && entry[0] === key;
+    },
+  );
 }
 
 function toCollectionKey(idOrKey: string): string {
@@ -404,7 +423,11 @@ function nowSeconds(): number {
 }
 
 function isRawCollectionEntry(value: unknown): value is SteamRawCollectionEntry {
-  return Boolean(value && typeof value === "object" && typeof (value as SteamRawCollectionEntry).value === "string");
+  return Boolean(
+    value &&
+    typeof value === "object" &&
+    typeof (value as SteamRawCollectionEntry).value === "string",
+  );
 }
 
 function stringValue(value: unknown): string {

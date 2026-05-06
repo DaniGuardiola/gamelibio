@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamClient
 
@@ -30,49 +30,49 @@ High-level API bound to one Steam installation and optional user id.
 
 > `readonly` **rootPath**: `string`
 
-***
+---
 
 ### userId?
 
 > `readonly` `optional` **userId?**: `string`
 
-***
+---
 
 ### backupOnWrite
 
 > `readonly` **backupOnWrite**: `boolean`
 
-***
+---
 
 ### collections
 
 > `readonly` **collections**: [`SteamCollectionsApi`](SteamCollectionsApi.md)
 
-***
+---
 
 ### backups
 
 > `readonly` **backups**: [`SteamBackupsApi`](SteamBackupsApi.md)
 
-***
+---
 
 ### artwork
 
 > `readonly` **artwork**: [`SteamArtworkApi`](SteamArtworkApi.md)
 
-***
+---
 
 ### shortcuts
 
 > `readonly` **shortcuts**: [`SteamShortcutsApi`](SteamShortcutsApi.md)
 
-***
+---
 
 ### libraryCache
 
 > `readonly` **libraryCache**: [`SteamLibraryCacheApi`](SteamLibraryCacheApi.md)
 
-***
+---
 
 ### media
 
@@ -96,7 +96,7 @@ Discover one Steam root and create a client for it.
 
 `Promise`\<`SteamClient`\>
 
-***
+---
 
 ### forUser()
 
@@ -114,7 +114,7 @@ Return a new client scoped to the same root and another user id.
 
 `SteamClient`
 
-***
+---
 
 ### users()
 
@@ -126,7 +126,7 @@ List numeric Steam user ids found under the installation's userdata directory.
 
 `Promise`\<`string`[]\>
 
-***
+---
 
 ### accounts()
 
@@ -138,7 +138,7 @@ Read known Steam accounts with metadata when available.
 
 `Promise`\<[`SteamAccount`](../interfaces/SteamAccount.md)[]\>
 
-***
+---
 
 ### resolveUserId()
 
@@ -156,7 +156,7 @@ Resolve a user id, or require an explicit id when multiple collection users exis
 
 `Promise`\<`string`\>
 
-***
+---
 
 ### libraryFolders()
 
@@ -168,7 +168,7 @@ Read Steam library folders from steamapps/libraryfolders.vdf.
 
 `Promise`\<[`SteamLibraryFolder`](../interfaces/SteamLibraryFolder.md)[]\>
 
-***
+---
 
 ### installedApps()
 
@@ -180,7 +180,7 @@ Read installed app manifests across all known library folders.
 
 `Promise`\<[`InstalledSteamApp`](../interfaces/InstalledSteamApp.md)[]\>
 
-***
+---
 
 ### readCollections()
 
@@ -198,7 +198,7 @@ Read clean collection objects for a user.
 
 `Promise`\<[`SteamCollection`](../interfaces/SteamCollection.md)[]\>
 
-***
+---
 
 ### rawCollections()
 
@@ -216,7 +216,7 @@ Read the raw collection cloudstorage namespace for advanced callers.
 
 `Promise`\<[`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)\>
 
-***
+---
 
 ### writeCollections()
 
@@ -242,7 +242,7 @@ Write clean collection objects back into the user's collection namespace.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### writeRawCollections()
 

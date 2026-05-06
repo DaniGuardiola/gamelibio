@@ -11,7 +11,10 @@ import {
 import type { SteamAppId, SteamRecording, SteamScreenshot, SteamUserId } from "./types";
 
 /** Read Steam screenshots for all apps found under userdata/<userId>/760/remote. */
-export async function readScreenshots(rootPath: string, userId: SteamUserId): Promise<SteamScreenshot[]> {
+export async function readScreenshots(
+  rootPath: string,
+  userId: SteamUserId,
+): Promise<SteamScreenshot[]> {
   const remotePath = getRemoteMediaPath(rootPath, userId);
   if (!(await pathExists(remotePath))) return [];
 
@@ -21,7 +24,9 @@ export async function readScreenshots(rootPath: string, userId: SteamUserId): Pr
     .map((entry) => Number(entry.name))
     .sort((left, right) => left - right);
 
-  const screenshots = await Promise.all(appIds.map((appId) => readScreenshotsForApp(rootPath, userId, appId)));
+  const screenshots = await Promise.all(
+    appIds.map((appId) => readScreenshotsForApp(rootPath, userId, appId)),
+  );
   return screenshots.flat().sort(compareScreenshots);
 }
 
@@ -33,8 +38,12 @@ export async function readScreenshotsForApp(
 ): Promise<SteamScreenshot[]> {
   const screenshotsPath = getScreenshotsPath(rootPath, userId, appId);
   const thumbnailPath = getScreenshotThumbnailsPath(rootPath, userId, appId);
-  const files = (await listFiles(screenshotsPath)).filter((filePath) => path.extname(filePath).toLowerCase() === ".jpg");
-  const thumbnails = new Set((await listFiles(thumbnailPath)).map((filePath) => path.basename(filePath)));
+  const files = (await listFiles(screenshotsPath)).filter(
+    (filePath) => path.extname(filePath).toLowerCase() === ".jpg",
+  );
+  const thumbnails = new Set(
+    (await listFiles(thumbnailPath)).map((filePath) => path.basename(filePath)),
+  );
 
   return files
     .map((filePath) => {
@@ -55,19 +64,37 @@ export function parseSteamScreenshotDate(fileName: string): Date | undefined {
   const match = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})_\d+\.jpg$/i.exec(fileName);
   if (!match) return undefined;
   const [, year, month, day, hour, minute, second] = match;
-  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), Number(second)));
+  const date = new Date(
+    Date.UTC(
+      Number(year),
+      Number(month) - 1,
+      Number(day),
+      Number(hour),
+      Number(minute),
+      Number(second),
+    ),
+  );
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
 /** Read Steam game recordings for all apps found under userdata/<userId>/gamerecordings. */
-export async function readRecordings(rootPath: string, userId: SteamUserId): Promise<SteamRecording[]> {
+export async function readRecordings(
+  rootPath: string,
+  userId: SteamUserId,
+): Promise<SteamRecording[]> {
   const timelinePath = getGameRecordingTimelinesPath(rootPath, userId);
   if (!(await pathExists(timelinePath))) return [];
 
-  const timelineFiles = (await listFiles(timelinePath)).filter((filePath) => path.extname(filePath).toLowerCase() === ".json");
+  const timelineFiles = (await listFiles(timelinePath)).filter(
+    (filePath) => path.extname(filePath).toLowerCase() === ".json",
+  );
   const videoDirectories = await readRecordingVideoDirectories(rootPath, userId);
-  const recordings = await Promise.all(timelineFiles.map((filePath) => readRecordingTimeline(filePath, videoDirectories)));
-  return recordings.filter((recording): recording is SteamRecording => recording !== undefined).sort(compareRecordings);
+  const recordings = await Promise.all(
+    timelineFiles.map((filePath) => readRecordingTimeline(filePath, videoDirectories)),
+  );
+  return recordings
+    .filter((recording): recording is SteamRecording => recording !== undefined)
+    .sort(compareRecordings);
 }
 
 /** Read Steam game recordings for one app. */
@@ -80,7 +107,9 @@ export async function readRecordingsForApp(
 }
 
 /** Parse Steam recording timeline names like timeline_11111120260503_150717.json. */
-export function parseSteamRecordingTimelineName(fileName: string): { appId: SteamAppId; capturedAt?: Date } | undefined {
+export function parseSteamRecordingTimelineName(
+  fileName: string,
+): { appId: SteamAppId; capturedAt?: Date } | undefined {
   const match = /^timeline_(\d+)(\d{8})_(\d{6})\.json$/i.exec(fileName);
   if (!match) return undefined;
   const [, appId, date, time] = match;
@@ -91,7 +120,9 @@ export function parseSteamRecordingTimelineName(fileName: string): { appId: Stea
 }
 
 /** Parse Steam recording video directory names like bg_111111_20260503_150717. */
-export function parseSteamRecordingVideoName(fileName: string): { appId: SteamAppId; capturedAt?: Date } | undefined {
+export function parseSteamRecordingVideoName(
+  fileName: string,
+): { appId: SteamAppId; capturedAt?: Date } | undefined {
   const match = /^bg_(\d+)_(\d{8})_(\d{6})$/i.exec(fileName);
   if (!match) return undefined;
   const [, appId, date, time] = match;
@@ -102,7 +133,10 @@ export function parseSteamRecordingVideoName(fileName: string): { appId: SteamAp
 }
 
 function compareScreenshots(left: SteamScreenshot, right: SteamScreenshot): number {
-  return (right.createdAt?.getTime() ?? 0) - (left.createdAt?.getTime() ?? 0) || left.path.localeCompare(right.path);
+  return (
+    (right.createdAt?.getTime() ?? 0) - (left.createdAt?.getTime() ?? 0) ||
+    left.path.localeCompare(right.path)
+  );
 }
 
 async function readRecordingVideoDirectories(
@@ -119,7 +153,10 @@ async function readRecordingVideoDirectories(
       const parsed = parseSteamRecordingVideoName(entry.name);
       return parsed ? { ...parsed, path: path.join(videoPath, entry.name) } : undefined;
     })
-    .filter((entry): entry is { appId: SteamAppId; capturedAt?: Date; path: string } => entry !== undefined);
+    .filter(
+      (entry): entry is { appId: SteamAppId; capturedAt?: Date; path: string } =>
+        entry !== undefined,
+    );
 }
 
 async function readRecordingTimeline(
@@ -132,7 +169,11 @@ async function readRecordingTimeline(
   const rawTimeline = await readTimelineJson(timelinePath);
   const recordedAt = readTimelineDate(rawTimeline) ?? parsedName.capturedAt;
   const videoDirectory = findMatchingVideoDirectory(parsedName.appId, recordedAt, videoDirectories);
-  const chunkPaths = videoDirectory ? (await listFiles(videoDirectory.path)).filter((filePath) => path.extname(filePath).toLowerCase() === ".m4s").sort() : [];
+  const chunkPaths = videoDirectory
+    ? (await listFiles(videoDirectory.path))
+        .filter((filePath) => path.extname(filePath).toLowerCase() === ".m4s")
+        .sort()
+    : [];
 
   return {
     appId: parsedName.appId,
@@ -149,7 +190,9 @@ async function readRecordingTimeline(
 async function readTimelineJson(timelinePath: string): Promise<Record<string, unknown>> {
   try {
     const parsed: unknown = JSON.parse(await readFile(timelinePath, "utf8"));
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
   } catch {
     return {};
   }
@@ -162,7 +205,8 @@ function readTimelineDate(rawTimeline: Record<string, unknown>): Date | undefine
 
 function readNumberString(rawTimeline: Record<string, unknown>, key: string): number | undefined {
   const value = rawTimeline[key];
-  const numberValue = typeof value === "string" ? Number(value) : typeof value === "number" ? value : NaN;
+  const numberValue =
+    typeof value === "string" ? Number(value) : typeof value === "number" ? value : NaN;
   return Number.isFinite(numberValue) ? numberValue : undefined;
 }
 
@@ -174,7 +218,10 @@ function findMatchingVideoDirectory(
   const candidates = videoDirectories.filter((directory) => directory.appId === appId);
   if (!recordedAt) return candidates[0];
   return candidates.sort((left, right) => {
-    return Math.abs((left.capturedAt?.getTime() ?? 0) - recordedAt.getTime()) - Math.abs((right.capturedAt?.getTime() ?? 0) - recordedAt.getTime());
+    return (
+      Math.abs((left.capturedAt?.getTime() ?? 0) - recordedAt.getTime()) -
+      Math.abs((right.capturedAt?.getTime() ?? 0) - recordedAt.getTime())
+    );
   })[0];
 }
 
@@ -182,10 +229,22 @@ function parseCompactDateTime(value: string): Date | undefined {
   const match = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(value);
   if (!match) return undefined;
   const [, year, month, day, hour, minute, second] = match;
-  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), Number(second)));
+  const date = new Date(
+    Date.UTC(
+      Number(year),
+      Number(month) - 1,
+      Number(day),
+      Number(hour),
+      Number(minute),
+      Number(second),
+    ),
+  );
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
 function compareRecordings(left: SteamRecording, right: SteamRecording): number {
-  return (right.recordedAt?.getTime() ?? 0) - (left.recordedAt?.getTime() ?? 0) || left.timelinePath.localeCompare(right.timelinePath);
+  return (
+    (right.recordedAt?.getTime() ?? 0) - (left.recordedAt?.getTime() ?? 0) ||
+    left.timelinePath.localeCompare(right.timelinePath)
+  );
 }

@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamDataError
 
@@ -100,7 +100,7 @@ not capture any frames.
 
 `Error.stackTraceLimit`
 
-***
+---
 
 ### name
 
@@ -110,7 +110,7 @@ not capture any frames.
 
 `Error.name`
 
-***
+---
 
 ### cause?
 
@@ -122,7 +122,7 @@ The cause of the error.
 
 `Error.cause`
 
-***
+---
 
 ### message
 
@@ -132,7 +132,7 @@ The cause of the error.
 
 `Error.message`
 
-***
+---
 
 ### stack?
 
@@ -157,7 +157,7 @@ a string representing the location in the code at which
 ```js
 const myObject = {};
 Error.captureStackTrace(myObject);
-myObject.stack;  // Similar to `new Error().stack`
+myObject.stack; // Similar to `new Error().stack`
 ```
 
 The first line of the trace will be prefixed with
@@ -236,7 +236,7 @@ Create .stack property on a target object
 
 `Error.captureStackTrace`
 
-***
+---
 
 ### prepareStackTrace()
 
@@ -264,7 +264,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 `Error.prepareStackTrace`
 
-***
+---
 
 ### isError()
 

@@ -6,7 +6,9 @@ import { SteamClient } from "./steam-client";
 
 async function createFixture(rootPath: string, userId: string): Promise<string> {
   await mkdir(path.join(rootPath, "steamapps"), { recursive: true });
-  await mkdir(path.join(rootPath, "userdata", userId, "config", "cloudstorage"), { recursive: true });
+  await mkdir(path.join(rootPath, "userdata", userId, "config", "cloudstorage"), {
+    recursive: true,
+  });
   await writeFile(
     path.join(rootPath, "steamapps", "libraryfolders.vdf"),
     `"libraryfolders"
@@ -22,7 +24,14 @@ async function createFixture(rootPath: string, userId: string): Promise<string> 
 }
 `,
   );
-  const collectionsPath = path.join(rootPath, "userdata", userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+  const collectionsPath = path.join(
+    rootPath,
+    "userdata",
+    userId,
+    "config",
+    "cloudstorage",
+    "cloud-storage-namespace-1.json",
+  );
   await writeFile(
     collectionsPath,
     JSON.stringify([
@@ -30,7 +39,12 @@ async function createFixture(rootPath: string, userId: string): Promise<string> 
         "user-collections.from-tag-Favorites",
         {
           key: "user-collections.from-tag-Favorites",
-          value: JSON.stringify({ id: "from-tag-Favorites", name: "Favorites", added: [111111], removed: [] }),
+          value: JSON.stringify({
+            id: "from-tag-Favorites",
+            name: "Favorites",
+            added: [111111],
+            removed: [],
+          }),
         },
       ],
     ]),
@@ -55,7 +69,9 @@ async function createLibraryCacheFixture(rootPath: string, userId: string): Prom
         {
           version: 2,
           data: {
-            vecHighlight: [{ strID: "EXAMPLE_ACHIEVEMENT", strName: "Example Puzzle", bAchieved: true }],
+            vecHighlight: [
+              { strID: "EXAMPLE_ACHIEVEMENT", strName: "Example Puzzle", bAchieved: true },
+            ],
             vecUnachieved: [],
             vecAchievedHidden: [],
             nTotal: 1,
@@ -68,7 +84,9 @@ async function createLibraryCacheFixture(rootPath: string, userId: string): Prom
   await writeFile(
     path.join(cachePath, "achievement_progress.json"),
     JSON.stringify({
-      mapCache: [[111111, { appid: 111111, unlocked: 1, total: 1, percentage: 100, all_unlocked: true }]],
+      mapCache: [
+        [111111, { appid: 111111, unlocked: 1, total: 1, percentage: 100, all_unlocked: true }],
+      ],
     }),
   );
 }
@@ -81,17 +99,35 @@ async function createArtworkFixture(rootPath: string): Promise<void> {
 }
 
 async function createMediaFixture(rootPath: string, userId: string): Promise<void> {
-  const screenshotsPath = path.join(rootPath, "userdata", userId, "760", "remote", "111111", "screenshots");
+  const screenshotsPath = path.join(
+    rootPath,
+    "userdata",
+    userId,
+    "760",
+    "remote",
+    "111111",
+    "screenshots",
+  );
   const thumbnailsPath = path.join(screenshotsPath, "thumbnails");
   await mkdir(thumbnailsPath, { recursive: true });
   await writeFile(path.join(screenshotsPath, "20260503150717_1.jpg"), "");
   await writeFile(path.join(thumbnailsPath, "20260503150717_1.jpg"), "");
 
   const timelinePath = path.join(rootPath, "userdata", userId, "gamerecordings", "timelines");
-  const videoPath = path.join(rootPath, "userdata", userId, "gamerecordings", "video", "bg_111111_20260503_150717");
+  const videoPath = path.join(
+    rootPath,
+    "userdata",
+    userId,
+    "gamerecordings",
+    "video",
+    "bg_111111_20260503_150717",
+  );
   await mkdir(timelinePath, { recursive: true });
   await mkdir(videoPath, { recursive: true });
-  await writeFile(path.join(timelinePath, "timeline_11111120260503_150717.json"), JSON.stringify({ daterecorded: "1777811237" }));
+  await writeFile(
+    path.join(timelinePath, "timeline_11111120260503_150717.json"),
+    JSON.stringify({ daterecorded: "1777811237" }),
+  );
   await writeFile(path.join(videoPath, "chunk-stream0-00001.m4s"), "");
 }
 
@@ -106,7 +142,9 @@ describe("SteamClient", () => {
     await expect(steam.users()).resolves.toEqual([userId]);
     await expect(steam.resolveUserId()).resolves.toBe(userId);
     await expect(steam.libraryFolders()).resolves.toHaveLength(1);
-    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites", appIds: [111111] }]);
+    await expect(steam.collections.list()).resolves.toMatchObject([
+      { name: "Favorites", appIds: [111111] },
+    ]);
   });
 
   test("reads non-Steam shortcuts", async () => {
@@ -117,7 +155,9 @@ describe("SteamClient", () => {
 
     const steam = new SteamClient({ rootPath });
 
-    await expect(steam.shortcuts.list()).resolves.toMatchObject([{ appName: "Example Shortcut", tags: ["Launcher"] }]);
+    await expect(steam.shortcuts.list()).resolves.toMatchObject([
+      { appName: "Example Shortcut", tags: ["Launcher"] },
+    ]);
   });
 
   test("writes immediate shortcut changes", async () => {
@@ -136,7 +176,11 @@ describe("SteamClient", () => {
       },
       { guardSteamProcess: false },
     );
-    await steam.shortcuts.update(-222222222, { appName: "Example Extra Updated" }, { guardSteamProcess: false });
+    await steam.shortcuts.update(
+      -222222222,
+      { appName: "Example Extra Updated" },
+      { guardSteamProcess: false },
+    );
 
     await expect(steam.shortcuts.list()).resolves.toMatchObject([
       { appName: "Example Shortcut" },
@@ -164,7 +208,9 @@ describe("SteamClient", () => {
       { guardSteamProcess: false },
     );
 
-    await expect(steam.shortcuts.list()).resolves.toMatchObject([{ appName: "Example Extra", tags: ["Imported"] }]);
+    await expect(steam.shortcuts.list()).resolves.toMatchObject([
+      { appName: "Example Extra", tags: ["Imported"] },
+    ]);
   });
 
   test("lists and restores shortcut backups", async () => {
@@ -197,9 +243,13 @@ describe("SteamClient", () => {
 
     const steam = new SteamClient({ rootPath });
 
-    await expect(steam.libraryCache.app(111111)).resolves.toMatchObject({ achievements: { total: 1, achieved: 1 } });
+    await expect(steam.libraryCache.app(111111)).resolves.toMatchObject({
+      achievements: { total: 1, achieved: 1 },
+    });
     await expect(steam.libraryCache.list()).resolves.toMatchObject([{ appId: 111111 }]);
-    await expect(steam.libraryCache.achievementProgress()).resolves.toMatchObject([{ appId: 111111, percentage: 100 }]);
+    await expect(steam.libraryCache.achievementProgress()).resolves.toMatchObject([
+      { appId: 111111, percentage: 100 },
+    ]);
   });
 
   test("reads artwork paths", async () => {
@@ -224,11 +274,23 @@ describe("SteamClient", () => {
 
     const steam = new SteamClient({ rootPath, userId });
 
-    await expect(steam.media.screenshots()).resolves.toMatchObject([{ appId: 111111, fileName: "20260503150717_1.jpg" }]);
+    await expect(steam.media.screenshots()).resolves.toMatchObject([
+      { appId: 111111, fileName: "20260503150717_1.jpg" },
+    ]);
     await expect(steam.media.screenshotsForApp(111111)).resolves.toMatchObject([
       {
         appId: 111111,
-        thumbnailPath: path.join(rootPath, "userdata", userId, "760", "remote", "111111", "screenshots", "thumbnails", "20260503150717_1.jpg"),
+        thumbnailPath: path.join(
+          rootPath,
+          "userdata",
+          userId,
+          "760",
+          "remote",
+          "111111",
+          "screenshots",
+          "thumbnails",
+          "20260503150717_1.jpg",
+        ),
       },
     ]);
   });
@@ -241,7 +303,9 @@ describe("SteamClient", () => {
 
     const steam = new SteamClient({ rootPath, userId });
 
-    await expect(steam.media.recordings()).resolves.toMatchObject([{ appId: 111111, chunkPaths: [expect.stringContaining("chunk-stream0-00001.m4s")] }]);
+    await expect(steam.media.recordings()).resolves.toMatchObject([
+      { appId: 111111, chunkPaths: [expect.stringContaining("chunk-stream0-00001.m4s")] },
+    ]);
     await expect(steam.media.recordingsForApp(111111)).resolves.toMatchObject([{ appId: 111111 }]);
   });
 
@@ -288,7 +352,10 @@ describe("SteamClient", () => {
       { name: "Co-op", appIds: [111111, 222222] },
       { guardSteamProcess: false },
     );
-    await steam.collections.addApps("uc-co-op", [333333], { backup: false, guardSteamProcess: false });
+    await steam.collections.addApps("uc-co-op", [333333], {
+      backup: false,
+      guardSteamProcess: false,
+    });
 
     expect(result.backupPath).toEndWith(".bak");
     await expect(readFile(collectionsPath, "utf8")).resolves.toContain("Co-op");
@@ -367,9 +434,13 @@ describe("SteamClient", () => {
     });
 
     expect(preview.created).toMatchObject([{ name: "Co-op" }]);
-    expect(preview.renamed).toMatchObject([{ before: { name: "Favorites" }, after: { name: "Faves" } }]);
+    expect(preview.renamed).toMatchObject([
+      { before: { name: "Favorites" }, after: { name: "Faves" } },
+    ]);
     expect(preview.appChanges).toMatchObject([{ addedAppIds: [222222], removedAppIds: [] }]);
-    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites", appIds: [111111] }]);
+    await expect(steam.collections.list()).resolves.toMatchObject([
+      { name: "Favorites", appIds: [111111] },
+    ]);
   });
 
   test("diffs collection changes without writing", async () => {
@@ -385,9 +456,14 @@ describe("SteamClient", () => {
 
     expect(diff.changed).toBe(true);
     expect(diff.before).toMatchObject([{ name: "Favorites", appIds: [111111] }]);
-    expect(diff.after).toMatchObject([{ name: "Co-op" }, { name: "Favorites", appIds: [111111, 222222] }]);
+    expect(diff.after).toMatchObject([
+      { name: "Co-op" },
+      { name: "Favorites", appIds: [111111, 222222] },
+    ]);
     expect(diff.rawBefore).not.toEqual(diff.rawAfter);
-    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites", appIds: [111111] }]);
+    await expect(steam.collections.list()).resolves.toMatchObject([
+      { name: "Favorites", appIds: [111111] },
+    ]);
   });
 
   test("diffs explicit edit sessions", async () => {
@@ -411,7 +487,10 @@ describe("SteamClient", () => {
     await createFixture(rootPath, userId);
     const steam = new SteamClient({ rootPath, userId });
 
-    await steam.collections.create({ name: "Co-op", appIds: [111111] }, { guardSteamProcess: false });
+    await steam.collections.create(
+      { name: "Co-op", appIds: [111111] },
+      { guardSteamProcess: false },
+    );
     const [backup] = await steam.backups.list();
 
     expect(backup?.path).toEndWith(".bak");
@@ -426,22 +505,37 @@ describe("SteamClient", () => {
     const steam = new SteamClient({ rootPath, userId });
 
     {
-      await using collections = await steam.collections.edit({ backup: false, guardSteamProcess: false });
+      await using collections = await steam.collections.edit({
+        backup: false,
+        guardSteamProcess: false,
+      });
       collections.create({ name: "Disposable", appIds: [111111] });
     }
 
-    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Disposable" }, { name: "Favorites" }]);
+    await expect(steam.collections.list()).resolves.toMatchObject([
+      { name: "Disposable" },
+      { name: "Favorites" },
+    ]);
   });
 
   test("asks for explicit user when multiple collection users exist", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
     for (const userId of ["1", "2"]) {
-      const filePath = path.join(rootPath, "userdata", userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+      const filePath = path.join(
+        rootPath,
+        "userdata",
+        userId,
+        "config",
+        "cloudstorage",
+        "cloud-storage-namespace-1.json",
+      );
       await mkdir(path.dirname(filePath), { recursive: true });
       await writeFile(filePath, "[]");
     }
 
-    await expect(new SteamClient({ rootPath }).resolveUserId()).rejects.toThrow(SteamDataNotFoundError);
+    await expect(new SteamClient({ rootPath }).resolveUserId()).rejects.toThrow(
+      SteamDataNotFoundError,
+    );
   });
 });
 

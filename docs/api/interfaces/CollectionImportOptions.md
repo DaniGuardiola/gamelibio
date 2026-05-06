@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / CollectionImportOptions
 
@@ -14,7 +14,7 @@ Collection import behavior options.
 
 > `optional` **mode?**: `"replace"` \| `"merge"`
 
-***
+---
 
 ### preserveIds?
 

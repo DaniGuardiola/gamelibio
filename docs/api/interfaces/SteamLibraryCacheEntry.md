@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamLibraryCacheEntry
 
@@ -14,13 +14,13 @@ Per-app metadata from userdata/<userId>/config/librarycache/<appid>.json.
 
 > **appId**: `number`
 
-***
+---
 
 ### path
 
 > **path**: `string`
 
-***
+---
 
 ### achievements
 
@@ -46,7 +46,7 @@ Per-app metadata from userdata/<userId>/config/librarycache/<appid>.json.
 
 > **achievedHidden**: [`SteamCachedAchievement`](SteamCachedAchievement.md)[]
 
-***
+---
 
 ### raw
 

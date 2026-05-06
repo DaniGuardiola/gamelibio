@@ -9,5 +9,6 @@
 - Use fixtures and `/tmp` for tests that touch files.
 - Use synthetic ids, account names, app names, and paths in docs/tests/fixtures. Do not copy real local Steam data into repo files.
 - Update README/docs when user-facing behavior, API shape, or workflows change.
-- Run `bun test`, `bun run typecheck`, and `bun run build` before finishing code changes.
+- Run `bun test`, `bun run typecheck`, `bun run build`, `bun run lint`, and `bun run fmt:check` before finishing code changes.
 - Regenerate API docs with `bun run docs:api` when exported API changes.
+- Run `bun run fmt` after regenerating API docs.

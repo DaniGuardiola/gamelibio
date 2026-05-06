@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamShortcutsApi
 
@@ -50,7 +50,7 @@ List non-Steam shortcuts for a user.
 
 `Promise`\<[`SteamShortcut`](../interfaces/SteamShortcut.md)[]\>
 
-***
+---
 
 ### raw()
 
@@ -68,7 +68,7 @@ Read the raw parsed shortcuts.vdf object.
 
 `Promise`\<[`BinaryVdfObject`](../interfaces/BinaryVdfObject.md)\>
 
-***
+---
 
 ### listBackups()
 
@@ -86,7 +86,7 @@ List shortcut backups for a user, newest first.
 
 `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
-***
+---
 
 ### previewBackupPrune()
 
@@ -108,7 +108,7 @@ Preview shortcut backups that would be deleted by retention options.
 
 `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
-***
+---
 
 ### pruneBackups()
 
@@ -130,7 +130,7 @@ Delete shortcut backups that match retention options.
 
 `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
-***
+---
 
 ### restoreBackup()
 
@@ -152,7 +152,7 @@ Restore one shortcut backup.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### restoreLatestBackup()
 
@@ -170,7 +170,7 @@ Restore the newest shortcut backup.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### create()
 
@@ -196,7 +196,7 @@ Create a shortcut and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### update()
 
@@ -226,7 +226,7 @@ Update a shortcut and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### delete()
 
@@ -252,7 +252,7 @@ Delete a shortcut and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### batch()
 
@@ -278,7 +278,7 @@ Run multiple edits in memory and write once at the end.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### edit()
 

@@ -17,7 +17,10 @@ export async function readTextFile(filePath: string): Promise<string> {
 
 export async function writeTextFileAtomic(filePath: string, contents: string): Promise<void> {
   const directory = path.dirname(filePath);
-  const tempPath = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`);
+  const tempPath = path.join(
+    directory,
+    `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`,
+  );
 
   await writeFile(tempPath, contents, "utf8");
   await rename(tempPath, filePath);
@@ -25,7 +28,10 @@ export async function writeTextFileAtomic(filePath: string, contents: string): P
 
 export async function writeBinaryFileAtomic(filePath: string, contents: Uint8Array): Promise<void> {
   const directory = path.dirname(filePath);
-  const tempPath = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`);
+  const tempPath = path.join(
+    directory,
+    `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`,
+  );
 
   await mkdir(directory, { recursive: true });
   await writeFile(tempPath, contents);
@@ -42,7 +48,9 @@ export async function createTimestampedBackup(filePath: string): Promise<string>
 export async function listFiles(directory: string): Promise<string[]> {
   try {
     const entries = await readdir(directory, { withFileTypes: true });
-    return entries.filter((entry) => entry.isFile()).map((entry) => path.join(directory, entry.name));
+    return entries
+      .filter((entry) => entry.isFile())
+      .map((entry) => path.join(directory, entry.name));
   } catch {
     return [];
   }

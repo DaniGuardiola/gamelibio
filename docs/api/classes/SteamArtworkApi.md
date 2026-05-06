@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamArtworkApi
 
@@ -36,7 +36,7 @@ Read cached artwork paths for all apps.
 
 `Promise`\<[`SteamArtworkPaths`](../interfaces/SteamArtworkPaths.md)[]\>
 
-***
+---
 
 ### app()
 

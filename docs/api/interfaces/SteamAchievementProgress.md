@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamAchievementProgress
 
@@ -14,43 +14,43 @@ Global achievement progress row from userdata/<userId>/config/librarycache/achie
 
 > **appId**: `number`
 
-***
+---
 
 ### unlocked
 
 > **unlocked**: `number`
 
-***
+---
 
 ### total
 
 > **total**: `number`
 
-***
+---
 
 ### percentage
 
 > **percentage**: `number`
 
-***
+---
 
 ### allUnlocked
 
 > **allUnlocked**: `boolean`
 
-***
+---
 
 ### cacheTime?
 
 > `optional` **cacheTime?**: `Date`
 
-***
+---
 
 ### vetted?
 
 > `optional` **vetted?**: `boolean`
 
-***
+---
 
 ### raw
 

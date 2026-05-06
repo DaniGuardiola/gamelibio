@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / ExportedSteamCollection
 
@@ -14,13 +14,13 @@ One portable collection entry.
 
 > **name**: `string`
 
-***
+---
 
 ### appIds
 
 > **appIds**: `number`[]
 
-***
+---
 
 ### id?
 

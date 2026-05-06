@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / CollectionEditPreview
 
@@ -18,13 +18,13 @@ Summary of collection changes between two in-memory states.
 
 > **created**: [`SteamCollection`](SteamCollection.md)[]
 
-***
+---
 
 ### deleted
 
 > **deleted**: [`SteamCollection`](SteamCollection.md)[]
 
-***
+---
 
 ### renamed
 
@@ -38,7 +38,7 @@ Summary of collection changes between two in-memory states.
 
 > **after**: [`SteamCollection`](SteamCollection.md)
 
-***
+---
 
 ### appChanges
 

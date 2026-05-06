@@ -1,4 +1,9 @@
-import { readRecordings, readRecordingsForApp, readScreenshots, readScreenshotsForApp } from "./media";
+import {
+  readRecordings,
+  readRecordingsForApp,
+  readScreenshots,
+  readScreenshotsForApp,
+} from "./media";
 import { resolveSteamUserId } from "./paths";
 import type { SteamAppId, SteamRecording, SteamScreenshot, SteamUserId } from "./types";
 
@@ -16,7 +21,11 @@ export class SteamMediaApi {
 
   /** List screenshots for one app and user. */
   async screenshotsForApp(appId: SteamAppId, userId = this.userId): Promise<SteamScreenshot[]> {
-    return await readScreenshotsForApp(this.rootPath, await resolveSteamUserId(this.rootPath, userId), appId);
+    return await readScreenshotsForApp(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, userId),
+      appId,
+    );
   }
 
   /** List game recordings across all apps for a user. */
@@ -26,6 +35,10 @@ export class SteamMediaApi {
 
   /** List game recordings for one app and user. */
   async recordingsForApp(appId: SteamAppId, userId = this.userId): Promise<SteamRecording[]> {
-    return await readRecordingsForApp(this.rootPath, await resolveSteamUserId(this.rootPath, userId), appId);
+    return await readRecordingsForApp(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, userId),
+      appId,
+    );
   }
 }

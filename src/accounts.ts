@@ -47,7 +47,8 @@ export async function readSteamAccounts(rootPath: string): Promise<SteamAccount[
       accountName: stringValue(raw.AccountName),
       personaName: stringValue(raw.PersonaName),
       mostRecent: raw.MostRecent === "1",
-      hasCollections: existing?.hasCollections ?? (await pathExists(getCollectionsPath(rootPath, userId))),
+      hasCollections:
+        existing?.hasCollections ?? (await pathExists(getCollectionsPath(rootPath, userId))),
       raw,
     });
   }

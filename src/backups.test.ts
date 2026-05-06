@@ -15,8 +15,19 @@ import {
   selectBackupsToPrune,
 } from "./backups";
 
-async function createCollectionFile(rootPath: string, userId: string, contents: string): Promise<string> {
-  const filePath = path.join(rootPath, "userdata", userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+async function createCollectionFile(
+  rootPath: string,
+  userId: string,
+  contents: string,
+): Promise<string> {
+  const filePath = path.join(
+    rootPath,
+    "userdata",
+    userId,
+    "config",
+    "cloudstorage",
+    "cloud-storage-namespace-1.json",
+  );
   await mkdir(path.dirname(filePath), { recursive: true });
   await writeFile(filePath, contents);
   return filePath;
@@ -64,15 +75,13 @@ describe("collection backups", () => {
     await writeFile(middlePath, "middle");
     await writeFile(newestPath, "newest");
 
-    await expect(previewCollectionBackupPrune(rootPath, userId, { keepLatest: 1 })).resolves.toMatchObject([
-      { path: middlePath },
-      { path: oldPath },
-    ]);
+    await expect(
+      previewCollectionBackupPrune(rootPath, userId, { keepLatest: 1 }),
+    ).resolves.toMatchObject([{ path: middlePath }, { path: oldPath }]);
 
-    await expect(pruneCollectionBackups(rootPath, userId, { keepLatest: 1 })).resolves.toMatchObject([
-      { path: middlePath },
-      { path: oldPath },
-    ]);
+    await expect(
+      pruneCollectionBackups(rootPath, userId, { keepLatest: 1 }),
+    ).resolves.toMatchObject([{ path: middlePath }, { path: oldPath }]);
     await expect(access(newestPath)).resolves.toBeNull();
     await expect(access(middlePath)).rejects.toThrow();
     await expect(access(oldPath)).rejects.toThrow();
@@ -126,11 +135,15 @@ describe("shortcut backups", () => {
     await writeFile(newPath, "new");
 
     await expect(
-      previewShortcutBackupPrune(rootPath, userId, { olderThan: new Date("2026-05-06T10:00:00.000Z") }),
+      previewShortcutBackupPrune(rootPath, userId, {
+        olderThan: new Date("2026-05-06T10:00:00.000Z"),
+      }),
     ).resolves.toMatchObject([{ path: oldPath }]);
     await expect(access(oldPath)).resolves.toBeNull();
 
-    await pruneShortcutBackups(rootPath, userId, { olderThan: new Date("2026-05-06T10:00:00.000Z") });
+    await pruneShortcutBackups(rootPath, userId, {
+      olderThan: new Date("2026-05-06T10:00:00.000Z"),
+    });
     await expect(access(oldPath)).rejects.toThrow();
     await expect(access(newPath)).resolves.toBeNull();
   });
@@ -138,7 +151,9 @@ describe("shortcut backups", () => {
 
 describe("backup pruning", () => {
   test("selects nothing when no retention options are provided", () => {
-    const backups = [{ path: "newest", originalPath: "file", createdAt: new Date("2026-05-06T12:00:00.000Z") }];
+    const backups = [
+      { path: "newest", originalPath: "file", createdAt: new Date("2026-05-06T12:00:00.000Z") },
+    ];
 
     expect(selectBackupsToPrune(backups)).toEqual([]);
   });
@@ -151,7 +166,10 @@ describe("backup pruning", () => {
     ];
 
     expect(
-      selectBackupsToPrune(backups, { keepLatest: 1, olderThan: new Date("2026-05-06T11:00:00.000Z") }),
+      selectBackupsToPrune(backups, {
+        keepLatest: 1,
+        olderThan: new Date("2026-05-06T11:00:00.000Z"),
+      }),
     ).toMatchObject([{ path: "middle" }, { path: "oldest" }]);
   });
 });

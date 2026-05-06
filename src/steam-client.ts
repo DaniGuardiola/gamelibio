@@ -1,7 +1,12 @@
 import { readSteamAccounts } from "./accounts";
 import { SteamBackupsApi } from "./backups-api";
 import { SteamArtworkApi } from "./artwork-api";
-import { readCollections, readRawCollectionsNamespace, writeCollections, writeRawCollectionsNamespace } from "./collections";
+import {
+  readCollections,
+  readRawCollectionsNamespace,
+  writeCollections,
+  writeRawCollectionsNamespace,
+} from "./collections";
 import { SteamCollectionsApi } from "./collections-api";
 import { findSteamRoot } from "./discovery";
 import { readInstalledApps, readLibraryFolders } from "./library-folders";
@@ -117,9 +122,14 @@ export class SteamClient {
     options: WriteOptions = {},
     userId = this.userId,
   ): Promise<WriteResult> {
-    return await writeRawCollectionsNamespace(this.rootPath, await this.resolveUserId(userId), namespace, {
-      backup: options.backup ?? this.backupOnWrite,
-      guardSteamProcess: options.guardSteamProcess,
-    });
+    return await writeRawCollectionsNamespace(
+      this.rootPath,
+      await this.resolveUserId(userId),
+      namespace,
+      {
+        backup: options.backup ?? this.backupOnWrite,
+        guardSteamProcess: options.guardSteamProcess,
+      },
+    );
   }
 }

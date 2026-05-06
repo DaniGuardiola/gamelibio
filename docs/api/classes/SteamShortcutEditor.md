@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamShortcutEditor
 
@@ -48,7 +48,7 @@ Return current in-memory shortcuts.
 
 [`SteamShortcut`](../interfaces/SteamShortcut.md)[]
 
-***
+---
 
 ### create()
 
@@ -66,7 +66,7 @@ Create a shortcut in memory.
 
 `this`
 
-***
+---
 
 ### update()
 
@@ -88,7 +88,7 @@ Update a shortcut in memory by app id.
 
 `this`
 
-***
+---
 
 ### delete()
 
@@ -106,7 +106,7 @@ Delete a shortcut in memory by app id.
 
 `this`
 
-***
+---
 
 ### commit()
 
@@ -124,7 +124,7 @@ Write current in-memory shortcuts to disk.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### \[asyncDispose\]()
 

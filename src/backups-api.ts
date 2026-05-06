@@ -21,8 +21,15 @@ export class SteamBackupsApi {
   }
 
   /** Preview collection backups that would be deleted by retention options. */
-  async previewPrune(options: BackupPruneOptions = {}, userId = this.userId): Promise<SteamBackup[]> {
-    return await previewCollectionBackupPrune(this.rootPath, await this.resolveUserId(userId), options);
+  async previewPrune(
+    options: BackupPruneOptions = {},
+    userId = this.userId,
+  ): Promise<SteamBackup[]> {
+    return await previewCollectionBackupPrune(
+      this.rootPath,
+      await this.resolveUserId(userId),
+      options,
+    );
   }
 
   /** Delete collection backups that match retention options. */
@@ -32,7 +39,11 @@ export class SteamBackupsApi {
 
   /** Restore one collection backup. */
   async restore(backupPath: string, userId = this.userId): Promise<WriteResult> {
-    return await restoreCollectionBackup(this.rootPath, await this.resolveUserId(userId), backupPath);
+    return await restoreCollectionBackup(
+      this.rootPath,
+      await this.resolveUserId(userId),
+      backupPath,
+    );
   }
 
   /** Restore the newest collection backup. */

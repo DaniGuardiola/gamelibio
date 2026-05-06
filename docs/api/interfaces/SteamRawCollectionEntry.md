@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamRawCollectionEntry
 
@@ -18,38 +18,38 @@ Raw entry object from Steam's collection cloudstorage namespace.
 
 > **key**: `string`
 
-***
+---
 
 ### timestamp?
 
 > `optional` **timestamp?**: `number`
 
-***
+---
 
 ### value
 
 > **value**: `string`
 
-***
+---
 
 ### version?
 
 > `optional` **version?**: `string`
 
-***
+---
 
 ### conflictResolutionMethod?
 
 > `optional` **conflictResolutionMethod?**: `string`
 
-***
+---
 
 ### strMethodId?
 
 > `optional` **strMethodId?**: `string`
 
-***
+---
 
-### is\_deleted?
+### is_deleted?
 
-> `optional` **is\_deleted?**: `boolean`
+> `optional` **is_deleted?**: `boolean`

@@ -61,11 +61,7 @@ Use explicit `rootPath` when discovery finds no root or more than one root.
 
 ```ts
 const roots = await findSteamRoots({
-  candidates: [
-    "D:\\SteamLibrary",
-    "/mnt/d/SteamLibrary",
-    "/home/me/.local/share/Steam",
-  ],
+  candidates: ["D:\\SteamLibrary", "/mnt/d/SteamLibrary", "/home/me/.local/share/Steam"],
 });
 
 const steam = new SteamClient({
@@ -397,10 +393,7 @@ The edit session commits when the `await using` binding goes out of scope.
 ## Disable backups
 
 ```ts
-await steam.collections.create(
-  { name: "Temporary", appIds: [111111] },
-  { backup: false },
-);
+await steam.collections.create({ name: "Temporary", appIds: [111111] }, { backup: false });
 ```
 
 Backups are enabled by default.

@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { parseLibraryFolders, readAppManifest, readInstalledApps, readLibraryFolders } from "./library-folders";
+import {
+  parseLibraryFolders,
+  readAppManifest,
+  readInstalledApps,
+  readLibraryFolders,
+} from "./library-folders";
 import { parseVdf } from "./vdf";
 
 describe("parseLibraryFolders", () => {

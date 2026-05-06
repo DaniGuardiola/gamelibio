@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamLibraryCacheSection
 
@@ -16,7 +16,7 @@
 
 > `optional` **version?**: `number`
 
-***
+---
 
 ### data?
 

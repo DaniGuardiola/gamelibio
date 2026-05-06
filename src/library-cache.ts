@@ -13,7 +13,10 @@ import type {
 } from "./types";
 
 /** Read all per-app library cache entries for a user. */
-export async function readLibraryCache(rootPath: string, userId: SteamUserId): Promise<SteamLibraryCacheEntry[]> {
+export async function readLibraryCache(
+  rootPath: string,
+  userId: SteamUserId,
+): Promise<SteamLibraryCacheEntry[]> {
   const cachePath = getLibraryCachePath(rootPath, userId);
   if (!(await pathExists(cachePath))) return [];
 
@@ -23,9 +26,9 @@ export async function readLibraryCache(rootPath: string, userId: SteamUserId): P
     .map((entry) => Number(path.basename(entry.name, ".json")))
     .sort((left, right) => left - right);
 
-  return (await Promise.all(appIds.map((appId) => readLibraryCacheApp(rootPath, userId, appId)))).filter(
-    (entry): entry is SteamLibraryCacheEntry => entry !== undefined,
-  );
+  return (
+    await Promise.all(appIds.map((appId) => readLibraryCacheApp(rootPath, userId, appId)))
+  ).filter((entry): entry is SteamLibraryCacheEntry => entry !== undefined);
 }
 
 /** Read one per-app library cache entry for a user. Missing files return undefined. */
@@ -50,7 +53,11 @@ export async function readAchievementProgress(
 }
 
 /** Parse one per-app library cache JSON file. */
-export function parseLibraryCacheApp(appId: SteamAppId, filePath: string, contents: string): SteamLibraryCacheEntry {
+export function parseLibraryCacheApp(
+  appId: SteamAppId,
+  filePath: string,
+  contents: string,
+): SteamLibraryCacheEntry {
   const raw = parseCacheNamespace(contents);
   const achievements = readAchievementsSection(raw);
 
@@ -70,7 +77,12 @@ export function parseAchievementProgress(contents: string): SteamAchievementProg
 
   const progress = mapCache
     .map((entry) => {
-      if (!Array.isArray(entry) || entry.length < 2 || typeof entry[0] !== "number" || !isRecord(entry[1])) {
+      if (
+        !Array.isArray(entry) ||
+        entry.length < 2 ||
+        typeof entry[0] !== "number" ||
+        !isRecord(entry[1])
+      ) {
         return undefined;
       }
       const value = entry[1];
@@ -100,7 +112,9 @@ function parseCacheNamespace(contents: string): SteamLibraryCacheNamespace {
   return value as SteamLibraryCacheNamespace;
 }
 
-function readAchievementsSection(raw: SteamLibraryCacheNamespace): SteamLibraryCacheEntry["achievements"] {
+function readAchievementsSection(
+  raw: SteamLibraryCacheNamespace,
+): SteamLibraryCacheEntry["achievements"] {
   const section = raw.find(([key]) => key === "achievements")?.[1];
   const data = isRecord(section) && isRecord(section.data) ? section.data : {};
 

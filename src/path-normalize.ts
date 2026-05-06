@@ -7,7 +7,13 @@ export function normalizeSteamPath(steamPath: string, rootPath: string): string 
   const steamDrive = steamPath.slice(0, 1).toLowerCase();
 
   if (rootDrive && rootDrive === steamDrive) {
-    return path.join(`/mnt/${steamDrive}`, ...steamPath.slice(3).split(/[\\/]+/).filter(Boolean));
+    return path.join(
+      `/mnt/${steamDrive}`,
+      ...steamPath
+        .slice(3)
+        .split(/[\\/]+/)
+        .filter(Boolean),
+    );
   }
 
   return steamPath;

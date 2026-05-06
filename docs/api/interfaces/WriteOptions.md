@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / WriteOptions
 
@@ -14,7 +14,7 @@ Write behavior options.
 
 > `optional` **backup?**: `boolean`
 
-***
+---
 
 ### guardSteamProcess?
 

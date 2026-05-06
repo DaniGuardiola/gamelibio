@@ -122,7 +122,9 @@ describe("collection namespace mutations", () => {
 
 describe("collection import and export", () => {
   test("exports active collections to portable data", () => {
-    const exported = exportCollections(parseCollections(parseRawCollectionsNamespace(namespaceJson)));
+    const exported = exportCollections(
+      parseCollections(parseRawCollectionsNamespace(namespaceJson)),
+    );
 
     expect(exported).toEqual({
       version: 1,
@@ -172,18 +174,32 @@ describe("collection file io", () => {
   test("reads and writes collections with a backup by default", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
     const userId = "123";
-    const collectionsPath = path.join(rootPath, "userdata", userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+    const collectionsPath = path.join(
+      rootPath,
+      "userdata",
+      userId,
+      "config",
+      "cloudstorage",
+      "cloud-storage-namespace-1.json",
+    );
     await mkdir(path.dirname(collectionsPath), { recursive: true });
     await writeFile(collectionsPath, namespaceJson);
 
     const collections = await readCollections(rootPath, userId);
-    const result = await writeCollections(rootPath, userId, [{ ...collections[0]!, name: "Puzzle Games" }], {
-      guardSteamProcess: false,
-    });
+    const result = await writeCollections(
+      rootPath,
+      userId,
+      [{ ...collections[0]!, name: "Puzzle Games" }],
+      {
+        guardSteamProcess: false,
+      },
+    );
 
     expect(result.path).toBe(collectionsPath);
     expect(result.backupPath).toEndWith(".bak");
     await expect(readFile(result.backupPath!, "utf8")).resolves.toBe(namespaceJson);
-    await expect(readCollections(rootPath, userId)).resolves.toMatchObject([{ name: "Puzzle Games" }]);
+    await expect(readCollections(rootPath, userId)).resolves.toMatchObject([
+      { name: "Puzzle Games" },
+    ]);
   });
 });

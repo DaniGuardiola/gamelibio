@@ -42,10 +42,22 @@ describe("parseLoginUsers", () => {
 describe("readSteamAccounts", () => {
   test("combines userdata folders with login metadata", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
-    await mkdir(path.join(rootPath, "userdata", "123456789", "config", "cloudstorage"), { recursive: true });
+    await mkdir(path.join(rootPath, "userdata", "123456789", "config", "cloudstorage"), {
+      recursive: true,
+    });
     await mkdir(path.join(rootPath, "userdata", "123"), { recursive: true });
     await mkdir(path.join(rootPath, "config"), { recursive: true });
-    await writeFile(path.join(rootPath, "userdata", "123456789", "config", "cloudstorage", "cloud-storage-namespace-1.json"), "[]");
+    await writeFile(
+      path.join(
+        rootPath,
+        "userdata",
+        "123456789",
+        "config",
+        "cloudstorage",
+        "cloud-storage-namespace-1.json",
+      ),
+      "[]",
+    );
     await writeFile(
       path.join(rootPath, "config", "loginusers.vdf"),
       `"users"

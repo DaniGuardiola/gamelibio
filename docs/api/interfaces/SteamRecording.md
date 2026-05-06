@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamRecording
 
@@ -14,43 +14,43 @@ Steam game recording metadata and local media chunks.
 
 > **appId**: `number`
 
-***
+---
 
 ### timelinePath
 
 > **timelinePath**: `string`
 
-***
+---
 
 ### videoDirectoryPath?
 
 > `optional` **videoDirectoryPath?**: `string`
 
-***
+---
 
 ### chunkPaths
 
 > **chunkPaths**: `string`[]
 
-***
+---
 
 ### recordedAt?
 
 > `optional` **recordedAt?**: `Date`
 
-***
+---
 
 ### startTime?
 
 > `optional` **startTime?**: `number`
 
-***
+---
 
 ### endTime?
 
 > `optional` **endTime?**: `number`
 
-***
+---
 
 ### rawTimeline?
 

@@ -4,7 +4,7 @@ import { SteamDataParseError } from "./errors";
 import { pathExists, readTextFile } from "./fs";
 import { normalizeSteamPath } from "./path-normalize";
 import { getLibraryFoldersPath } from "./paths";
-import type { InstalledSteamApp, SteamAppId, SteamLibraryFolder, VdfObject } from "./types";
+import type { InstalledSteamApp, SteamLibraryFolder, VdfObject } from "./types";
 import { asVdfObject, parseVdf } from "./vdf";
 
 /** Read Steam library folders from steamapps/libraryfolders.vdf. */
@@ -53,7 +53,9 @@ export async function readInstalledApps(rootPath: string): Promise<InstalledStea
   return apps.flat().sort((a, b) => a.appId - b.appId);
 }
 
-async function readInstalledAppsInLibrary(library: SteamLibraryFolder): Promise<InstalledSteamApp[]> {
+async function readInstalledAppsInLibrary(
+  library: SteamLibraryFolder,
+): Promise<InstalledSteamApp[]> {
   const steamAppsPath = path.join(library.path, "steamapps");
   if (!(await pathExists(steamAppsPath))) return [];
 
@@ -62,9 +64,9 @@ async function readInstalledAppsInLibrary(library: SteamLibraryFolder): Promise<
     .filter((entry) => entry.isFile() && /^appmanifest_\d+\.acf$/.test(entry.name))
     .map((entry) => path.join(steamAppsPath, entry.name));
 
-  return (await Promise.all(manifests.map((manifestPath) => readAppManifest(manifestPath, library.path)))).filter(
-    (app): app is InstalledSteamApp => app !== undefined,
-  );
+  return (
+    await Promise.all(manifests.map((manifestPath) => readAppManifest(manifestPath, library.path)))
+  ).filter((app): app is InstalledSteamApp => app !== undefined);
 }
 
 /** Read one appmanifest_<appid>.acf file. */

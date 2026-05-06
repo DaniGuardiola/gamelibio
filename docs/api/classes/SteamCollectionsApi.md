@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / SteamCollectionsApi
 
@@ -50,7 +50,7 @@ Read clean collection objects.
 
 `Promise`\<[`SteamCollection`](../interfaces/SteamCollection.md)[]\>
 
-***
+---
 
 ### raw()
 
@@ -68,7 +68,7 @@ Read the raw collection namespace.
 
 `Promise`\<[`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)\>
 
-***
+---
 
 ### export()
 
@@ -86,7 +86,7 @@ Export active collections to portable JSON data.
 
 `Promise`\<[`ExportedSteamCollections`](../interfaces/ExportedSteamCollections.md)\>
 
-***
+---
 
 ### import()
 
@@ -112,7 +112,7 @@ Import portable collection data and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### create()
 
@@ -138,7 +138,7 @@ Create a collection and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### rename()
 
@@ -168,7 +168,7 @@ Rename a collection and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### delete()
 
@@ -194,7 +194,7 @@ Soft-delete a collection and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### addApps()
 
@@ -224,7 +224,7 @@ Add apps to a collection and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### removeApps()
 
@@ -254,7 +254,7 @@ Remove apps from a collection and write immediately.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### batch()
 
@@ -280,7 +280,7 @@ Run multiple edits in memory and write once at the end.
 
 `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
-***
+---
 
 ### preview()
 
@@ -306,7 +306,7 @@ Preview multiple edits without writing them.
 
 `Promise`\<[`CollectionEditPreview`](../interfaces/CollectionEditPreview.md)\>
 
-***
+---
 
 ### diff()
 
@@ -332,7 +332,7 @@ Return a detailed dry-run diff without writing.
 
 `Promise`\<[`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)\>
 
-***
+---
 
 ### edit()
 

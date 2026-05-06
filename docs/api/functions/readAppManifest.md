@@ -1,6 +1,6 @@
 [**gamelibio**](../README.md)
 
-***
+---
 
 [gamelibio](../README.md) / readAppManifest
 
@@ -8,7 +8,7 @@
 
 > **readAppManifest**(`manifestPath`, `libraryPath?`): `Promise`\<[`InstalledSteamApp`](../interfaces/InstalledSteamApp.md) \| `undefined`\>
 
-Read one appmanifest_<appid>.acf file.
+Read one appmanifest\_<appid>.acf file.
 
 ## Parameters
 
