@@ -171,8 +171,11 @@ describe("SteamClient", () => {
     const collectionsPath = await createFixture(rootPath, userId);
     const steam = new SteamClient({ rootPath, userId });
 
-    const result = await steam.collections.create({ name: "Co-op", appIds: [111111, 222222] });
-    await steam.collections.addApps("uc-co-op", [333333], { backup: false });
+    const result = await steam.collections.create(
+      { name: "Co-op", appIds: [111111, 222222] },
+      { guardSteamProcess: false },
+    );
+    await steam.collections.addApps("uc-co-op", [333333], { backup: false, guardSteamProcess: false });
 
     expect(result.backupPath).toEndWith(".bak");
     await expect(readFile(collectionsPath, "utf8")).resolves.toContain("Co-op");
@@ -188,12 +191,15 @@ describe("SteamClient", () => {
     await createFixture(rootPath, userId);
     const steam = new SteamClient({ rootPath, userId });
 
-    await steam.collections.batch((collections) => {
-      collections.create({ name: "Co-op", appIds: [111111] });
-      collections.addApps("uc-co-op", [222222]);
-      collections.rename("uc-co-op", "Local Co-op");
-      collections.removeApps("uc-co-op", [111111]);
-    });
+    await steam.collections.batch(
+      (collections) => {
+        collections.create({ name: "Co-op", appIds: [111111] });
+        collections.addApps("uc-co-op", [222222]);
+        collections.rename("uc-co-op", "Local Co-op");
+        collections.removeApps("uc-co-op", [111111]);
+      },
+      { guardSteamProcess: false },
+    );
 
     await expect(steam.collections.list()).resolves.toMatchObject([
       {
@@ -231,7 +237,7 @@ describe("SteamClient", () => {
     await createFixture(rootPath, userId);
     const steam = new SteamClient({ rootPath, userId });
 
-    await steam.collections.create({ name: "Co-op", appIds: [111111] });
+    await steam.collections.create({ name: "Co-op", appIds: [111111] }, { guardSteamProcess: false });
     const [backup] = await steam.backups.list();
 
     expect(backup?.path).toEndWith(".bak");
@@ -246,7 +252,7 @@ describe("SteamClient", () => {
     const steam = new SteamClient({ rootPath, userId });
 
     {
-      await using collections = await steam.collections.edit({ backup: false });
+      await using collections = await steam.collections.edit({ backup: false, guardSteamProcess: false });
       collections.create({ name: "Disposable", appIds: [111111] });
     }
 

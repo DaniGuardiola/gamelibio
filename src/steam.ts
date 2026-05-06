@@ -1,4 +1,4 @@
-export { SteamDataError, SteamDataNotFoundError, SteamDataParseError } from "./errors";
+export { SteamDataError, SteamDataNotFoundError, SteamDataParseError, SteamRunningError } from "./errors";
 export {
   listCollectionBackups,
   restoreCollectionBackup,
@@ -44,6 +44,7 @@ export { parseLibraryFolders, readAppManifest, readInstalledApps, readLibraryFol
 export { parseBinaryVdf } from "./binary-vdf";
 export { parseShortcuts, parseShortcutsBuffer, readRawShortcuts, readShortcuts } from "./shortcuts";
 export { SteamShortcutsApi } from "./shortcuts-api";
+export { assertSteamClosed, isSteamRunning } from "./process";
 export {
   getCollectionsPath,
   getAchievementProgressPath,

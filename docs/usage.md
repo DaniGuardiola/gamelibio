@@ -112,6 +112,8 @@ await steam.collections.removeApps("uc-co-op", [111111]);
 await steam.collections.delete("uc-co-op");
 ```
 
+Write methods check for a running Steam process by default. Pass `{ guardSteamProcess: false }` only when you handle that safety check yourself.
+
 Use `batch` to load once, make several changes, and write once:
 
 ```ts

@@ -127,7 +127,9 @@ describe("collection file io", () => {
     await writeFile(collectionsPath, namespaceJson);
 
     const collections = await readCollections(rootPath, userId);
-    const result = await writeCollections(rootPath, userId, [{ ...collections[0]!, name: "Puzzle Games" }]);
+    const result = await writeCollections(rootPath, userId, [{ ...collections[0]!, name: "Puzzle Games" }], {
+      guardSteamProcess: false,
+    });
 
     expect(result.path).toBe(collectionsPath);
     expect(result.backupPath).toEndWith(".bak");

@@ -104,6 +104,7 @@ export class SteamClient {
   ): Promise<WriteResult> {
     return await writeCollections(this.rootPath, await this.resolveUserId(userId), collections, {
       backup: options.backup ?? this.backupOnWrite,
+      guardSteamProcess: options.guardSteamProcess,
     });
   }
 
@@ -115,6 +116,7 @@ export class SteamClient {
   ): Promise<WriteResult> {
     return await writeRawCollectionsNamespace(this.rootPath, await this.resolveUserId(userId), namespace, {
       backup: options.backup ?? this.backupOnWrite,
+      guardSteamProcess: options.guardSteamProcess,
     });
   }
 }

@@ -13,3 +13,9 @@ Write behavior options.
 ### backup?
 
 > `optional` **backup?**: `boolean`
+
+***
+
+### guardSteamProcess?
+
+> `optional` **guardSteamProcess?**: `boolean`

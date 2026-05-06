@@ -18,13 +18,14 @@
 - [x] Account metadata helpers.
 - [x] Backup listing and restore helpers.
 - [x] Collection edit previews without writing.
+- [x] Steam process detection before writes.
 - [x] Non-Steam shortcut reads.
 - [x] Library cache metadata reads.
 - [x] Artwork and grid asset path reads.
 - [ ] Non-Steam shortcut writes.
 - [ ] Screenshots and recordings.
 - [ ] Local/cloud config helpers beyond collections.
-- [ ] Steam process detection before writes.
+- [ ] Stale backup cleanup.
 - [ ] Dry-run write diffs.
 - [ ] Import/export collections.
 - [ ] Fixture coverage for more Steam versions and platforms.

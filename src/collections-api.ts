@@ -110,6 +110,7 @@ export class SteamCollectionsApi {
     const resolvedUserId = await this.resolveUserId(userId);
     return new SteamCollectionEditor(this.rootPath, resolvedUserId, await this.raw(resolvedUserId), {
       backup: options.backup ?? this.backupOnWrite,
+      guardSteamProcess: options.guardSteamProcess,
     });
   }
 
@@ -121,6 +122,7 @@ export class SteamCollectionsApi {
     const resolvedUserId = await this.resolveUserId(userId);
     return await writeRawCollectionsNamespace(this.rootPath, resolvedUserId, update(await this.raw(resolvedUserId)), {
       backup: options.backup ?? this.backupOnWrite,
+      guardSteamProcess: options.guardSteamProcess,
     });
   }
 

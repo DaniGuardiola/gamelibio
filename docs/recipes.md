@@ -267,6 +267,17 @@ await steam.collections.create(
 
 Backups are enabled by default.
 
+## Disable the Steam process guard
+
+```ts
+await steam.collections.create(
+  { name: "Temporary", appIds: [111111] },
+  { guardSteamProcess: false },
+);
+```
+
+The guard is enabled by default for writes.
+
 ## List backups
 
 ```ts

@@ -2,6 +2,25 @@
 
 Steam should be closed before writes. If Steam is open, it may overwrite local changes or race writes.
 
+By default, write methods check for a running Steam process and throw `SteamRunningError` before touching files.
+
+```ts
+import { isSteamRunning } from "gamelibio/steam";
+
+if (await isSteamRunning()) {
+  throw new Error("Close Steam first");
+}
+```
+
+Disable the guard only when another safety layer is responsible for process state:
+
+```ts
+await steam.collections.create(
+  { name: "Co-op", appIds: [111111] },
+  { guardSteamProcess: false },
+);
+```
+
 ## Backups
 
 Collection writes create timestamped backups by default:

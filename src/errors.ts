@@ -9,3 +9,7 @@ export class SteamDataNotFoundError extends SteamDataError {
 export class SteamDataParseError extends SteamDataError {
   override readonly name: string = "SteamDataParseError";
 }
+
+export class SteamRunningError extends SteamDataError {
+  override readonly name: string = "SteamRunningError";
+}

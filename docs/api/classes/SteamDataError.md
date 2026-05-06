@@ -14,6 +14,7 @@
 
 - [`SteamDataNotFoundError`](SteamDataNotFoundError.md)
 - [`SteamDataParseError`](SteamDataParseError.md)
+- [`SteamRunningError`](SteamRunningError.md)
 
 ## Constructors
 

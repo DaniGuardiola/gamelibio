@@ -1,6 +1,7 @@
 import { SteamDataParseError } from "./errors";
 import { createTimestampedBackup, readTextFile, writeTextFileAtomic } from "./fs";
 import { getCollectionsPath } from "./paths";
+import { assertSteamClosed } from "./process";
 import type {
   CollectionRef,
   CreateCollectionInput,
@@ -74,6 +75,7 @@ export async function writeRawCollectionsNamespace(
   options: WriteOptions = {},
 ): Promise<WriteResult> {
   const filePath = getCollectionsPath(rootPath, userId);
+  if (options.guardSteamProcess !== false) await assertSteamClosed();
   const backupPath = options.backup === false ? undefined : await createTimestampedBackup(filePath);
   await writeTextFileAtomic(filePath, JSON.stringify(namespace));
   return { path: filePath, backupPath };

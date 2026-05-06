@@ -192,6 +192,7 @@ export interface SteamAccount {
 /** Write behavior options. */
 export interface WriteOptions {
   backup?: boolean;
+  guardSteamProcess?: boolean;
 }
 
 /** Result returned by write operations. */
