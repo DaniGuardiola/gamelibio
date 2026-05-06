@@ -2,6 +2,8 @@ import {
   addAppsToCollectionInNamespace,
   createCollectionInNamespace,
   deleteCollectionInNamespace,
+  exportCollections,
+  importCollectionsIntoNamespace,
   readCollections,
   readRawCollectionsNamespace,
   removeAppsFromCollectionInNamespace,
@@ -13,8 +15,10 @@ import { resolveSteamUserId } from "./paths";
 import type {
   CollectionEditDiff,
   CollectionEditPreview,
+  CollectionImportOptions,
   CollectionRef,
   CreateCollectionInput,
+  ExportedSteamCollections,
   SteamAppId,
   SteamCloudStorageNamespace,
   SteamCollection,
@@ -42,6 +46,20 @@ export class SteamCollectionsApi {
   /** Read the raw collection namespace. */
   async raw(userId = this.userId): Promise<SteamCloudStorageNamespace> {
     return await readRawCollectionsNamespace(this.rootPath, await this.resolveUserId(userId));
+  }
+
+  /** Export active collections to portable JSON data. */
+  async export(userId = this.userId): Promise<ExportedSteamCollections> {
+    return exportCollections(await this.list(userId));
+  }
+
+  /** Import portable collection data and write immediately. */
+  async import(
+    data: ExportedSteamCollections,
+    options: CollectionImportOptions & WriteOptions = {},
+    userId = this.userId,
+  ): Promise<WriteResult> {
+    return await this.mutate((namespace) => importCollectionsIntoNamespace(namespace, data, options), options, userId);
   }
 
   /** Create a collection and write immediately. */

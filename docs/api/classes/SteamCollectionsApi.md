@@ -70,6 +70,50 @@ Read the raw collection namespace.
 
 ***
 
+### export()
+
+> **export**(`userId?`): `Promise`\<[`ExportedSteamCollections`](../interfaces/ExportedSteamCollections.md)\>
+
+Export active collections to portable JSON data.
+
+#### Parameters
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`ExportedSteamCollections`](../interfaces/ExportedSteamCollections.md)\>
+
+***
+
+### import()
+
+> **import**(`data`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+Import portable collection data and write immediately.
+
+#### Parameters
+
+##### data
+
+[`ExportedSteamCollections`](../interfaces/ExportedSteamCollections.md)
+
+##### options?
+
+[`CollectionImportOptions`](../interfaces/CollectionImportOptions.md) & [`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+***
+
 ### create()
 
 > **create**(`input`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>

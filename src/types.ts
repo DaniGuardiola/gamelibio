@@ -35,6 +35,25 @@ export interface CreateCollectionInput {
   appIds?: SteamAppId[];
 }
 
+/** Portable collection export data. */
+export interface ExportedSteamCollections {
+  version: 1;
+  collections: ExportedSteamCollection[];
+}
+
+/** One portable collection entry. */
+export interface ExportedSteamCollection {
+  name: string;
+  appIds: SteamAppId[];
+  id?: string;
+}
+
+/** Collection import behavior options. */
+export interface CollectionImportOptions {
+  mode?: "merge" | "replace";
+  preserveIds?: boolean;
+}
+
 /** Value used to find a collection by key or id. */
 export type CollectionRef = string;
 

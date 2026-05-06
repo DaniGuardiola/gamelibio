@@ -326,6 +326,45 @@ console.log(diff.rawBefore);
 console.log(diff.rawAfter);
 ```
 
+## Export collections
+
+```ts
+const data = await steam.collections.export();
+
+console.log(JSON.stringify(data, null, 2));
+```
+
+## Import collections
+
+```ts
+await steam.collections.import({
+  version: 1,
+  collections: [
+    { name: "Co-op", appIds: [111111, 222222] },
+    { name: "Arcade", appIds: [333333] },
+  ],
+});
+```
+
+Import merges by collection name by default.
+
+## Replace collections from export data
+
+```ts
+await steam.collections.import(
+  {
+    version: 1,
+    collections: [
+      { name: "Co-op", appIds: [111111, 222222] },
+      { name: "Arcade", appIds: [333333] },
+    ],
+  },
+  { mode: "replace" },
+);
+```
+
+`replace` soft-deletes collections that are missing from the import data.
+
 ## Edit and commit explicitly
 
 ```ts

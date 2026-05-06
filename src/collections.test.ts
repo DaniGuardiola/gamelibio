@@ -6,6 +6,8 @@ import {
   applyCollections,
   createCollectionInNamespace,
   deleteCollectionInNamespace,
+  exportCollections,
+  importCollectionsIntoNamespace,
   parseCollections,
   parseRawCollectionsNamespace,
   readCollections,
@@ -114,6 +116,54 @@ describe("collection namespace mutations", () => {
         removedAppIds: [666666, 555555],
         isDeleted: true,
       },
+    ]);
+  });
+});
+
+describe("collection import and export", () => {
+  test("exports active collections to portable data", () => {
+    const exported = exportCollections(parseCollections(parseRawCollectionsNamespace(namespaceJson)));
+
+    expect(exported).toEqual({
+      version: 1,
+      collections: [
+        {
+          id: "from-tag-Puzzles",
+          name: "Puzzles",
+          appIds: [111111, 555555],
+        },
+      ],
+    });
+  });
+
+  test("merges imported collections by name", () => {
+    const next = importCollectionsIntoNamespace(parseRawCollectionsNamespace(namespaceJson), {
+      version: 1,
+      collections: [
+        { name: "Puzzles", appIds: [222222] },
+        { name: "Arcade", appIds: [333333] },
+      ],
+    });
+
+    expect(parseCollections(next)).toMatchObject([
+      { name: "Arcade", appIds: [333333] },
+      { name: "Puzzles", appIds: [222222], removedAppIds: [] },
+    ]);
+  });
+
+  test("replaces collections when requested", () => {
+    const next = importCollectionsIntoNamespace(
+      parseRawCollectionsNamespace(namespaceJson),
+      {
+        version: 1,
+        collections: [{ name: "Arcade", appIds: [333333] }],
+      },
+      { mode: "replace" },
+    );
+
+    expect(parseCollections(next)).toMatchObject([
+      { name: "Arcade", appIds: [333333], isDeleted: false },
+      { name: "Puzzles", isDeleted: true },
     ]);
   });
 });

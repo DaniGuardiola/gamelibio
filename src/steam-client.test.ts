@@ -326,6 +326,34 @@ describe("SteamClient", () => {
     ]);
   });
 
+  test("exports and imports collections", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    await expect(steam.collections.export()).resolves.toEqual({
+      version: 1,
+      collections: [{ id: "from-tag-Favorites", name: "Favorites", appIds: [111111] }],
+    });
+
+    await steam.collections.import(
+      {
+        version: 1,
+        collections: [
+          { name: "Favorites", appIds: [222222] },
+          { name: "Arcade", appIds: [333333] },
+        ],
+      },
+      { guardSteamProcess: false },
+    );
+
+    await expect(steam.collections.list()).resolves.toMatchObject([
+      { name: "Arcade", appIds: [333333] },
+      { name: "Favorites", appIds: [222222] },
+    ]);
+  });
+
   test("previews collection changes without writing", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
     const userId = "123";

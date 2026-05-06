@@ -28,6 +28,7 @@
 - [x] Screenshot reads.
 - [x] Recording reads.
 - [x] Stale backup cleanup.
+- [x] Import/export helpers for collections.
 - [ ] Local/cloud config helpers beyond collections.
-- [ ] Import/export collections.
+- [ ] Import/export helpers for more formats.
 - [ ] Fixture coverage for more Steam versions and platforms.

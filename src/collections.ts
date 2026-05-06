@@ -4,7 +4,9 @@ import { getCollectionsPath } from "./paths";
 import { assertSteamClosed } from "./process";
 import type {
   CollectionRef,
+  CollectionImportOptions,
   CreateCollectionInput,
+  ExportedSteamCollections,
   SteamAppId,
   SteamCloudStorageNamespace,
   SteamCollection,
@@ -121,6 +123,62 @@ export function applyCollections(
   });
 }
 
+/** Convert clean collection objects into portable JSON data. */
+export function exportCollections(collections: SteamCollection[]): ExportedSteamCollections {
+  return {
+    version: 1,
+    collections: collections
+      .filter((collection) => !collection.isDeleted)
+      .map((collection) => ({
+        id: collection.id,
+        name: collection.name,
+        appIds: uniqueAppIds(collection.appIds),
+      })),
+  };
+}
+
+/** Import portable collection data into a raw namespace without writing to disk. */
+export function importCollectionsIntoNamespace(
+  namespace: SteamCloudStorageNamespace,
+  data: ExportedSteamCollections,
+  options: CollectionImportOptions = {},
+): SteamCloudStorageNamespace {
+  if (data.version !== 1 || !Array.isArray(data.collections)) {
+    throw new SteamDataParseError("Unsupported collection export data");
+  }
+
+  let next = namespace;
+  if (options.mode === "replace") {
+    for (const collection of parseCollections(next).filter((collection) => !collection.isDeleted)) {
+      next = deleteCollectionInNamespace(next, collection.key);
+    }
+  }
+
+  for (const input of data.collections) {
+    const name = normalizeCollectionName(input.name);
+    const appIds = uniqueAppIds(input.appIds);
+    const match = findImportMatch(next, name, options.preserveIds === true ? input.id : undefined);
+
+    if (match) {
+      next = setCollectionInNamespace(next, match.key, {
+        id: match.id,
+        name,
+        appIds,
+        isDeleted: false,
+      });
+      continue;
+    }
+
+    next = createCollectionInNamespace(next, {
+      id: options.preserveIds === true ? input.id : undefined,
+      name,
+      appIds,
+    });
+  }
+
+  return next;
+}
+
 /** Create a collection in a raw namespace without writing to disk. */
 export function createCollectionInNamespace(
   namespace: SteamCloudStorageNamespace,
@@ -201,6 +259,37 @@ export function removeAppsFromCollectionInNamespace(
     added: numberArray(value.added).filter((appId) => !appIds.includes(appId)),
     removed: uniqueAppIds([...numberArray(value.removed), ...appIds]),
   }));
+}
+
+function setCollectionInNamespace(
+  namespace: SteamCloudStorageNamespace,
+  collectionRef: CollectionRef,
+  input: { id: string; name: string; appIds: SteamAppId[]; isDeleted: boolean },
+): SteamCloudStorageNamespace {
+  return updateCollectionEntry(namespace, collectionRef, (raw) => {
+    const value = parseCollectionValue(raw.value, raw.key);
+    return {
+      ...raw,
+      is_deleted: input.isDeleted || undefined,
+      timestamp: nowSeconds(),
+      value: JSON.stringify({
+        ...value,
+        id: input.id,
+        name: input.name,
+        added: input.appIds,
+        removed: [],
+      }),
+    };
+  });
+}
+
+function findImportMatch(
+  namespace: SteamCloudStorageNamespace,
+  name: string,
+  id: string | undefined,
+): SteamCollection | undefined {
+  const collections = parseCollections(namespace);
+  return collections.find((collection) => collection.name === name) ?? collections.find((collection) => collection.id === id);
 }
 
 function parseCollectionValue(value: string, key: string): Record<string, unknown> {

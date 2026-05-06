@@ -170,6 +170,19 @@ const diff = await steam.collections.diff((collections) => {
 });
 ```
 
+Export active collections to portable JSON data:
+
+```ts
+const data = await steam.collections.export();
+```
+
+Import exported collection data:
+
+```ts
+await steam.collections.import(data);
+await steam.collections.import(data, { mode: "replace" });
+```
+
 Use `edit` when you want to hold the in-memory batch yourself and commit explicitly:
 
 ```ts
