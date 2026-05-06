@@ -70,6 +70,64 @@ Read the raw parsed shortcuts.vdf object.
 
 ***
 
+### listBackups()
+
+> **listBackups**(`userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+List shortcut backups for a user, newest first.
+
+#### Parameters
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+***
+
+### restoreBackup()
+
+> **restoreBackup**(`backupPath`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+Restore one shortcut backup.
+
+#### Parameters
+
+##### backupPath
+
+`string`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+***
+
+### restoreLatestBackup()
+
+> **restoreLatestBackup**(`userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+Restore the newest shortcut backup.
+
+#### Parameters
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+***
+
 ### create()
 
 > **create**(`input`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>

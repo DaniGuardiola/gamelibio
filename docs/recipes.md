@@ -185,6 +185,22 @@ await steam.shortcuts.batch((shortcuts) => {
 });
 ```
 
+## Restore a shortcut backup
+
+```ts
+const [latestShortcutBackup] = await steam.shortcuts.listBackups();
+
+if (latestShortcutBackup) {
+  await steam.shortcuts.restoreBackup(latestShortcutBackup.path);
+}
+```
+
+Or restore the latest backup directly:
+
+```ts
+await steam.shortcuts.restoreLatestBackup();
+```
+
 ## Read collections
 
 ```ts

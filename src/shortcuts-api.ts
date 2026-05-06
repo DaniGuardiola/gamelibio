@@ -1,9 +1,11 @@
 import { createShortcut, deleteShortcut, readRawShortcuts, readShortcuts, updateShortcut, writeShortcuts } from "./shortcuts";
+import { listShortcutBackups, restoreLatestShortcutBackup, restoreShortcutBackup } from "./backups";
 import { SteamShortcutEditor } from "./shortcut-session";
 import { resolveSteamUserId } from "./paths";
 import type {
   BinaryVdfObject,
   CreateShortcutInput,
+  SteamBackup,
   SteamShortcut,
   SteamUserId,
   UpdateShortcutInput,
@@ -29,6 +31,21 @@ export class SteamShortcutsApi {
   /** Read the raw parsed shortcuts.vdf object. */
   async raw(userId = this.userId): Promise<BinaryVdfObject> {
     return await readRawShortcuts(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+  }
+
+  /** List shortcut backups for a user, newest first. */
+  async listBackups(userId = this.userId): Promise<SteamBackup[]> {
+    return await listShortcutBackups(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+  }
+
+  /** Restore one shortcut backup. */
+  async restoreBackup(backupPath: string, userId = this.userId): Promise<WriteResult> {
+    return await restoreShortcutBackup(this.rootPath, await resolveSteamUserId(this.rootPath, userId), backupPath);
+  }
+
+  /** Restore the newest shortcut backup. */
+  async restoreLatestBackup(userId = this.userId): Promise<WriteResult> {
+    return await restoreLatestShortcutBackup(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
   }
 
   /** Create a shortcut and write immediately. */

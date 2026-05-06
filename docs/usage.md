@@ -118,6 +118,13 @@ await steam.shortcuts.delete(-123456789);
 
 Use `batch` or `edit` when making multiple shortcut changes.
 
+Shortcut backups are available on the same API:
+
+```ts
+const backups = await steam.shortcuts.listBackups();
+await steam.shortcuts.restoreLatestBackup();
+```
+
 ## Collection changes
 
 Methods on `steam.collections` write immediately:

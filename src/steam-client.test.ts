@@ -152,6 +152,28 @@ describe("SteamClient", () => {
     await expect(steam.shortcuts.list()).resolves.toMatchObject([{ appName: "Example Extra", tags: ["Imported"] }]);
   });
 
+  test("lists and restores shortcut backups", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    await createShortcutsFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    await steam.shortcuts.create(
+      {
+        appId: -222222222,
+        appName: "Example Extra",
+        exe: '"/home/deck/Games/example-extra/run.sh"',
+      },
+      { guardSteamProcess: false },
+    );
+    const [backup] = await steam.shortcuts.listBackups();
+
+    expect(backup?.path).toEndWith(".bak");
+    await steam.shortcuts.restoreBackup(backup!.path);
+    await expect(steam.shortcuts.list()).resolves.toMatchObject([{ appName: "Example Shortcut" }]);
+  });
+
   test("reads library cache metadata", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
     const userId = "123";

@@ -118,6 +118,7 @@ Steam should be closed before writes so it does not overwrite or race file chang
 - [x] Steam root autodiscovery for common Windows, Linux, macOS, and WSL installs.
 - [x] Multi-user helpers and account metadata.
 - [x] Backup listing and restore helpers.
+- [x] Shortcut backup listing and restore helpers.
 - [x] Collection edit previews without writing.
 - [x] Dry-run collection write diffs.
 - [x] Steam process detection before writes.

@@ -17,6 +17,7 @@
 - [x] Multi-user convenience API.
 - [x] Account metadata helpers.
 - [x] Backup listing and restore helpers.
+- [x] Shortcut backup listing and restore helpers.
 - [x] Collection edit previews without writing.
 - [x] Dry-run collection write diffs.
 - [x] Steam process detection before writes.

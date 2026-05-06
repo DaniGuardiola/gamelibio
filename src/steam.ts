@@ -1,8 +1,11 @@
 export { SteamDataError, SteamDataNotFoundError, SteamDataParseError, SteamRunningError } from "./errors";
 export {
   listCollectionBackups,
+  listShortcutBackups,
   restoreCollectionBackup,
   restoreLatestCollectionBackup,
+  restoreLatestShortcutBackup,
+  restoreShortcutBackup,
 } from "./backups";
 export { SteamBackupsApi } from "./backups-api";
 export { parseArtworkPaths, readArtwork, readArtworkForApp } from "./artwork";

@@ -60,6 +60,16 @@ if (latest) {
 }
 ```
 
+Shortcut backups are scoped through `steam.shortcuts`:
+
+```ts
+const [latestShortcutBackup] = await steam.shortcuts.listBackups();
+
+if (latestShortcutBackup) {
+  await steam.shortcuts.restoreBackup(latestShortcutBackup.path);
+}
+```
+
 Manual restore is also possible by copying a backup over the active file:
 
 ```bash
