@@ -28,7 +28,7 @@ export {
   writeCollections,
   writeRawCollectionsNamespace,
 } from "./collections";
-export { SteamCollectionEditor } from "./collection-session";
+export { diffCollectionChanges, SteamCollectionEditor } from "./collection-session";
 export { SteamCollectionsApi } from "./collections-api";
 export { findSteamRoot, findSteamRoots, getDefaultSteamRootCandidates } from "./discovery";
 export type { BatchEdit } from "./collections-api";
@@ -74,6 +74,7 @@ export type {
   SteamClientOptions,
   SteamAccount,
   CollectionEditPreview,
+  CollectionEditDiff,
   SteamBackup,
   SteamDiscoveryOptions,
   SteamCloudStorageNamespace,

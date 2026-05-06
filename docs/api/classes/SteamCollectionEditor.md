@@ -74,6 +74,18 @@ Return a summary of changes currently staged in memory.
 
 ***
 
+### diff()
+
+> **diff**(): [`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)
+
+Return a detailed dry-run diff of current staged changes.
+
+#### Returns
+
+[`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)
+
+***
+
 ### create()
 
 > **create**(`input`): `this`

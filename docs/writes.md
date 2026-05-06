@@ -127,3 +127,16 @@ const preview = await steam.collections.preview((collections) => {
 console.log(preview.created);
 console.log(preview.appChanges);
 ```
+
+Use `diff` for before/after collections and raw namespace data:
+
+```ts
+const diff = await steam.collections.diff((collections) => {
+  collections.addApps("favorite", [222222]);
+});
+
+console.log(diff.before);
+console.log(diff.after);
+console.log(diff.rawBefore);
+console.log(diff.rawAfter);
+```

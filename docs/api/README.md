@@ -40,6 +40,7 @@
 - [WriteResult](interfaces/WriteResult.md)
 - [SteamBackup](interfaces/SteamBackup.md)
 - [CollectionEditPreview](interfaces/CollectionEditPreview.md)
+- [CollectionEditDiff](interfaces/CollectionEditDiff.md)
 
 ## Type Aliases
 
@@ -68,6 +69,7 @@
 - [restoreCollectionBackup](functions/restoreCollectionBackup.md)
 - [restoreLatestCollectionBackup](functions/restoreLatestCollectionBackup.md)
 - [parseBinaryVdf](functions/parseBinaryVdf.md)
+- [diffCollectionChanges](functions/diffCollectionChanges.md)
 - [readCollections](functions/readCollections.md)
 - [readRawCollectionsNamespace](functions/readRawCollectionsNamespace.md)
 - [parseRawCollectionsNamespace](functions/parseRawCollectionsNamespace.md)

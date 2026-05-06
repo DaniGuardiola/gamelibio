@@ -223,3 +223,12 @@ export interface CollectionEditPreview {
     removedAppIds: SteamAppId[];
   }>;
 }
+
+/** Detailed dry-run diff for collection edits. */
+export interface CollectionEditDiff extends CollectionEditPreview {
+  changed: boolean;
+  before: SteamCollection[];
+  after: SteamCollection[];
+  rawBefore: SteamCloudStorageNamespace;
+  rawAfter: SteamCloudStorageNamespace;
+}

@@ -264,6 +264,32 @@ Preview multiple edits without writing them.
 
 ***
 
+### diff()
+
+> **diff**(`edit`, `options?`, `userId?`): `Promise`\<[`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)\>
+
+Return a detailed dry-run diff without writing.
+
+#### Parameters
+
+##### edit
+
+[`BatchEdit`](../type-aliases/BatchEdit.md)
+
+##### options?
+
+[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)\>
+
+***
+
 ### edit()
 
 > **edit**(`options?`, `userId?`): `Promise`\<[`SteamCollectionEditor`](SteamCollectionEditor.md)\>

@@ -228,6 +228,21 @@ console.log(preview.renamed);
 console.log(preview.appChanges);
 ```
 
+## Diff changes without writing
+
+```ts
+const diff = await steam.collections.diff((collections) => {
+  collections.create({ name: "Co-op", appIds: [111111] });
+  collections.addApps("favorite", [222222]);
+});
+
+console.log(diff.changed);
+console.log(diff.before);
+console.log(diff.after);
+console.log(diff.rawBefore);
+console.log(diff.rawAfter);
+```
+
 ## Edit and commit explicitly
 
 ```ts
@@ -237,6 +252,7 @@ collections.create({ name: "Co-op", appIds: [111111] });
 collections.addApps("uc-co-op", [222222]);
 
 console.log(collections.collections());
+console.log(collections.diff());
 await collections.commit();
 ```
 

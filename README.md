@@ -84,6 +84,10 @@ Preview changes without writing:
 const preview = await steam.collections.preview((collections) => {
   collections.create({ name: "Co-op", appIds: [111111] });
 });
+
+const diff = await steam.collections.diff((collections) => {
+  collections.addApps("from-tag-Favorites", [222222]);
+});
 ```
 
 ## Current scope
@@ -115,6 +119,7 @@ Steam should be closed before writes so it does not overwrite or race file chang
 - [x] Multi-user helpers and account metadata.
 - [x] Backup listing and restore helpers.
 - [x] Collection edit previews without writing.
+- [x] Dry-run collection write diffs.
 - [x] Steam process detection before writes.
 - [x] Read non-Steam shortcuts.
 - [x] Read library cache metadata.

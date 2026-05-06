@@ -8,6 +8,7 @@ import {
   writeRawCollectionsNamespace,
 } from "./collections";
 import type {
+  CollectionEditDiff,
   CollectionEditPreview,
   CollectionRef,
   CreateCollectionInput,
@@ -48,6 +49,11 @@ export class SteamCollectionEditor {
   /** Return a summary of changes currently staged in memory. */
   preview(): CollectionEditPreview {
     return previewCollectionChanges(parseCollections(this.originalNamespace), this.collections());
+  }
+
+  /** Return a detailed dry-run diff of current staged changes. */
+  diff(): CollectionEditDiff {
+    return diffCollectionChanges(this.originalNamespace, this.namespace);
   }
 
   /** Create a collection in memory. */
@@ -96,6 +102,22 @@ export class SteamCollectionEditor {
       await this.commit();
     }
   }
+}
+
+export function diffCollectionChanges(
+  rawBefore: SteamCloudStorageNamespace,
+  rawAfter: SteamCloudStorageNamespace,
+): CollectionEditDiff {
+  const before = parseCollections(rawBefore);
+  const after = parseCollections(rawAfter);
+  return {
+    ...previewCollectionChanges(before, after),
+    changed: JSON.stringify(rawBefore) !== JSON.stringify(rawAfter),
+    before,
+    after,
+    rawBefore,
+    rawAfter,
+  };
 }
 
 function previewCollectionChanges(before: SteamCollection[], after: SteamCollection[]): CollectionEditPreview {

@@ -231,6 +231,39 @@ describe("SteamClient", () => {
     await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites", appIds: [111111] }]);
   });
 
+  test("diffs collection changes without writing", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    const diff = await steam.collections.diff((collections) => {
+      collections.create({ name: "Co-op", appIds: [111111] });
+      collections.addApps("from-tag-Favorites", [222222]);
+    });
+
+    expect(diff.changed).toBe(true);
+    expect(diff.before).toMatchObject([{ name: "Favorites", appIds: [111111] }]);
+    expect(diff.after).toMatchObject([{ name: "Co-op" }, { name: "Favorites", appIds: [111111, 222222] }]);
+    expect(diff.rawBefore).not.toEqual(diff.rawAfter);
+    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites", appIds: [111111] }]);
+  });
+
+  test("diffs explicit edit sessions", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    const collections = await steam.collections.edit();
+    collections.rename("from-tag-Favorites", "Faves");
+
+    expect(collections.diff()).toMatchObject({
+      changed: true,
+      renamed: [{ before: { name: "Favorites" }, after: { name: "Faves" } }],
+    });
+  });
+
   test("lists and restores collection backups", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
     const userId = "123";

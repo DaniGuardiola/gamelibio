@@ -8,6 +8,10 @@
 
 Summary of collection changes between two in-memory states.
 
+## Extended by
+
+- [`CollectionEditDiff`](CollectionEditDiff.md)
+
 ## Properties
 
 ### created

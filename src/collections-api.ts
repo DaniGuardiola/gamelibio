@@ -11,6 +11,7 @@ import {
 import { SteamCollectionEditor } from "./collection-session";
 import { resolveSteamUserId } from "./paths";
 import type {
+  CollectionEditDiff,
   CollectionEditPreview,
   CollectionRef,
   CreateCollectionInput,
@@ -103,6 +104,13 @@ export class SteamCollectionsApi {
     const editor = await this.edit(options, userId);
     await edit(editor);
     return editor.preview();
+  }
+
+  /** Return a detailed dry-run diff without writing. */
+  async diff(edit: BatchEdit, options: WriteOptions = {}, userId = this.userId): Promise<CollectionEditDiff> {
+    const editor = await this.edit(options, userId);
+    await edit(editor);
+    return editor.diff();
   }
 
   /** Start an explicit in-memory edit session. Compatible with `await using`. */

@@ -133,6 +133,14 @@ const preview = await steam.collections.preview((collections) => {
 });
 ```
 
+Diff a batch without writing:
+
+```ts
+const diff = await steam.collections.diff((collections) => {
+  collections.addApps("favorite", [222222]);
+});
+```
+
 Use `edit` when you want to hold the in-memory batch yourself and commit explicitly:
 
 ```ts
