@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { SteamDataParseError } from "./errors";
-import { parseBinaryVdf } from "./binary-vdf";
+import { parseBinaryVdf, stringifyBinaryVdf } from "./binary-vdf";
 
 describe("parseBinaryVdf", () => {
   test("parses nested objects, strings, and signed int32 values", () => {
@@ -22,6 +22,18 @@ describe("parseBinaryVdf", () => {
         },
       },
     });
+  });
+
+  test("stringifies top-level objects with terminators", () => {
+    const buffer = stringifyBinaryVdf({
+      root: {
+        name: "Example",
+      },
+    });
+
+    expect(buffer.at(-2)).toBe(8);
+    expect(buffer.at(-1)).toBe(8);
+    expect(parseBinaryVdf(buffer)).toEqual({ root: { name: "Example" } });
   });
 
   test("throws on unsupported value types", () => {

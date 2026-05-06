@@ -18,6 +18,7 @@ export function parseBinaryVdf(input: Uint8Array): BinaryVdfObject {
 export function stringifyBinaryVdf(input: BinaryVdfObject): Uint8Array {
   const bytes: number[] = [];
   writeObjectFields(bytes, input);
+  bytes.push(END);
   return new Uint8Array(bytes);
 }
 

@@ -129,12 +129,14 @@ function shortcutsToRaw(shortcuts: SteamShortcut[]): BinaryVdfObject {
   return { shortcuts: root };
 }
 
-function shortcutToRaw(shortcut: Omit<SteamShortcut, "raw">): BinaryVdfObject {
+function shortcutToRaw(shortcut: Omit<SteamShortcut, "raw"> | SteamShortcut): BinaryVdfObject {
+  const previousRaw = hasRawShortcutData(shortcut) ? shortcut.raw : {};
   const tags: BinaryVdfObject = {};
   shortcut.tags.forEach((tag, index) => {
     tags[String(index)] = tag;
   });
   return {
+    ...previousRaw,
     appid: shortcut.appId,
     AppName: shortcut.appName,
     Exe: shortcut.exe,
@@ -142,11 +144,11 @@ function shortcutToRaw(shortcut: Omit<SteamShortcut, "raw">): BinaryVdfObject {
     icon: shortcut.icon,
     ShortcutPath: shortcut.shortcutPath,
     LaunchOptions: shortcut.launchOptions,
-    IsHidden: shortcut.hidden ? 1 : 0,
-    AllowDesktopConfig: shortcut.allowDesktopConfig ? 1 : 0,
-    AllowOverlay: shortcut.allowOverlay ? 1 : 0,
-    openvr: shortcut.openVr ? 1 : 0,
-    Devkit: shortcut.devkit ? 1 : 0,
+    IsHidden: rawBooleanValue(previousRaw, "IsHidden", shortcut.hidden),
+    AllowDesktopConfig: rawBooleanValue(previousRaw, "AllowDesktopConfig", shortcut.allowDesktopConfig),
+    AllowOverlay: rawBooleanValue(previousRaw, "AllowOverlay", shortcut.allowOverlay),
+    openvr: rawBooleanValue(previousRaw, "openvr", shortcut.openVr),
+    Devkit: rawBooleanValue(previousRaw, "Devkit", shortcut.devkit),
     DevkitGameID: shortcut.devkitGameId ?? "",
     DevkitOverrideAppID: shortcut.devkitOverrideAppId ?? 0,
     LastPlayTime: shortcut.lastPlayTime ? Math.floor(shortcut.lastPlayTime.getTime() / 1000) : 0,
@@ -231,7 +233,7 @@ function getNumber(object: BinaryVdfObject, key: string): number {
 }
 
 function getBoolean(object: BinaryVdfObject, key: string): boolean {
-  return getNumber(object, key) === 1;
+  return getNumber(object, key) !== 0;
 }
 
 function asObject(value: BinaryVdfValue | undefined, key: string): BinaryVdfObject {
@@ -241,6 +243,16 @@ function asObject(value: BinaryVdfValue | undefined, key: string): BinaryVdfObje
 
 function isObject(value: BinaryVdfValue | undefined): value is BinaryVdfObject {
   return typeof value === "object" && value !== null;
+}
+
+function hasRawShortcutData(shortcut: Omit<SteamShortcut, "raw"> | SteamShortcut): shortcut is SteamShortcut {
+  return "raw" in shortcut && isObject(shortcut.raw);
+}
+
+function rawBooleanValue(raw: BinaryVdfObject, key: string, value: boolean): number {
+  const rawValue = raw[key];
+  if (typeof rawValue === "number" && (rawValue !== 0) === value) return rawValue;
+  return value ? 1 : 0;
 }
 
 function crc32(input: string): number {
