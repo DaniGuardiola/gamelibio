@@ -44,7 +44,7 @@
     "fmt:check": "oxfmt . --check",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
-    "release": "bun run build && npm publish --access public",
+    "release": "bun run build && changeset publish",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
