@@ -1,8 +1,15 @@
 import { createShortcut, deleteShortcut, readRawShortcuts, readShortcuts, updateShortcut, writeShortcuts } from "./shortcuts";
-import { listShortcutBackups, restoreLatestShortcutBackup, restoreShortcutBackup } from "./backups";
+import {
+  listShortcutBackups,
+  previewShortcutBackupPrune,
+  pruneShortcutBackups,
+  restoreLatestShortcutBackup,
+  restoreShortcutBackup,
+} from "./backups";
 import { SteamShortcutEditor } from "./shortcut-session";
 import { resolveSteamUserId } from "./paths";
 import type {
+  BackupPruneOptions,
   BinaryVdfObject,
   CreateShortcutInput,
   SteamBackup,
@@ -36,6 +43,16 @@ export class SteamShortcutsApi {
   /** List shortcut backups for a user, newest first. */
   async listBackups(userId = this.userId): Promise<SteamBackup[]> {
     return await listShortcutBackups(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+  }
+
+  /** Preview shortcut backups that would be deleted by retention options. */
+  async previewBackupPrune(options: BackupPruneOptions = {}, userId = this.userId): Promise<SteamBackup[]> {
+    return await previewShortcutBackupPrune(this.rootPath, await resolveSteamUserId(this.rootPath, userId), options);
+  }
+
+  /** Delete shortcut backups that match retention options. */
+  async pruneBackups(options: BackupPruneOptions = {}, userId = this.userId): Promise<SteamBackup[]> {
+    return await pruneShortcutBackups(this.rootPath, await resolveSteamUserId(this.rootPath, userId), options);
   }
 
   /** Restore one shortcut backup. */

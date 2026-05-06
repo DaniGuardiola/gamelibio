@@ -48,6 +48,50 @@ List collection backups for a user, newest first.
 
 ***
 
+### previewPrune()
+
+> **previewPrune**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+Preview collection backups that would be deleted by retention options.
+
+#### Parameters
+
+##### options?
+
+[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+***
+
+### prune()
+
+> **prune**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+Delete collection backups that match retention options.
+
+#### Parameters
+
+##### options?
+
+[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+***
+
 ### restore()
 
 > **restore**(`backupPath`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>

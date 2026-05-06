@@ -200,4 +200,7 @@ async function updateCollections(steam: SteamClient) {
 ```ts
 const backups = await steam.backups.list();
 await steam.backups.restoreLatest();
+
+const staleBackups = await steam.backups.previewPrune({ keepLatest: 10 });
+await steam.backups.prune({ keepLatest: 10 });
 ```

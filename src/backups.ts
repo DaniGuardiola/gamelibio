@@ -1,7 +1,8 @@
 import path from "node:path";
+import { unlink } from "node:fs/promises";
 import { copyFileToPath, listFiles } from "./fs";
 import { getCollectionsPath, getShortcutsPath } from "./paths";
-import type { SteamBackup, SteamUserId, WriteResult } from "./types";
+import type { BackupPruneOptions, SteamBackup, SteamUserId, WriteResult } from "./types";
 
 /** List collection backups created for a user. */
 export async function listCollectionBackups(rootPath: string, userId: SteamUserId): Promise<SteamBackup[]> {
@@ -11,6 +12,42 @@ export async function listCollectionBackups(rootPath: string, userId: SteamUserI
 /** List non-Steam shortcut backups created for a user. */
 export async function listShortcutBackups(rootPath: string, userId: SteamUserId): Promise<SteamBackup[]> {
   return await listBackupsForPath(getShortcutsPath(rootPath, userId));
+}
+
+/** Return collection backups that match retention options, without deleting them. */
+export async function previewCollectionBackupPrune(
+  rootPath: string,
+  userId: SteamUserId,
+  options: BackupPruneOptions = {},
+): Promise<SteamBackup[]> {
+  return selectBackupsToPrune(await listCollectionBackups(rootPath, userId), options);
+}
+
+/** Delete collection backups that match retention options. */
+export async function pruneCollectionBackups(
+  rootPath: string,
+  userId: SteamUserId,
+  options: BackupPruneOptions = {},
+): Promise<SteamBackup[]> {
+  return await pruneBackups(await previewCollectionBackupPrune(rootPath, userId, options));
+}
+
+/** Return shortcut backups that match retention options, without deleting them. */
+export async function previewShortcutBackupPrune(
+  rootPath: string,
+  userId: SteamUserId,
+  options: BackupPruneOptions = {},
+): Promise<SteamBackup[]> {
+  return selectBackupsToPrune(await listShortcutBackups(rootPath, userId), options);
+}
+
+/** Delete shortcut backups that match retention options. */
+export async function pruneShortcutBackups(
+  rootPath: string,
+  userId: SteamUserId,
+  options: BackupPruneOptions = {},
+): Promise<SteamBackup[]> {
+  return await pruneBackups(await previewShortcutBackupPrune(rootPath, userId, options));
 }
 
 async function listBackupsForPath(originalPath: string): Promise<SteamBackup[]> {
@@ -57,6 +94,37 @@ export async function restoreLatestShortcutBackup(rootPath: string, userId: Stea
     throw new Error(`No shortcut backups found for user ${userId}`);
   }
   return await restoreShortcutBackup(rootPath, userId, latest.path);
+}
+
+/** Return backups that match retention options, without deleting them. */
+export function selectBackupsToPrune(backups: SteamBackup[], options: BackupPruneOptions = {}): SteamBackup[] {
+  if (options.keepLatest === undefined && options.olderThan === undefined) {
+    return [];
+  }
+
+  const keepLatest = options.keepLatest ?? 0;
+  const olderThanMs = options.olderThan?.getTime();
+
+  return backups.filter((backup, index) => {
+    if (index < keepLatest) {
+      return false;
+    }
+
+    if (olderThanMs === undefined) {
+      return true;
+    }
+
+    const createdAtMs = backup.createdAt?.getTime();
+    return createdAtMs !== undefined && createdAtMs < olderThanMs;
+  });
+}
+
+/** Delete selected backup files and return the deleted backups. */
+export async function pruneBackups(backups: SteamBackup[]): Promise<SteamBackup[]> {
+  for (const backup of backups) {
+    await unlink(backup.path);
+  }
+  return backups;
 }
 
 function parseBackupDate(filePath: string, originalPath: string): Date | undefined {

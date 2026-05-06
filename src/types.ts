@@ -252,6 +252,12 @@ export interface SteamBackup {
   createdAt?: Date;
 }
 
+/** Backup retention options. */
+export interface BackupPruneOptions {
+  keepLatest?: number;
+  olderThan?: Date;
+}
+
 /** Summary of collection changes between two in-memory states. */
 export interface CollectionEditPreview {
   created: SteamCollection[];

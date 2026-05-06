@@ -27,7 +27,7 @@
 - [x] Artwork and grid asset path reads.
 - [x] Screenshot reads.
 - [x] Recording reads.
+- [x] Stale backup cleanup.
 - [ ] Local/cloud config helpers beyond collections.
-- [ ] Stale backup cleanup.
 - [ ] Import/export collections.
 - [ ] Fixture coverage for more Steam versions and platforms.

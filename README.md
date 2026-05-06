@@ -134,7 +134,7 @@ Steam should be closed before writes so it does not overwrite or race file chang
 - [x] Read artwork/grid asset paths.
 - [x] Read screenshots.
 - [x] Read recordings.
+- [x] Stale backup cleanup.
 - [ ] Cloud/local config helpers beyond collections.
-- [ ] Stale backup cleanup.
 - [ ] Import/export helpers for common collection formats.
 - [ ] Broader real-world fixture coverage across Steam client versions.

@@ -88,6 +88,50 @@ List shortcut backups for a user, newest first.
 
 ***
 
+### previewBackupPrune()
+
+> **previewBackupPrune**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+Preview shortcut backups that would be deleted by retention options.
+
+#### Parameters
+
+##### options?
+
+[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+***
+
+### pruneBackups()
+
+> **pruneBackups**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+Delete shortcut backups that match retention options.
+
+#### Parameters
+
+##### options?
+
+[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+
+***
+
 ### restoreBackup()
 
 > **restoreBackup**(`backupPath`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>

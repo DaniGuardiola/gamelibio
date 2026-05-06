@@ -387,6 +387,32 @@ for (const backup of backups) {
 }
 ```
 
+## Preview backup cleanup
+
+```ts
+const staleBackups = await steam.backups.previewPrune({
+  keepLatest: 10,
+  olderThan: new Date("2026-01-01T00:00:00.000Z"),
+});
+
+for (const backup of staleBackups) {
+  console.log(backup.path);
+}
+```
+
+## Clean old backups
+
+```ts
+await steam.backups.prune({
+  keepLatest: 10,
+  olderThan: new Date("2026-01-01T00:00:00.000Z"),
+});
+
+await steam.shortcuts.pruneBackups({
+  keepLatest: 10,
+});
+```
+
 ## Restore a backup
 
 ```ts

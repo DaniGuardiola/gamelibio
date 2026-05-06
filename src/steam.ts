@@ -2,10 +2,16 @@ export { SteamDataError, SteamDataNotFoundError, SteamDataParseError, SteamRunni
 export {
   listCollectionBackups,
   listShortcutBackups,
+  previewCollectionBackupPrune,
+  previewShortcutBackupPrune,
+  pruneBackups,
+  pruneCollectionBackups,
+  pruneShortcutBackups,
   restoreCollectionBackup,
   restoreLatestCollectionBackup,
   restoreLatestShortcutBackup,
   restoreShortcutBackup,
+  selectBackupsToPrune,
 } from "./backups";
 export { SteamBackupsApi } from "./backups-api";
 export { parseArtworkPaths, readArtwork, readArtworkForApp } from "./artwork";
@@ -94,6 +100,7 @@ export { SteamClient } from "./steam-client";
 export { asVdfObject, parseVdf, stringifyVdf } from "./vdf";
 export type {
   InstalledSteamApp,
+  BackupPruneOptions,
   BinaryVdfObject,
   BinaryVdfPrimitive,
   BinaryVdfValue,
