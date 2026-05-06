@@ -25,6 +25,16 @@ Read from:
 
 The API returns app id, name, install dir, size, timestamps, manifest path, library path, and raw manifest data.
 
+## Artwork
+
+Read from:
+
+```text
+<steam-root>/appcache/librarycache/<app-id>/
+```
+
+The API returns local paths for cached header, capsule, hero, hero blur, logo, and custom image files.
+
 ## Library cache metadata
 
 Read from:

@@ -118,6 +118,23 @@ Read global achievement progress:
 const progress = await steam.libraryCache.achievementProgress();
 ```
 
+## Read artwork paths
+
+```ts
+const artwork = await steam.artwork.app(111111);
+
+console.log(artwork.header);
+console.log(artwork.capsule);
+console.log(artwork.hero);
+console.log(artwork.logo);
+```
+
+List all cached artwork:
+
+```ts
+const allArtwork = await steam.artwork.list();
+```
+
 ## Read non-Steam shortcuts
 
 ```ts
@@ -281,6 +298,7 @@ await steam.backups.restoreLatest();
 ```ts
 import {
   readCollections,
+  readArtwork,
   readInstalledApps,
   readLibraryCache,
   readLibraryFolders,
@@ -292,6 +310,7 @@ const userId = "123456789";
 
 const libraryFolders = await readLibraryFolders(rootPath);
 const apps = await readInstalledApps(rootPath);
+const artwork = await readArtwork(rootPath);
 const cacheEntries = await readLibraryCache(rootPath, userId);
 const collections = await readCollections(rootPath, userId);
 const shortcuts = await readShortcuts(rootPath, userId);

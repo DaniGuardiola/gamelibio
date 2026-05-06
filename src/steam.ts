@@ -5,6 +5,8 @@ export {
   restoreLatestCollectionBackup,
 } from "./backups";
 export { SteamBackupsApi } from "./backups-api";
+export { parseArtworkPaths, readArtwork, readArtworkForApp } from "./artwork";
+export { SteamArtworkApi } from "./artwork-api";
 export {
   getLoginUsersPath,
   parseLoginUsers,
@@ -45,6 +47,8 @@ export { SteamShortcutsApi } from "./shortcuts-api";
 export {
   getCollectionsPath,
   getAchievementProgressPath,
+  getArtworkCacheAppPath,
+  getArtworkCachePath,
   getLibraryCacheAppPath,
   getLibraryCachePath,
   getLibraryFoldersPath,
@@ -64,6 +68,7 @@ export type {
   CreateCollectionInput,
   SteamAppId,
   SteamAchievementProgress,
+  SteamArtworkPaths,
   SteamCachedAchievement,
   SteamClientOptions,
   SteamAccount,

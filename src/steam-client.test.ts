@@ -73,6 +73,13 @@ async function createLibraryCacheFixture(rootPath: string, userId: string): Prom
   );
 }
 
+async function createArtworkFixture(rootPath: string): Promise<void> {
+  const artworkPath = path.join(rootPath, "appcache", "librarycache", "111111");
+  await mkdir(artworkPath, { recursive: true });
+  await writeFile(path.join(artworkPath, "header.jpg"), "");
+  await writeFile(path.join(artworkPath, "library_600x900.jpg"), "");
+}
+
 describe("SteamClient", () => {
   test("wraps low-level readers", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
@@ -109,6 +116,20 @@ describe("SteamClient", () => {
     await expect(steam.libraryCache.app(111111)).resolves.toMatchObject({ achievements: { total: 1, achieved: 1 } });
     await expect(steam.libraryCache.list()).resolves.toMatchObject([{ appId: 111111 }]);
     await expect(steam.libraryCache.achievementProgress()).resolves.toMatchObject([{ appId: 111111, percentage: 100 }]);
+  });
+
+  test("reads artwork paths", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    await createArtworkFixture(rootPath);
+
+    const steam = new SteamClient({ rootPath });
+
+    await expect(steam.artwork.app(111111)).resolves.toMatchObject({
+      appId: 111111,
+      header: path.join(rootPath, "appcache", "librarycache", "111111", "header.jpg"),
+      capsule: path.join(rootPath, "appcache", "librarycache", "111111", "library_600x900.jpg"),
+    });
+    await expect(steam.artwork.list()).resolves.toMatchObject([{ appId: 111111 }]);
   });
 
   test("reads accounts and scopes clients to another user", async () => {

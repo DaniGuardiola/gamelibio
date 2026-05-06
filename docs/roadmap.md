@@ -20,8 +20,8 @@
 - [x] Collection edit previews without writing.
 - [x] Non-Steam shortcut reads.
 - [x] Library cache metadata reads.
+- [x] Artwork and grid asset path reads.
 - [ ] Non-Steam shortcut writes.
-- [ ] Artwork and grid asset helpers.
 - [ ] Screenshots and recordings.
 - [ ] Local/cloud config helpers beyond collections.
 - [ ] Steam process detection before writes.

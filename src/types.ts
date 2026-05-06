@@ -115,6 +115,20 @@ export interface SteamAchievementProgress {
   raw: Record<string, unknown>;
 }
 
+/** Local artwork files cached by Steam for one app. */
+export interface SteamArtworkPaths {
+  appId: SteamAppId;
+  directoryPath: string;
+  header?: string;
+  libraryHeader?: string;
+  capsule?: string;
+  hero?: string;
+  heroBlur?: string;
+  logo?: string;
+  customImages: string[];
+  files: string[];
+}
+
 /** Installed Steam app parsed from an appmanifest_<appid>.acf file. */
 export interface InstalledSteamApp {
   appId: SteamAppId;

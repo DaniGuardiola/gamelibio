@@ -1,5 +1,6 @@
 import { readSteamAccounts } from "./accounts";
 import { SteamBackupsApi } from "./backups-api";
+import { SteamArtworkApi } from "./artwork-api";
 import { readCollections, readRawCollectionsNamespace, writeCollections, writeRawCollectionsNamespace } from "./collections";
 import { SteamCollectionsApi } from "./collections-api";
 import { findSteamRoot } from "./discovery";
@@ -27,6 +28,7 @@ export class SteamClient {
   readonly backupOnWrite: boolean;
   readonly collections: SteamCollectionsApi;
   readonly backups: SteamBackupsApi;
+  readonly artwork: SteamArtworkApi;
   readonly shortcuts: SteamShortcutsApi;
   readonly libraryCache: SteamLibraryCacheApi;
 
@@ -36,6 +38,7 @@ export class SteamClient {
     this.backupOnWrite = options.backupOnWrite ?? true;
     this.collections = new SteamCollectionsApi(this.rootPath, this.userId, this.backupOnWrite);
     this.backups = new SteamBackupsApi(this.rootPath, this.userId);
+    this.artwork = new SteamArtworkApi(this.rootPath);
     this.shortcuts = new SteamShortcutsApi(this.rootPath, this.userId);
     this.libraryCache = new SteamLibraryCacheApi(this.rootPath, this.userId);
   }

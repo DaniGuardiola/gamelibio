@@ -6,6 +6,7 @@
 
 ## Classes
 
+- [SteamArtworkApi](classes/SteamArtworkApi.md)
 - [SteamBackupsApi](classes/SteamBackupsApi.md)
 - [SteamCollectionEditor](classes/SteamCollectionEditor.md)
 - [SteamCollectionsApi](classes/SteamCollectionsApi.md)
@@ -28,6 +29,7 @@
 - [SteamCachedAchievement](interfaces/SteamCachedAchievement.md)
 - [SteamLibraryCacheEntry](interfaces/SteamLibraryCacheEntry.md)
 - [SteamAchievementProgress](interfaces/SteamAchievementProgress.md)
+- [SteamArtworkPaths](interfaces/SteamArtworkPaths.md)
 - [InstalledSteamApp](interfaces/InstalledSteamApp.md)
 - [SteamShortcut](interfaces/SteamShortcut.md)
 - [SteamClientOptions](interfaces/SteamClientOptions.md)
@@ -58,6 +60,9 @@
 - [userIdToSteamId64](functions/userIdToSteamId64.md)
 - [readSteamAccounts](functions/readSteamAccounts.md)
 - [parseLoginUsers](functions/parseLoginUsers.md)
+- [readArtwork](functions/readArtwork.md)
+- [readArtworkForApp](functions/readArtworkForApp.md)
+- [parseArtworkPaths](functions/parseArtworkPaths.md)
 - [listCollectionBackups](functions/listCollectionBackups.md)
 - [restoreCollectionBackup](functions/restoreCollectionBackup.md)
 - [restoreLatestCollectionBackup](functions/restoreLatestCollectionBackup.md)
@@ -93,6 +98,8 @@
 - [getLibraryCachePath](functions/getLibraryCachePath.md)
 - [getLibraryCacheAppPath](functions/getLibraryCacheAppPath.md)
 - [getAchievementProgressPath](functions/getAchievementProgressPath.md)
+- [getArtworkCachePath](functions/getArtworkCachePath.md)
+- [getArtworkCacheAppPath](functions/getArtworkCacheAppPath.md)
 - [listSteamUserIds](functions/listSteamUserIds.md)
 - [resolveSteamUserId](functions/resolveSteamUserId.md)
 - [readShortcuts](functions/readShortcuts.md)

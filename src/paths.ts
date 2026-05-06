@@ -39,6 +39,16 @@ export function getAchievementProgressPath(rootPath: string, userId: SteamUserId
   return path.join(getLibraryCachePath(rootPath, userId), "achievement_progress.json");
 }
 
+/** Return the root app artwork cache directory path. */
+export function getArtworkCachePath(rootPath: string): string {
+  return path.join(rootPath, "appcache", "librarycache");
+}
+
+/** Return the artwork cache directory path for one app. */
+export function getArtworkCacheAppPath(rootPath: string, appId: number): string {
+  return path.join(getArtworkCachePath(rootPath), String(appId));
+}
+
 /** List numeric Steam user ids found under userdata. */
 export async function listSteamUserIds(rootPath: string): Promise<SteamUserId[]> {
   const userDataPath = getUserDataPath(rootPath);

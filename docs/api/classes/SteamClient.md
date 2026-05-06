@@ -56,6 +56,12 @@ High-level API bound to one Steam installation and optional user id.
 
 ***
 
+### artwork
+
+> `readonly` **artwork**: [`SteamArtworkApi`](SteamArtworkApi.md)
+
+***
+
 ### shortcuts
 
 > `readonly` **shortcuts**: [`SteamShortcutsApi`](SteamShortcutsApi.md)
