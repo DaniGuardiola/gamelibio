@@ -1,0 +1,30 @@
+# Roadmap
+
+- [x] TypeScript library project setup.
+- [x] VDF parser/stringifier.
+- [x] Library folder reads.
+- [x] Installed app manifest reads.
+- [x] Modern collection reads.
+- [x] Raw collection namespace reads/writes.
+- [x] backups and atomic replacement for writes.
+- [x] High-level `SteamClient`.
+- [x] Low-level direct functions.
+- [x] Clean typed models with raw data preserved.
+- [x] WSL path normalization for Windows Steam paths.
+- [x] Collection helper API: create, rename, soft-delete, add apps, remove apps.
+- [x] Batched collection edits with one write.
+- [x] Steam root autodiscovery.
+- [x] Multi-user convenience API.
+- [x] Account metadata helpers.
+- [x] Backup listing and restore helpers.
+- [x] Collection edit previews without writing.
+- [x] Non-Steam shortcut reads.
+- [x] Library cache metadata reads.
+- [ ] Non-Steam shortcut writes.
+- [ ] Artwork and grid asset helpers.
+- [ ] Screenshots and recordings.
+- [ ] Local/cloud config helpers beyond collections.
+- [ ] Steam process detection before writes.
+- [ ] Dry-run write diffs.
+- [ ] Import/export collections.
+- [ ] Fixture coverage for more Steam versions and platforms.

@@ -1,0 +1,87 @@
+export { SteamDataError, SteamDataNotFoundError, SteamDataParseError } from "./errors";
+export {
+  listCollectionBackups,
+  restoreCollectionBackup,
+  restoreLatestCollectionBackup,
+} from "./backups";
+export { SteamBackupsApi } from "./backups-api";
+export {
+  getLoginUsersPath,
+  parseLoginUsers,
+  readSteamAccounts,
+  steamId64ToUserId,
+  userIdToSteamId64,
+} from "./accounts";
+export {
+  addAppsToCollectionInNamespace,
+  applyCollections,
+  createCollectionInNamespace,
+  deleteCollectionInNamespace,
+  parseCollections,
+  parseRawCollectionsNamespace,
+  readCollections,
+  readRawCollectionsNamespace,
+  removeAppsFromCollectionInNamespace,
+  renameCollectionInNamespace,
+  writeCollections,
+  writeRawCollectionsNamespace,
+} from "./collections";
+export { SteamCollectionEditor } from "./collection-session";
+export { SteamCollectionsApi } from "./collections-api";
+export { findSteamRoot, findSteamRoots, getDefaultSteamRootCandidates } from "./discovery";
+export type { BatchEdit } from "./collections-api";
+export {
+  parseAchievementProgress,
+  parseLibraryCacheApp,
+  readAchievementProgress,
+  readLibraryCache,
+  readLibraryCacheApp,
+} from "./library-cache";
+export { SteamLibraryCacheApi } from "./library-cache-api";
+export { parseLibraryFolders, readAppManifest, readInstalledApps, readLibraryFolders } from "./library-folders";
+export { parseBinaryVdf } from "./binary-vdf";
+export { parseShortcuts, parseShortcutsBuffer, readRawShortcuts, readShortcuts } from "./shortcuts";
+export { SteamShortcutsApi } from "./shortcuts-api";
+export {
+  getCollectionsPath,
+  getAchievementProgressPath,
+  getLibraryCacheAppPath,
+  getLibraryCachePath,
+  getLibraryFoldersPath,
+  getShortcutsPath,
+  getUserDataPath,
+  listSteamUserIds,
+  resolveSteamUserId,
+} from "./paths";
+export { SteamClient } from "./steam-client";
+export { asVdfObject, parseVdf, stringifyVdf } from "./vdf";
+export type {
+  InstalledSteamApp,
+  BinaryVdfObject,
+  BinaryVdfPrimitive,
+  BinaryVdfValue,
+  CollectionRef,
+  CreateCollectionInput,
+  SteamAppId,
+  SteamAchievementProgress,
+  SteamCachedAchievement,
+  SteamClientOptions,
+  SteamAccount,
+  CollectionEditPreview,
+  SteamBackup,
+  SteamDiscoveryOptions,
+  SteamCloudStorageNamespace,
+  SteamCollection,
+  SteamLibraryCacheEntry,
+  SteamLibraryCacheNamespace,
+  SteamLibraryCacheSection,
+  SteamLibraryFolder,
+  SteamRawCollectionEntry,
+  SteamShortcut,
+  SteamUserId,
+  VdfObject,
+  VdfPrimitive,
+  VdfValue,
+  WriteOptions,
+  WriteResult,
+} from "./types";

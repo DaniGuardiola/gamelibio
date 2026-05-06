@@ -1,0 +1,75 @@
+import { readdir } from "node:fs/promises";
+import path from "node:path";
+import { SteamDataNotFoundError } from "./errors";
+import { pathExists } from "./fs";
+import type { SteamUserId } from "./types";
+
+/** Return the libraryfolders.vdf path for a Steam root. */
+export function getLibraryFoldersPath(rootPath: string): string {
+  return path.join(rootPath, "steamapps", "libraryfolders.vdf");
+}
+
+/** Return the userdata directory path for a Steam root. */
+export function getUserDataPath(rootPath: string): string {
+  return path.join(rootPath, "userdata");
+}
+
+/** Return the modern collection cloudstorage file path for a user. */
+export function getCollectionsPath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getUserDataPath(rootPath), userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+}
+
+/** Return the non-Steam shortcuts.vdf path for a user. */
+export function getShortcutsPath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getUserDataPath(rootPath), userId, "config", "shortcuts.vdf");
+}
+
+/** Return the per-user Steam library cache directory path. */
+export function getLibraryCachePath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getUserDataPath(rootPath), userId, "config", "librarycache");
+}
+
+/** Return the per-app Steam library cache JSON path for a user. */
+export function getLibraryCacheAppPath(rootPath: string, userId: SteamUserId, appId: number): string {
+  return path.join(getLibraryCachePath(rootPath, userId), `${appId}.json`);
+}
+
+/** Return the global achievement progress cache JSON path for a user. */
+export function getAchievementProgressPath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getLibraryCachePath(rootPath, userId), "achievement_progress.json");
+}
+
+/** List numeric Steam user ids found under userdata. */
+export async function listSteamUserIds(rootPath: string): Promise<SteamUserId[]> {
+  const userDataPath = getUserDataPath(rootPath);
+  const entries = await readdir(userDataPath, { withFileTypes: true });
+
+  return entries
+    .filter((entry) => entry.isDirectory() && /^\d+$/.test(entry.name))
+    .map((entry) => entry.name)
+    .sort((a, b) => Number(a) - Number(b));
+}
+
+/** Resolve a user id, or throw when no single safe default exists. */
+export async function resolveSteamUserId(rootPath: string, userId?: SteamUserId): Promise<SteamUserId> {
+  if (userId) return userId;
+
+  const userDataPath = getUserDataPath(rootPath);
+  const userIds = await listSteamUserIds(rootPath);
+  const withCollections: SteamUserId[] = [];
+
+  for (const candidate of userIds) {
+    if (await pathExists(getCollectionsPath(rootPath, candidate))) {
+      withCollections.push(candidate);
+    }
+  }
+
+  if (withCollections.length === 1 && withCollections[0]) return withCollections[0];
+  if (withCollections.length > 1) {
+    throw new SteamDataNotFoundError(
+      `Multiple Steam users have collection data: ${withCollections.join(", ")}. Pass userId explicitly.`,
+    );
+  }
+
+  throw new SteamDataNotFoundError(`No Steam collection data found under ${userDataPath}`);
+}

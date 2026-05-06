@@ -1,0 +1,296 @@
+import { describe, expect, test } from "bun:test";
+import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { SteamDataNotFoundError } from "./errors";
+import { SteamClient } from "./steam-client";
+
+async function createFixture(rootPath: string, userId: string): Promise<string> {
+  await mkdir(path.join(rootPath, "steamapps"), { recursive: true });
+  await mkdir(path.join(rootPath, "userdata", userId, "config", "cloudstorage"), { recursive: true });
+  await writeFile(
+    path.join(rootPath, "steamapps", "libraryfolders.vdf"),
+    `"libraryfolders"
+{
+	"0"
+	{
+		"path"		"${rootPath}"
+		"label"		""
+		"apps"
+		{
+		}
+	}
+}
+`,
+  );
+  const collectionsPath = path.join(rootPath, "userdata", userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+  await writeFile(
+    collectionsPath,
+    JSON.stringify([
+      [
+        "user-collections.from-tag-Favorites",
+        {
+          key: "user-collections.from-tag-Favorites",
+          value: JSON.stringify({ id: "from-tag-Favorites", name: "Favorites", added: [111111], removed: [] }),
+        },
+      ],
+    ]),
+  );
+  return collectionsPath;
+}
+
+async function createShortcutsFixture(rootPath: string, userId: string): Promise<void> {
+  const shortcutsPath = path.join(rootPath, "userdata", userId, "config", "shortcuts.vdf");
+  await mkdir(path.dirname(shortcutsPath), { recursive: true });
+  await writeFile(shortcutsPath, shortcutsFixture());
+}
+
+async function createLibraryCacheFixture(rootPath: string, userId: string): Promise<void> {
+  const cachePath = path.join(rootPath, "userdata", userId, "config", "librarycache");
+  await mkdir(cachePath, { recursive: true });
+  await writeFile(
+    path.join(cachePath, "111111.json"),
+    JSON.stringify([
+      [
+        "achievements",
+        {
+          version: 2,
+          data: {
+            vecHighlight: [{ strID: "EXAMPLE_ACHIEVEMENT", strName: "Example Puzzle", bAchieved: true }],
+            vecUnachieved: [],
+            vecAchievedHidden: [],
+            nTotal: 1,
+            nAchieved: 1,
+          },
+        },
+      ],
+    ]),
+  );
+  await writeFile(
+    path.join(cachePath, "achievement_progress.json"),
+    JSON.stringify({
+      mapCache: [[111111, { appid: 111111, unlocked: 1, total: 1, percentage: 100, all_unlocked: true }]],
+    }),
+  );
+}
+
+describe("SteamClient", () => {
+  test("wraps low-level readers", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+
+    const steam = new SteamClient({ rootPath });
+
+    await expect(steam.users()).resolves.toEqual([userId]);
+    await expect(steam.resolveUserId()).resolves.toBe(userId);
+    await expect(steam.libraryFolders()).resolves.toHaveLength(1);
+    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites", appIds: [111111] }]);
+  });
+
+  test("reads non-Steam shortcuts", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    await createShortcutsFixture(rootPath, userId);
+
+    const steam = new SteamClient({ rootPath });
+
+    await expect(steam.shortcuts.list()).resolves.toMatchObject([{ appName: "Example Shortcut", tags: ["Launcher"] }]);
+  });
+
+  test("reads library cache metadata", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    await createLibraryCacheFixture(rootPath, userId);
+
+    const steam = new SteamClient({ rootPath });
+
+    await expect(steam.libraryCache.app(111111)).resolves.toMatchObject({ achievements: { total: 1, achieved: 1 } });
+    await expect(steam.libraryCache.list()).resolves.toMatchObject([{ appId: 111111 }]);
+    await expect(steam.libraryCache.achievementProgress()).resolves.toMatchObject([{ appId: 111111, percentage: 100 }]);
+  });
+
+  test("reads accounts and scopes clients to another user", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123456789";
+    await createFixture(rootPath, userId);
+    await mkdir(path.join(rootPath, "config"), { recursive: true });
+    await writeFile(
+      path.join(rootPath, "config", "loginusers.vdf"),
+      `"users"
+{
+  "76561198083722517"
+  {
+    "AccountName" "tester"
+    "PersonaName" "Test User"
+    "MostRecent" "1"
+  }
+}
+`,
+    );
+
+    const steam = new SteamClient({ rootPath });
+
+    await expect(steam.accounts()).resolves.toMatchObject([
+      {
+        userId,
+        accountName: "tester",
+        personaName: "Test User",
+        mostRecent: true,
+        hasCollections: true,
+      },
+    ]);
+    expect(steam.forUser(userId).userId).toBe(userId);
+  });
+
+  test("writes immediate collection changes", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    const collectionsPath = await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    const result = await steam.collections.create({ name: "Co-op", appIds: [111111, 222222] });
+    await steam.collections.addApps("uc-co-op", [333333], { backup: false });
+
+    expect(result.backupPath).toEndWith(".bak");
+    await expect(readFile(collectionsPath, "utf8")).resolves.toContain("Co-op");
+    await expect(steam.collections.list()).resolves.toMatchObject([
+      { name: "Co-op", appIds: [111111, 222222, 333333] },
+      { name: "Favorites" },
+    ]);
+  });
+
+  test("batches collection changes into one write", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    await steam.collections.batch((collections) => {
+      collections.create({ name: "Co-op", appIds: [111111] });
+      collections.addApps("uc-co-op", [222222]);
+      collections.rename("uc-co-op", "Local Co-op");
+      collections.removeApps("uc-co-op", [111111]);
+    });
+
+    await expect(steam.collections.list()).resolves.toMatchObject([
+      {
+        name: "Favorites",
+      },
+      {
+        name: "Local Co-op",
+        appIds: [222222],
+        removedAppIds: [111111],
+      },
+    ]);
+  });
+
+  test("previews collection changes without writing", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    const preview = await steam.collections.preview((collections) => {
+      collections.create({ name: "Co-op", appIds: [111111] });
+      collections.rename("from-tag-Favorites", "Faves");
+      collections.addApps("from-tag-Favorites", [222222]);
+    });
+
+    expect(preview.created).toMatchObject([{ name: "Co-op" }]);
+    expect(preview.renamed).toMatchObject([{ before: { name: "Favorites" }, after: { name: "Faves" } }]);
+    expect(preview.appChanges).toMatchObject([{ addedAppIds: [222222], removedAppIds: [] }]);
+    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites", appIds: [111111] }]);
+  });
+
+  test("lists and restores collection backups", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    await steam.collections.create({ name: "Co-op", appIds: [111111] });
+    const [backup] = await steam.backups.list();
+
+    expect(backup?.path).toEndWith(".bak");
+    await steam.backups.restore(backup!.path);
+    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Favorites" }]);
+  });
+
+  test("supports await using edit sessions", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    {
+      await using collections = await steam.collections.edit({ backup: false });
+      collections.create({ name: "Disposable", appIds: [111111] });
+    }
+
+    await expect(steam.collections.list()).resolves.toMatchObject([{ name: "Disposable" }, { name: "Favorites" }]);
+  });
+
+  test("asks for explicit user when multiple collection users exist", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    for (const userId of ["1", "2"]) {
+      const filePath = path.join(rootPath, "userdata", userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");
+      await mkdir(path.dirname(filePath), { recursive: true });
+      await writeFile(filePath, "[]");
+    }
+
+    await expect(new SteamClient({ rootPath }).resolveUserId()).rejects.toThrow(SteamDataNotFoundError);
+  });
+});
+
+function shortcutsFixture(): Uint8Array {
+  return binaryVdf([
+    object("shortcuts", [
+      object("0", [
+        int32Value("appid", -1),
+        stringValue("AppName", "Example Shortcut"),
+        stringValue("Exe", '"/home/deck/Games/example-shortcut/run.sh"'),
+        stringValue("StartDir", "/home/deck"),
+        stringValue("icon", ""),
+        stringValue("ShortcutPath", ""),
+        stringValue("LaunchOptions", ""),
+        int32Value("IsHidden", 0),
+        int32Value("AllowDesktopConfig", 1),
+        int32Value("AllowOverlay", 1),
+        int32Value("openvr", 0),
+        int32Value("Devkit", 0),
+        stringValue("DevkitGameID", ""),
+        int32Value("DevkitOverrideAppID", 0),
+        int32Value("LastPlayTime", 0),
+        object("tags", [stringValue("0", "Launcher")]),
+      ]),
+    ]),
+  ]);
+}
+
+function binaryVdf(fields: number[][]): Uint8Array {
+  return new Uint8Array(fields.flat());
+}
+
+function object(key: string, fields: number[][]): number[] {
+  return field(0, key, fields.flat().concat(8));
+}
+
+function stringValue(key: string, value: string): number[] {
+  return field(1, key, cstring(value));
+}
+
+function int32Value(key: string, value: number): number[] {
+  const buffer = new ArrayBuffer(4);
+  new DataView(buffer).setInt32(0, value, true);
+  return field(2, key, Array.from(new Uint8Array(buffer)));
+}
+
+function field(type: number, key: string, value: number[]): number[] {
+  return [type, ...cstring(key), ...value];
+}
+
+function cstring(value: string): number[] {
+  return [...new TextEncoder().encode(value), 0];
+}
