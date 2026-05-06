@@ -15,6 +15,7 @@
 - [SteamDataParseError](classes/SteamDataParseError.md)
 - [SteamRunningError](classes/SteamRunningError.md)
 - [SteamLibraryCacheApi](classes/SteamLibraryCacheApi.md)
+- [SteamShortcutEditor](classes/SteamShortcutEditor.md)
 - [SteamShortcutsApi](classes/SteamShortcutsApi.md)
 - [SteamClient](classes/SteamClient.md)
 
@@ -33,6 +34,7 @@
 - [SteamArtworkPaths](interfaces/SteamArtworkPaths.md)
 - [InstalledSteamApp](interfaces/InstalledSteamApp.md)
 - [SteamShortcut](interfaces/SteamShortcut.md)
+- [CreateShortcutInput](interfaces/CreateShortcutInput.md)
 - [SteamClientOptions](interfaces/SteamClientOptions.md)
 - [SteamDiscoveryOptions](interfaces/SteamDiscoveryOptions.md)
 - [SteamAccount](interfaces/SteamAccount.md)
@@ -45,6 +47,7 @@
 ## Type Aliases
 
 - [BatchEdit](type-aliases/BatchEdit.md)
+- [ShortcutBatchEdit](type-aliases/ShortcutBatchEdit.md)
 - [SteamAppId](type-aliases/SteamAppId.md)
 - [SteamUserId](type-aliases/SteamUserId.md)
 - [VdfPrimitive](type-aliases/VdfPrimitive.md)
@@ -54,6 +57,7 @@
 - [CollectionRef](type-aliases/CollectionRef.md)
 - [SteamCloudStorageNamespace](type-aliases/SteamCloudStorageNamespace.md)
 - [SteamLibraryCacheNamespace](type-aliases/SteamLibraryCacheNamespace.md)
+- [UpdateShortcutInput](type-aliases/UpdateShortcutInput.md)
 
 ## Functions
 
@@ -69,6 +73,7 @@
 - [restoreCollectionBackup](functions/restoreCollectionBackup.md)
 - [restoreLatestCollectionBackup](functions/restoreLatestCollectionBackup.md)
 - [parseBinaryVdf](functions/parseBinaryVdf.md)
+- [stringifyBinaryVdf](functions/stringifyBinaryVdf.md)
 - [diffCollectionChanges](functions/diffCollectionChanges.md)
 - [readCollections](functions/readCollections.md)
 - [readRawCollectionsNamespace](functions/readRawCollectionsNamespace.md)
@@ -111,6 +116,12 @@
 - [readRawShortcuts](functions/readRawShortcuts.md)
 - [parseShortcutsBuffer](functions/parseShortcutsBuffer.md)
 - [parseShortcuts](functions/parseShortcuts.md)
+- [stringifyShortcuts](functions/stringifyShortcuts.md)
+- [writeShortcuts](functions/writeShortcuts.md)
+- [createShortcut](functions/createShortcut.md)
+- [updateShortcut](functions/updateShortcut.md)
+- [deleteShortcut](functions/deleteShortcut.md)
+- [createShortcutAppId](functions/createShortcutAppId.md)
 - [parseVdf](functions/parseVdf.md)
 - [stringifyVdf](functions/stringifyVdf.md)
 - [asVdfObject](functions/asVdfObject.md)

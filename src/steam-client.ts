@@ -39,7 +39,7 @@ export class SteamClient {
     this.collections = new SteamCollectionsApi(this.rootPath, this.userId, this.backupOnWrite);
     this.backups = new SteamBackupsApi(this.rootPath, this.userId);
     this.artwork = new SteamArtworkApi(this.rootPath);
-    this.shortcuts = new SteamShortcutsApi(this.rootPath, this.userId);
+    this.shortcuts = new SteamShortcutsApi(this.rootPath, this.userId, this.backupOnWrite);
     this.libraryCache = new SteamLibraryCacheApi(this.rootPath, this.userId);
   }
 

@@ -56,6 +56,8 @@ Read from:
 
 The API returns app id, app name, executable, start directory, launch options, tags, Steam overlay/config flags, last played time, and raw shortcut data.
 
+Shortcut writes use the same file, with backups and Steam process guards enabled by default.
+
 ## Collections
 
 Modern Steam collections are read from:

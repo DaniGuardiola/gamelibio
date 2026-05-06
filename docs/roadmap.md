@@ -21,9 +21,9 @@
 - [x] Dry-run collection write diffs.
 - [x] Steam process detection before writes.
 - [x] Non-Steam shortcut reads.
+- [x] Non-Steam shortcut writes.
 - [x] Library cache metadata reads.
 - [x] Artwork and grid asset path reads.
-- [ ] Non-Steam shortcut writes.
 - [ ] Screenshots and recordings.
 - [ ] Local/cloud config helpers beyond collections.
 - [ ] Stale backup cleanup.

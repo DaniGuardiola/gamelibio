@@ -41,9 +41,22 @@ export {
 } from "./library-cache";
 export { SteamLibraryCacheApi } from "./library-cache-api";
 export { parseLibraryFolders, readAppManifest, readInstalledApps, readLibraryFolders } from "./library-folders";
-export { parseBinaryVdf } from "./binary-vdf";
-export { parseShortcuts, parseShortcutsBuffer, readRawShortcuts, readShortcuts } from "./shortcuts";
+export { parseBinaryVdf, stringifyBinaryVdf } from "./binary-vdf";
+export {
+  createShortcut,
+  createShortcutAppId,
+  deleteShortcut,
+  parseShortcuts,
+  parseShortcutsBuffer,
+  readRawShortcuts,
+  readShortcuts,
+  stringifyShortcuts,
+  updateShortcut,
+  writeShortcuts,
+} from "./shortcuts";
+export { SteamShortcutEditor } from "./shortcut-session";
 export { SteamShortcutsApi } from "./shortcuts-api";
+export type { ShortcutBatchEdit } from "./shortcuts-api";
 export { assertSteamClosed, isSteamRunning } from "./process";
 export {
   getCollectionsPath,
@@ -67,6 +80,7 @@ export type {
   BinaryVdfValue,
   CollectionRef,
   CreateCollectionInput,
+  CreateShortcutInput,
   SteamAppId,
   SteamAchievementProgress,
   SteamArtworkPaths,
@@ -86,6 +100,7 @@ export type {
   SteamRawCollectionEntry,
   SteamShortcut,
   SteamUserId,
+  UpdateShortcutInput,
   VdfObject,
   VdfPrimitive,
   VdfValue,

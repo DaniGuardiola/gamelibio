@@ -12,7 +12,7 @@ High-level read API for non-Steam shortcuts.
 
 ### Constructor
 
-> **new SteamShortcutsApi**(`rootPath`, `userId?`): `SteamShortcutsApi`
+> **new SteamShortcutsApi**(`rootPath`, `userId?`, `backupOnWrite?`): `SteamShortcutsApi`
 
 #### Parameters
 
@@ -23,6 +23,10 @@ High-level read API for non-Steam shortcuts.
 ##### userId?
 
 `string`
+
+##### backupOnWrite?
+
+`boolean` = `true`
 
 #### Returns
 
@@ -63,3 +67,133 @@ Read the raw parsed shortcuts.vdf object.
 #### Returns
 
 `Promise`\<[`BinaryVdfObject`](../interfaces/BinaryVdfObject.md)\>
+
+***
+
+### create()
+
+> **create**(`input`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+Create a shortcut and write immediately.
+
+#### Parameters
+
+##### input
+
+[`CreateShortcutInput`](../interfaces/CreateShortcutInput.md)
+
+##### options?
+
+[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+***
+
+### update()
+
+> **update**(`appId`, `patch`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+Update a shortcut and write immediately.
+
+#### Parameters
+
+##### appId
+
+`number`
+
+##### patch
+
+[`UpdateShortcutInput`](../type-aliases/UpdateShortcutInput.md)
+
+##### options?
+
+[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+***
+
+### delete()
+
+> **delete**(`appId`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+Delete a shortcut and write immediately.
+
+#### Parameters
+
+##### appId
+
+`number`
+
+##### options?
+
+[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+***
+
+### batch()
+
+> **batch**(`edit`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+Run multiple edits in memory and write once at the end.
+
+#### Parameters
+
+##### edit
+
+[`ShortcutBatchEdit`](../type-aliases/ShortcutBatchEdit.md)
+
+##### options?
+
+[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+
+***
+
+### edit()
+
+> **edit**(`options?`, `userId?`): `Promise`\<[`SteamShortcutEditor`](SteamShortcutEditor.md)\>
+
+Start an explicit in-memory edit session. Compatible with `await using`.
+
+#### Parameters
+
+##### options?
+
+[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamShortcutEditor`](SteamShortcutEditor.md)\>

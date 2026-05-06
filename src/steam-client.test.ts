@@ -105,6 +105,53 @@ describe("SteamClient", () => {
     await expect(steam.shortcuts.list()).resolves.toMatchObject([{ appName: "Example Shortcut", tags: ["Launcher"] }]);
   });
 
+  test("writes immediate shortcut changes", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    await createShortcutsFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    await steam.shortcuts.create(
+      {
+        appId: -222222222,
+        appName: "Example Extra",
+        exe: '"/home/deck/Games/example-extra/run.sh"',
+        tags: ["Imported"],
+      },
+      { guardSteamProcess: false },
+    );
+    await steam.shortcuts.update(-222222222, { appName: "Example Extra Updated" }, { guardSteamProcess: false });
+
+    await expect(steam.shortcuts.list()).resolves.toMatchObject([
+      { appName: "Example Shortcut" },
+      { appName: "Example Extra Updated", tags: ["Imported"] },
+    ]);
+  });
+
+  test("batches shortcut changes into one write", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    await createShortcutsFixture(rootPath, userId);
+    const steam = new SteamClient({ rootPath, userId });
+
+    await steam.shortcuts.batch(
+      (shortcuts) => {
+        shortcuts.create({
+          appId: -222222222,
+          appName: "Example Extra",
+          exe: '"/home/deck/Games/example-extra/run.sh"',
+        });
+        shortcuts.update(-222222222, { tags: ["Imported"] });
+        shortcuts.delete(-1);
+      },
+      { guardSteamProcess: false },
+    );
+
+    await expect(steam.shortcuts.list()).resolves.toMatchObject([{ appName: "Example Extra", tags: ["Imported"] }]);
+  });
+
   test("reads library cache metadata", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
     const userId = "123";

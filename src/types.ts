@@ -164,6 +164,29 @@ export interface SteamShortcut {
   raw: BinaryVdfObject;
 }
 
+/** Input for creating a non-Steam shortcut. */
+export interface CreateShortcutInput {
+  appId?: SteamAppId;
+  appName: string;
+  exe: string;
+  startDir?: string;
+  icon?: string;
+  shortcutPath?: string;
+  launchOptions?: string;
+  hidden?: boolean;
+  allowDesktopConfig?: boolean;
+  allowOverlay?: boolean;
+  openVr?: boolean;
+  devkit?: boolean;
+  devkitGameId?: string;
+  devkitOverrideAppId?: number;
+  lastPlayTime?: Date;
+  tags?: string[];
+}
+
+/** Patch for updating a non-Steam shortcut. */
+export type UpdateShortcutInput = Partial<Omit<CreateShortcutInput, "appId">>;
+
 /** Options for SteamClient. */
 export interface SteamClientOptions {
   rootPath: string;

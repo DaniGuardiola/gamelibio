@@ -1,12 +1,24 @@
-import { readRawShortcuts, readShortcuts } from "./shortcuts";
+import { createShortcut, deleteShortcut, readRawShortcuts, readShortcuts, updateShortcut, writeShortcuts } from "./shortcuts";
+import { SteamShortcutEditor } from "./shortcut-session";
 import { resolveSteamUserId } from "./paths";
-import type { BinaryVdfObject, SteamShortcut, SteamUserId } from "./types";
+import type {
+  BinaryVdfObject,
+  CreateShortcutInput,
+  SteamShortcut,
+  SteamUserId,
+  UpdateShortcutInput,
+  WriteOptions,
+  WriteResult,
+} from "./types";
+
+export type ShortcutBatchEdit = (shortcuts: SteamShortcutEditor) => void | Promise<void>;
 
 /** High-level read API for non-Steam shortcuts. */
 export class SteamShortcutsApi {
   constructor(
     private readonly rootPath: string,
     private readonly userId?: SteamUserId,
+    private readonly backupOnWrite = true,
   ) {}
 
   /** List non-Steam shortcuts for a user. */
@@ -17,5 +29,53 @@ export class SteamShortcutsApi {
   /** Read the raw parsed shortcuts.vdf object. */
   async raw(userId = this.userId): Promise<BinaryVdfObject> {
     return await readRawShortcuts(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+  }
+
+  /** Create a shortcut and write immediately. */
+  async create(input: CreateShortcutInput, options: WriteOptions = {}, userId = this.userId): Promise<WriteResult> {
+    return await this.mutate((shortcuts) => createShortcut(shortcuts, input), options, userId);
+  }
+
+  /** Update a shortcut and write immediately. */
+  async update(
+    appId: number,
+    patch: UpdateShortcutInput,
+    options: WriteOptions = {},
+    userId = this.userId,
+  ): Promise<WriteResult> {
+    return await this.mutate((shortcuts) => updateShortcut(shortcuts, appId, patch), options, userId);
+  }
+
+  /** Delete a shortcut and write immediately. */
+  async delete(appId: number, options: WriteOptions = {}, userId = this.userId): Promise<WriteResult> {
+    return await this.mutate((shortcuts) => deleteShortcut(shortcuts, appId), options, userId);
+  }
+
+  /** Run multiple edits in memory and write once at the end. */
+  async batch(edit: ShortcutBatchEdit, options: WriteOptions = {}, userId = this.userId): Promise<WriteResult> {
+    const editor = await this.edit(options, userId);
+    await edit(editor);
+    return await editor.commit();
+  }
+
+  /** Start an explicit in-memory edit session. Compatible with `await using`. */
+  async edit(options: WriteOptions = {}, userId = this.userId): Promise<SteamShortcutEditor> {
+    const resolvedUserId = await resolveSteamUserId(this.rootPath, userId);
+    return new SteamShortcutEditor(this.rootPath, resolvedUserId, await this.list(resolvedUserId), {
+      backup: options.backup ?? this.backupOnWrite,
+      guardSteamProcess: options.guardSteamProcess,
+    });
+  }
+
+  private async mutate(
+    update: (shortcuts: SteamShortcut[]) => SteamShortcut[],
+    options: WriteOptions,
+    userId: SteamUserId | undefined,
+  ): Promise<WriteResult> {
+    const resolvedUserId = await resolveSteamUserId(this.rootPath, userId);
+    return await writeShortcuts(this.rootPath, resolvedUserId, update(await this.list(resolvedUserId)), {
+      backup: options.backup ?? this.backupOnWrite,
+      guardSteamProcess: options.guardSteamProcess,
+    });
   }
 }

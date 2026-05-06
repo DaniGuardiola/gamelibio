@@ -23,6 +23,15 @@ export async function writeTextFileAtomic(filePath: string, contents: string): P
   await rename(tempPath, filePath);
 }
 
+export async function writeBinaryFileAtomic(filePath: string, contents: Uint8Array): Promise<void> {
+  const directory = path.dirname(filePath);
+  const tempPath = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`);
+
+  await mkdir(directory, { recursive: true });
+  await writeFile(tempPath, contents);
+  await rename(tempPath, filePath);
+}
+
 export async function createTimestampedBackup(filePath: string): Promise<string> {
   const backupPath = `${filePath}.${new Date().toISOString().replace(/[:.]/g, "-")}.bak`;
   await mkdir(path.dirname(backupPath), { recursive: true });

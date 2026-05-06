@@ -98,7 +98,7 @@ const diff = await steam.collections.diff((collections) => {
 - Read per-user library cache metadata from `userdata/<userId>/config/librarycache/*.json`.
 - Read non-Steam shortcuts from `userdata/<userId>/config/shortcuts.vdf`.
 - Read modern Steam collections from `userdata/<userId>/config/cloudstorage/cloud-storage-namespace-1.json`.
-- Write collection data with Steam process guards, timestamped backups, and atomic file replacement.
+- Write collection and non-Steam shortcut data with Steam process guards, timestamped backups, and atomic file replacement.
 - Expose clean typed objects with `raw` data preserved for advanced callers.
 
 Steam should be closed before writes so it does not overwrite or race file changes.
@@ -122,9 +122,9 @@ Steam should be closed before writes so it does not overwrite or race file chang
 - [x] Dry-run collection write diffs.
 - [x] Steam process detection before writes.
 - [x] Read non-Steam shortcuts.
+- [x] Write non-Steam shortcuts.
 - [x] Read library cache metadata.
 - [x] Read artwork/grid asset paths.
-- [ ] Write non-Steam shortcuts.
 - [ ] Screenshots, recordings, and user media helpers.
 - [ ] Cloud/local config helpers beyond collections.
 - [ ] Stale backup cleanup.

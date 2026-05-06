@@ -14,6 +14,35 @@ export function parseBinaryVdf(input: Uint8Array): BinaryVdfObject {
   return object;
 }
 
+/** Serialize plain objects into Steam's binary VDF format. */
+export function stringifyBinaryVdf(input: BinaryVdfObject): Uint8Array {
+  const bytes: number[] = [];
+  writeObjectFields(bytes, input);
+  return new Uint8Array(bytes);
+}
+
+function writeObjectFields(bytes: number[], object: BinaryVdfObject): void {
+  for (const [key, value] of Object.entries(object)) {
+    if (typeof value === "string") {
+      bytes.push(STRING, ...cstring(key), ...cstring(value));
+      continue;
+    }
+    if (typeof value === "number") {
+      const buffer = new ArrayBuffer(4);
+      new DataView(buffer).setInt32(0, value, true);
+      bytes.push(INT32, ...cstring(key), ...Array.from(new Uint8Array(buffer)));
+      continue;
+    }
+    bytes.push(OBJECT, ...cstring(key));
+    writeObjectFields(bytes, value);
+    bytes.push(END);
+  }
+}
+
+function cstring(value: string): number[] {
+  return [...new TextEncoder().encode(value), 0];
+}
+
 class BinaryVdfReader {
   private readonly view: DataView;
   private offset = 0;

@@ -100,6 +100,24 @@ const namespace = await steam.rawCollections();
 const rawShortcuts = await steam.shortcuts.raw();
 ```
 
+## Shortcut changes
+
+Methods on `steam.shortcuts` write immediately:
+
+```ts
+await steam.shortcuts.create({
+  appName: "Example launcher",
+  exe: '"/home/deck/Games/example/run.sh"',
+  startDir: "/home/deck/Games/example",
+  tags: ["Imported"],
+});
+
+await steam.shortcuts.update(-123456789, { tags: ["Imported", "Backlog"] });
+await steam.shortcuts.delete(-123456789);
+```
+
+Use `batch` or `edit` when making multiple shortcut changes.
+
 ## Collection changes
 
 Methods on `steam.collections` write immediately:

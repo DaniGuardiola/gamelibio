@@ -21,12 +21,15 @@ await steam.collections.create(
 );
 ```
 
+The same guard applies to non-Steam shortcut writes.
+
 ## Backups
 
-Collection writes create timestamped backups by default:
+Collection and shortcut writes create timestamped backups by default:
 
 ```text
 cloud-storage-namespace-1.json.2026-05-06T09-00-00-508Z.bak
+shortcuts.vdf.2026-05-06T09-00-00-508Z.bak
 ```
 
 Disable backups only when you already have your own safety layer:

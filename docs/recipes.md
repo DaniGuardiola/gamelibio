@@ -151,6 +151,40 @@ Use raw data when Steam stores shortcut fields that gamelibio does not model yet
 const rawShortcuts = await steam.shortcuts.raw();
 ```
 
+## Write non-Steam shortcuts
+
+```ts
+await steam.shortcuts.create({
+  appName: "Example launcher",
+  exe: '"/home/deck/Games/example/run.sh"',
+  startDir: "/home/deck/Games/example",
+  tags: ["Imported"],
+});
+```
+
+Update or delete by app id:
+
+```ts
+await steam.shortcuts.update(-123456789, {
+  appName: "Example launcher updated",
+  tags: ["Imported", "Backlog"],
+});
+
+await steam.shortcuts.delete(-123456789);
+```
+
+Batch several shortcut changes into one write:
+
+```ts
+await steam.shortcuts.batch((shortcuts) => {
+  shortcuts.create({
+    appName: "Example launcher",
+    exe: '"/home/deck/Games/example/run.sh"',
+  });
+  shortcuts.update(-123456789, { tags: ["Imported"] });
+});
+```
+
 ## Read collections
 
 ```ts
