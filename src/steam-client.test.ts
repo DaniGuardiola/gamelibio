@@ -86,6 +86,13 @@ async function createMediaFixture(rootPath: string, userId: string): Promise<voi
   await mkdir(thumbnailsPath, { recursive: true });
   await writeFile(path.join(screenshotsPath, "20260503150717_1.jpg"), "");
   await writeFile(path.join(thumbnailsPath, "20260503150717_1.jpg"), "");
+
+  const timelinePath = path.join(rootPath, "userdata", userId, "gamerecordings", "timelines");
+  const videoPath = path.join(rootPath, "userdata", userId, "gamerecordings", "video", "bg_111111_20260503_150717");
+  await mkdir(timelinePath, { recursive: true });
+  await mkdir(videoPath, { recursive: true });
+  await writeFile(path.join(timelinePath, "timeline_11111120260503_150717.json"), JSON.stringify({ daterecorded: "1777811237" }));
+  await writeFile(path.join(videoPath, "chunk-stream0-00001.m4s"), "");
 }
 
 describe("SteamClient", () => {
@@ -224,6 +231,18 @@ describe("SteamClient", () => {
         thumbnailPath: path.join(rootPath, "userdata", userId, "760", "remote", "111111", "screenshots", "thumbnails", "20260503150717_1.jpg"),
       },
     ]);
+  });
+
+  test("reads recordings", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    await createMediaFixture(rootPath, userId);
+
+    const steam = new SteamClient({ rootPath, userId });
+
+    await expect(steam.media.recordings()).resolves.toMatchObject([{ appId: 111111, chunkPaths: [expect.stringContaining("chunk-stream0-00001.m4s")] }]);
+    await expect(steam.media.recordingsForApp(111111)).resolves.toMatchObject([{ appId: 111111 }]);
   });
 
   test("reads accounts and scopes clients to another user", async () => {

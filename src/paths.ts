@@ -29,6 +29,21 @@ export function getScreenshotThumbnailsPath(rootPath: string, userId: SteamUserI
   return path.join(getScreenshotsPath(rootPath, userId, appId), "thumbnails");
 }
 
+/** Return the Steam game recordings directory for a user. */
+export function getGameRecordingsPath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getUserDataPath(rootPath), userId, "gamerecordings");
+}
+
+/** Return the Steam game recording timelines directory for a user. */
+export function getGameRecordingTimelinesPath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getGameRecordingsPath(rootPath, userId), "timelines");
+}
+
+/** Return the Steam game recording video directory for a user. */
+export function getGameRecordingVideosPath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getGameRecordingsPath(rootPath, userId), "video");
+}
+
 /** Return the modern collection cloudstorage file path for a user. */
 export function getCollectionsPath(rootPath: string, userId: SteamUserId): string {
   return path.join(getUserDataPath(rootPath), userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");

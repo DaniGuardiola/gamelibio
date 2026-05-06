@@ -44,7 +44,15 @@ export {
 } from "./library-cache";
 export { SteamLibraryCacheApi } from "./library-cache-api";
 export { parseLibraryFolders, readAppManifest, readInstalledApps, readLibraryFolders } from "./library-folders";
-export { parseSteamScreenshotDate, readScreenshots, readScreenshotsForApp } from "./media";
+export {
+  parseSteamRecordingTimelineName,
+  parseSteamRecordingVideoName,
+  parseSteamScreenshotDate,
+  readRecordings,
+  readRecordingsForApp,
+  readScreenshots,
+  readScreenshotsForApp,
+} from "./media";
 export { SteamMediaApi } from "./media-api";
 export { parseBinaryVdf, stringifyBinaryVdf } from "./binary-vdf";
 export {
@@ -68,6 +76,9 @@ export {
   getAchievementProgressPath,
   getArtworkCacheAppPath,
   getArtworkCachePath,
+  getGameRecordingTimelinesPath,
+  getGameRecordingVideosPath,
+  getGameRecordingsPath,
   getLibraryCacheAppPath,
   getLibraryCachePath,
   getLibraryFoldersPath,
@@ -106,6 +117,7 @@ export type {
   SteamLibraryCacheSection,
   SteamLibraryFolder,
   SteamRawCollectionEntry,
+  SteamRecording,
   SteamShortcut,
   SteamScreenshot,
   SteamUserId,

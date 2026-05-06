@@ -26,7 +26,7 @@
 - [x] Library cache metadata reads.
 - [x] Artwork and grid asset path reads.
 - [x] Screenshot reads.
-- [ ] Recording reads.
+- [x] Recording reads.
 - [ ] Local/cloud config helpers beyond collections.
 - [ ] Stale backup cleanup.
 - [ ] Import/export collections.

@@ -138,6 +138,18 @@ export interface SteamScreenshot {
   createdAt?: Date;
 }
 
+/** Steam game recording metadata and local media chunks. */
+export interface SteamRecording {
+  appId: SteamAppId;
+  timelinePath: string;
+  videoDirectoryPath?: string;
+  chunkPaths: string[];
+  recordedAt?: Date;
+  startTime?: number;
+  endTime?: number;
+  rawTimeline?: Record<string, unknown>;
+}
+
 /** Installed Steam app parsed from an appmanifest_<appid>.acf file. */
 export interface InstalledSteamApp {
   appId: SteamAppId;

@@ -67,3 +67,43 @@ List screenshots for one app and user.
 #### Returns
 
 `Promise`\<[`SteamScreenshot`](../interfaces/SteamScreenshot.md)[]\>
+
+***
+
+### recordings()
+
+> **recordings**(`userId?`): `Promise`\<[`SteamRecording`](../interfaces/SteamRecording.md)[]\>
+
+List game recordings across all apps for a user.
+
+#### Parameters
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamRecording`](../interfaces/SteamRecording.md)[]\>
+
+***
+
+### recordingsForApp()
+
+> **recordingsForApp**(`appId`, `userId?`): `Promise`\<[`SteamRecording`](../interfaces/SteamRecording.md)[]\>
+
+List game recordings for one app and user.
+
+#### Parameters
+
+##### appId
+
+`number`
+
+##### userId?
+
+`string` \| `undefined`
+
+#### Returns
+
+`Promise`\<[`SteamRecording`](../interfaces/SteamRecording.md)[]\>

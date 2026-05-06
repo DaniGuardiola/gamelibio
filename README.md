@@ -49,6 +49,7 @@ const shortcuts = await steam.shortcuts.list();
 const cacheEntries = await steam.libraryCache.list();
 const artwork = await steam.artwork.list();
 const screenshots = await steam.media.screenshots();
+const recordings = await steam.media.recordings();
 
 const sameCollections = await readCollections(rootPath, userId);
 console.log({
@@ -59,6 +60,7 @@ console.log({
   cacheEntries: cacheEntries.length,
   artwork: artwork.length,
   screenshots: screenshots.length,
+  recordings: recordings.length,
   sameCollections: sameCollections.length,
 });
 ```
@@ -98,6 +100,7 @@ const diff = await steam.collections.diff((collections) => {
 - Read installed app manifests from `steamapps/appmanifest_*.acf`.
 - Read cached artwork paths from `appcache/librarycache/<appId>/`.
 - Read screenshots from `userdata/<userId>/760/remote/<appId>/screenshots/`.
+- Read recordings from `userdata/<userId>/gamerecordings/`.
 - Read per-user library cache metadata from `userdata/<userId>/config/librarycache/*.json`.
 - Read non-Steam shortcuts from `userdata/<userId>/config/shortcuts.vdf`.
 - Read modern Steam collections from `userdata/<userId>/config/cloudstorage/cloud-storage-namespace-1.json`.
@@ -130,7 +133,7 @@ Steam should be closed before writes so it does not overwrite or race file chang
 - [x] Read library cache metadata.
 - [x] Read artwork/grid asset paths.
 - [x] Read screenshots.
-- [ ] Recording reads.
+- [x] Read recordings.
 - [ ] Cloud/local config helpers beyond collections.
 - [ ] Stale backup cleanup.
 - [ ] Import/export helpers for common collection formats.

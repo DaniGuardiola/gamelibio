@@ -151,6 +151,23 @@ Read screenshots for one app:
 const appScreenshots = await steam.media.screenshotsForApp(111111);
 ```
 
+## Read recordings
+
+```ts
+const recordings = await steam.media.recordings();
+
+for (const recording of recordings) {
+  console.log(recording.appId, recording.timelinePath, recording.videoDirectoryPath);
+  console.log(recording.chunkPaths.length);
+}
+```
+
+Read recordings for one app:
+
+```ts
+const appRecordings = await steam.media.recordingsForApp(111111);
+```
+
 ## Read non-Steam shortcuts
 
 ```ts
@@ -395,6 +412,7 @@ import {
   readInstalledApps,
   readLibraryCache,
   readLibraryFolders,
+  readRecordings,
   readScreenshots,
   readShortcuts,
 } from "gamelibio/steam";
@@ -406,6 +424,7 @@ const libraryFolders = await readLibraryFolders(rootPath);
 const apps = await readInstalledApps(rootPath);
 const artwork = await readArtwork(rootPath);
 const screenshots = await readScreenshots(rootPath, userId);
+const recordings = await readRecordings(rootPath, userId);
 const cacheEntries = await readLibraryCache(rootPath, userId);
 const collections = await readCollections(rootPath, userId);
 const shortcuts = await readShortcuts(rootPath, userId);

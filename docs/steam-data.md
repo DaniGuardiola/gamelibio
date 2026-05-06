@@ -46,6 +46,17 @@ Read from:
 
 The API returns screenshot paths, thumbnail paths when present, app ids, file names, and timestamps parsed from Steam's screenshot file names.
 
+## Recordings
+
+Read from:
+
+```text
+<steam-root>/userdata/<user-id>/gamerecordings/timelines/
+<steam-root>/userdata/<user-id>/gamerecordings/video/
+```
+
+The API returns timeline paths, matching video directories when found, chunk paths, app ids, recording timestamps, and raw timeline JSON.
+
 ## Library cache metadata
 
 Read from:

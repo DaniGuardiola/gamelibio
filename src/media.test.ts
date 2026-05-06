@@ -1,8 +1,21 @@
 import { describe, expect, test } from "bun:test";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { getScreenshotsPath, getScreenshotThumbnailsPath } from "./paths";
-import { parseSteamScreenshotDate, readScreenshots, readScreenshotsForApp } from "./media";
+import {
+  getGameRecordingTimelinesPath,
+  getGameRecordingVideosPath,
+  getScreenshotsPath,
+  getScreenshotThumbnailsPath,
+} from "./paths";
+import {
+  parseSteamRecordingTimelineName,
+  parseSteamRecordingVideoName,
+  parseSteamScreenshotDate,
+  readRecordings,
+  readRecordingsForApp,
+  readScreenshots,
+  readScreenshotsForApp,
+} from "./media";
 
 describe("media", () => {
   test("parses Steam screenshot dates", () => {
@@ -37,5 +50,50 @@ describe("media", () => {
 
     await expect(readScreenshots(rootPath, "123")).resolves.toEqual([]);
     await expect(readScreenshotsForApp(rootPath, "123", 111111)).resolves.toEqual([]);
+  });
+
+  test("parses Steam recording names", () => {
+    expect(parseSteamRecordingTimelineName("timeline_11111120260503_150717.json")).toEqual({
+      appId: 111111,
+      capturedAt: new Date("2026-05-03T15:07:17.000Z"),
+    });
+    expect(parseSteamRecordingVideoName("bg_111111_20260503_150717")).toEqual({
+      appId: 111111,
+      capturedAt: new Date("2026-05-03T15:07:17.000Z"),
+    });
+  });
+
+  test("reads recordings with matching video chunks", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    const timelinePath = getGameRecordingTimelinesPath(rootPath, userId);
+    const videoPath = path.join(getGameRecordingVideosPath(rootPath, userId), "bg_111111_20260503_150717");
+    await mkdir(timelinePath, { recursive: true });
+    await mkdir(videoPath, { recursive: true });
+    await writeFile(path.join(timelinePath, "timeline_11111120260503_150717.json"), JSON.stringify({
+      daterecorded: "1777811237",
+      starttime: "0",
+      endtime: "9000",
+    }));
+    await writeFile(path.join(videoPath, "chunk-stream0-00001.m4s"), "");
+
+    await expect(readRecordings(rootPath, userId)).resolves.toMatchObject([
+      {
+        appId: 111111,
+        timelinePath: path.join(timelinePath, "timeline_11111120260503_150717.json"),
+        videoDirectoryPath: videoPath,
+        chunkPaths: [path.join(videoPath, "chunk-stream0-00001.m4s")],
+        startTime: 0,
+        endTime: 9000,
+      },
+    ]);
+    await expect(readRecordingsForApp(rootPath, userId, 111111)).resolves.toHaveLength(1);
+  });
+
+  test("returns empty recordings when folders are missing", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+
+    await expect(readRecordings(rootPath, "123")).resolves.toEqual([]);
+    await expect(readRecordingsForApp(rootPath, "123", 111111)).resolves.toEqual([]);
   });
 });
