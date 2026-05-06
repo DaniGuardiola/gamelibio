@@ -35,6 +35,17 @@ Read from:
 
 The API returns local paths for cached header, capsule, hero, hero blur, logo, and custom image files.
 
+## Screenshots
+
+Read from:
+
+```text
+<steam-root>/userdata/<user-id>/760/remote/<app-id>/screenshots/
+<steam-root>/userdata/<user-id>/760/remote/<app-id>/screenshots/thumbnails/
+```
+
+The API returns screenshot paths, thumbnail paths when present, app ids, file names, and timestamps parsed from Steam's screenshot file names.
+
 ## Library cache metadata
 
 Read from:

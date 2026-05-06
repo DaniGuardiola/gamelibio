@@ -21,6 +21,7 @@ const steam = new SteamClient({
 const folders = await steam.libraryFolders();
 const apps = await steam.installedApps();
 const artwork = await steam.artwork.list();
+const screenshots = await steam.media.screenshots();
 const cacheEntries = await steam.libraryCache.list();
 const shortcuts = await steam.shortcuts.list();
 const collections = await steam.collections.list();
@@ -29,6 +30,7 @@ console.log({
   folders: folders.length,
   apps: apps.length,
   artwork: artwork.length,
+  screenshots: screenshots.length,
   cacheEntries: cacheEntries.length,
   shortcuts: shortcuts.length,
   collections: collections.length,

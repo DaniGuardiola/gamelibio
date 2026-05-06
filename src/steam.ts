@@ -44,6 +44,8 @@ export {
 } from "./library-cache";
 export { SteamLibraryCacheApi } from "./library-cache-api";
 export { parseLibraryFolders, readAppManifest, readInstalledApps, readLibraryFolders } from "./library-folders";
+export { parseSteamScreenshotDate, readScreenshots, readScreenshotsForApp } from "./media";
+export { SteamMediaApi } from "./media-api";
 export { parseBinaryVdf, stringifyBinaryVdf } from "./binary-vdf";
 export {
   createShortcut,
@@ -71,6 +73,9 @@ export {
   getLibraryFoldersPath,
   getShortcutsPath,
   getUserDataPath,
+  getRemoteMediaPath,
+  getScreenshotsPath,
+  getScreenshotThumbnailsPath,
   listSteamUserIds,
   resolveSteamUserId,
 } from "./paths";
@@ -102,6 +107,7 @@ export type {
   SteamLibraryFolder,
   SteamRawCollectionEntry,
   SteamShortcut,
+  SteamScreenshot,
   SteamUserId,
   UpdateShortcutInput,
   VdfObject,

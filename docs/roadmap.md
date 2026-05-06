@@ -25,7 +25,8 @@
 - [x] Non-Steam shortcut writes.
 - [x] Library cache metadata reads.
 - [x] Artwork and grid asset path reads.
-- [ ] Screenshots and recordings.
+- [x] Screenshot reads.
+- [ ] Recording reads.
 - [ ] Local/cloud config helpers beyond collections.
 - [ ] Stale backup cleanup.
 - [ ] Import/export collections.

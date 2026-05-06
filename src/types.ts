@@ -129,6 +129,15 @@ export interface SteamArtworkPaths {
   files: string[];
 }
 
+/** Steam screenshot file with optional thumbnail. */
+export interface SteamScreenshot {
+  appId: SteamAppId;
+  path: string;
+  thumbnailPath?: string;
+  fileName: string;
+  createdAt?: Date;
+}
+
 /** Installed Steam app parsed from an appmanifest_<appid>.acf file. */
 export interface InstalledSteamApp {
   appId: SteamAppId;

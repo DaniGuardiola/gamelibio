@@ -14,6 +14,21 @@ export function getUserDataPath(rootPath: string): string {
   return path.join(rootPath, "userdata");
 }
 
+/** Return the Steam Cloud remote media directory for a user. */
+export function getRemoteMediaPath(rootPath: string, userId: SteamUserId): string {
+  return path.join(getUserDataPath(rootPath), userId, "760", "remote");
+}
+
+/** Return the screenshots directory for one app and user. */
+export function getScreenshotsPath(rootPath: string, userId: SteamUserId, appId: number): string {
+  return path.join(getRemoteMediaPath(rootPath, userId), String(appId), "screenshots");
+}
+
+/** Return the screenshot thumbnails directory for one app and user. */
+export function getScreenshotThumbnailsPath(rootPath: string, userId: SteamUserId, appId: number): string {
+  return path.join(getScreenshotsPath(rootPath, userId, appId), "thumbnails");
+}
+
 /** Return the modern collection cloudstorage file path for a user. */
 export function getCollectionsPath(rootPath: string, userId: SteamUserId): string {
   return path.join(getUserDataPath(rootPath), userId, "config", "cloudstorage", "cloud-storage-namespace-1.json");

@@ -72,6 +72,12 @@ High-level API bound to one Steam installation and optional user id.
 
 > `readonly` **libraryCache**: [`SteamLibraryCacheApi`](SteamLibraryCacheApi.md)
 
+***
+
+### media
+
+> `readonly` **media**: [`SteamMediaApi`](SteamMediaApi.md)
+
 ## Methods
 
 ### discover()

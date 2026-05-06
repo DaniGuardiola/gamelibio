@@ -6,6 +6,7 @@ import { SteamCollectionsApi } from "./collections-api";
 import { findSteamRoot } from "./discovery";
 import { readInstalledApps, readLibraryFolders } from "./library-folders";
 import { SteamLibraryCacheApi } from "./library-cache-api";
+import { SteamMediaApi } from "./media-api";
 import { SteamShortcutsApi } from "./shortcuts-api";
 import { listSteamUserIds, resolveSteamUserId } from "./paths";
 import type {
@@ -31,6 +32,7 @@ export class SteamClient {
   readonly artwork: SteamArtworkApi;
   readonly shortcuts: SteamShortcutsApi;
   readonly libraryCache: SteamLibraryCacheApi;
+  readonly media: SteamMediaApi;
 
   constructor(options: SteamClientOptions) {
     this.rootPath = options.rootPath;
@@ -41,6 +43,7 @@ export class SteamClient {
     this.artwork = new SteamArtworkApi(this.rootPath);
     this.shortcuts = new SteamShortcutsApi(this.rootPath, this.userId, this.backupOnWrite);
     this.libraryCache = new SteamLibraryCacheApi(this.rootPath, this.userId);
+    this.media = new SteamMediaApi(this.rootPath, this.userId);
   }
 
   /** Discover one Steam root and create a client for it. */

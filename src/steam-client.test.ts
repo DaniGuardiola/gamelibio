@@ -80,6 +80,14 @@ async function createArtworkFixture(rootPath: string): Promise<void> {
   await writeFile(path.join(artworkPath, "library_600x900.jpg"), "");
 }
 
+async function createMediaFixture(rootPath: string, userId: string): Promise<void> {
+  const screenshotsPath = path.join(rootPath, "userdata", userId, "760", "remote", "111111", "screenshots");
+  const thumbnailsPath = path.join(screenshotsPath, "thumbnails");
+  await mkdir(thumbnailsPath, { recursive: true });
+  await writeFile(path.join(screenshotsPath, "20260503150717_1.jpg"), "");
+  await writeFile(path.join(thumbnailsPath, "20260503150717_1.jpg"), "");
+}
+
 describe("SteamClient", () => {
   test("wraps low-level readers", async () => {
     const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
@@ -199,6 +207,23 @@ describe("SteamClient", () => {
       capsule: path.join(rootPath, "appcache", "librarycache", "111111", "library_600x900.jpg"),
     });
     await expect(steam.artwork.list()).resolves.toMatchObject([{ appId: 111111 }]);
+  });
+
+  test("reads screenshots", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    const userId = "123";
+    await createFixture(rootPath, userId);
+    await createMediaFixture(rootPath, userId);
+
+    const steam = new SteamClient({ rootPath, userId });
+
+    await expect(steam.media.screenshots()).resolves.toMatchObject([{ appId: 111111, fileName: "20260503150717_1.jpg" }]);
+    await expect(steam.media.screenshotsForApp(111111)).resolves.toMatchObject([
+      {
+        appId: 111111,
+        thumbnailPath: path.join(rootPath, "userdata", userId, "760", "remote", "111111", "screenshots", "thumbnails", "20260503150717_1.jpg"),
+      },
+    ]);
   });
 
   test("reads accounts and scopes clients to another user", async () => {
