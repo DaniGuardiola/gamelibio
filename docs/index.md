@@ -11,7 +11,6 @@ Start here:
 - [API reference](api/README.md): complete generated reference.
 - [Steam data notes](steam-data.md): files currently supported.
 - [Write safety](writes.md): how writes, backups, and restores work.
-- [Roadmap](roadmap.md): current coverage and next targets.
 
 ## API layers
 
