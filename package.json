@@ -1,6 +1,6 @@
 {
   "name": "gamelibio",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Async TypeScript APIs for local Steam library data.",
   "homepage": "https://github.com/DaniGuardiola/gamelibio#readme",
   "bugs": {
