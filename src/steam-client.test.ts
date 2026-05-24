@@ -174,12 +174,15 @@ describe("SteamClient", () => {
         exe: '"/home/deck/Games/example-extra/run.sh"',
         tags: ["Imported"],
       },
-      { guardSteamProcess: false },
+      { userId, guardSteamProcess: false },
     );
     await steam.shortcuts.update(
       -222222222,
       { appName: "Example Extra Updated" },
-      { guardSteamProcess: false },
+      {
+        userId,
+        guardSteamProcess: false,
+      },
     );
 
     await expect(steam.shortcuts.list()).resolves.toMatchObject([
@@ -205,7 +208,7 @@ describe("SteamClient", () => {
         shortcuts.update(-222222222, { tags: ["Imported"] });
         shortcuts.delete(-1);
       },
-      { guardSteamProcess: false },
+      { userId, guardSteamProcess: false },
     );
 
     await expect(steam.shortcuts.list()).resolves.toMatchObject([
@@ -226,7 +229,7 @@ describe("SteamClient", () => {
         appName: "Example Extra",
         exe: '"/home/deck/Games/example-extra/run.sh"',
       },
-      { guardSteamProcess: false },
+      { userId, guardSteamProcess: false },
     );
     const [backup] = await steam.shortcuts.listBackups();
 
@@ -350,9 +353,10 @@ describe("SteamClient", () => {
 
     const result = await steam.collections.create(
       { name: "Co-op", appIds: [111111, 222222] },
-      { guardSteamProcess: false },
+      { userId, guardSteamProcess: false },
     );
     await steam.collections.addApps("uc-co-op", [333333], {
+      userId,
       backup: false,
       guardSteamProcess: false,
     });
@@ -378,7 +382,7 @@ describe("SteamClient", () => {
         collections.rename("uc-co-op", "Local Co-op");
         collections.removeApps("uc-co-op", [111111]);
       },
-      { guardSteamProcess: false },
+      { userId, guardSteamProcess: false },
     );
 
     await expect(steam.collections.list()).resolves.toMatchObject([
@@ -412,7 +416,7 @@ describe("SteamClient", () => {
           { name: "Arcade", appIds: [333333] },
         ],
       },
-      { guardSteamProcess: false },
+      { userId, guardSteamProcess: false },
     );
 
     await expect(steam.collections.list()).resolves.toMatchObject([
@@ -441,6 +445,35 @@ describe("SteamClient", () => {
     await expect(steam.collections.list()).resolves.toMatchObject([
       { name: "Favorites", appIds: [111111] },
     ]);
+  });
+
+  test("accepts user id in options objects", async () => {
+    const rootPath = await mkdtemp(path.join("/tmp", "gamelibio-"));
+    await createFixture(rootPath, "123");
+    await createFixture(rootPath, "456");
+    await createShortcutsFixture(rootPath, "456");
+    const steam = new SteamClient({ rootPath });
+
+    const preview = await steam.collections.preview(
+      (collections) => {
+        collections.rename("from-tag-Favorites", "Other Favorites");
+      },
+      { userId: "456" },
+    );
+    const collections = await steam.collections.list({ userId: "456" });
+    const shortcuts = await steam.shortcuts.list({ userId: "456" });
+    const resolvedUserId = await steam.resolveUserId({ userId: "456" });
+    const shortcutBackups = await steam.shortcuts.previewBackupPrune({ userId: "456" });
+    const collectionBackups = await steam.backups.previewPrune({ userId: "456" });
+
+    expect(resolvedUserId).toBe("456");
+    expect(collections).toMatchObject([{ name: "Favorites" }]);
+    expect(shortcuts).toMatchObject([{ appName: "Example Shortcut" }]);
+    expect(preview.renamed).toMatchObject([
+      { before: { name: "Favorites" }, after: { name: "Other Favorites" } },
+    ]);
+    expect(shortcutBackups).toEqual([]);
+    expect(collectionBackups).toEqual([]);
   });
 
   test("diffs collection changes without writing", async () => {
@@ -489,7 +522,7 @@ describe("SteamClient", () => {
 
     await steam.collections.create(
       { name: "Co-op", appIds: [111111] },
-      { guardSteamProcess: false },
+      { userId, guardSteamProcess: false },
     );
     const [backup] = await steam.backups.list();
 
@@ -506,6 +539,7 @@ describe("SteamClient", () => {
 
     {
       await using collections = await steam.collections.edit({
+        userId,
         backup: false,
         guardSteamProcess: false,
       });

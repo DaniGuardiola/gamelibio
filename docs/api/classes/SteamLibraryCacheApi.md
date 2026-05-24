@@ -32,15 +32,15 @@ High-level read API for Steam's per-user library cache.
 
 ### list()
 
-> **list**(`userId?`): `Promise`\<[`SteamLibraryCacheEntry`](../interfaces/SteamLibraryCacheEntry.md)[]\>
+> **list**(`options?`): `Promise`\<[`SteamLibraryCacheEntry`](../interfaces/SteamLibraryCacheEntry.md)[]\>
 
 Read all per-app library cache entries for a user.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -50,7 +50,7 @@ Read all per-app library cache entries for a user.
 
 ### app()
 
-> **app**(`appId`, `userId?`): `Promise`\<[`SteamLibraryCacheEntry`](../interfaces/SteamLibraryCacheEntry.md) \| `undefined`\>
+> **app**(`appId`, `options?`): `Promise`\<[`SteamLibraryCacheEntry`](../interfaces/SteamLibraryCacheEntry.md) \| `undefined`\>
 
 Read one per-app library cache entry for a user.
 
@@ -60,9 +60,9 @@ Read one per-app library cache entry for a user.
 
 `number`
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -72,15 +72,15 @@ Read one per-app library cache entry for a user.
 
 ### achievementProgress()
 
-> **achievementProgress**(`userId?`): `Promise`\<[`SteamAchievementProgress`](../interfaces/SteamAchievementProgress.md)[]\>
+> **achievementProgress**(`options?`): `Promise`\<[`SteamAchievementProgress`](../interfaces/SteamAchievementProgress.md)[]\>
 
 Read global achievement progress cache for a user.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 

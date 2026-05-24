@@ -8,6 +8,11 @@
 
 Write behavior options.
 
+## Extended by
+
+- [`SteamCollectionImportOptions`](SteamCollectionImportOptions.md)
+- [`SteamWriteOptions`](SteamWriteOptions.md)
+
 ## Properties
 
 ### backup?

@@ -393,7 +393,12 @@ The edit session commits when the `await using` binding goes out of scope.
 ## Disable backups
 
 ```ts
-await steam.collections.create({ name: "Temporary", appIds: [111111] }, { backup: false });
+await steam.collections.create(
+  { name: "Temporary", appIds: [111111] },
+  {
+    backup: false,
+  },
+);
 ```
 
 Backups are enabled by default.
@@ -403,7 +408,9 @@ Backups are enabled by default.
 ```ts
 await steam.collections.create(
   { name: "Temporary", appIds: [111111] },
-  { guardSteamProcess: false },
+  {
+    guardSteamProcess: false,
+  },
 );
 ```
 

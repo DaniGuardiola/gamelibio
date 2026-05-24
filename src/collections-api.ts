@@ -15,15 +15,16 @@ import { resolveSteamUserId } from "./paths";
 import type {
   CollectionEditDiff,
   CollectionEditPreview,
-  CollectionImportOptions,
   CollectionRef,
   CreateCollectionInput,
   ExportedSteamCollections,
   SteamAppId,
   SteamCloudStorageNamespace,
   SteamCollection,
+  SteamCollectionImportOptions,
   SteamUserId,
-  WriteOptions,
+  SteamUserOptions,
+  SteamWriteOptions,
   WriteResult,
 } from "./types";
 
@@ -39,70 +40,65 @@ export class SteamCollectionsApi {
   ) {}
 
   /** Read clean collection objects. */
-  async list(userId = this.userId): Promise<SteamCollection[]> {
-    return await readCollections(this.rootPath, await this.resolveUserId(userId));
+  async list(options: SteamUserOptions = {}): Promise<SteamCollection[]> {
+    return await readCollections(
+      this.rootPath,
+      await this.resolveUserId(options.userId ?? this.userId),
+    );
   }
 
   /** Read the raw collection namespace. */
-  async raw(userId = this.userId): Promise<SteamCloudStorageNamespace> {
-    return await readRawCollectionsNamespace(this.rootPath, await this.resolveUserId(userId));
+  async raw(options: SteamUserOptions = {}): Promise<SteamCloudStorageNamespace> {
+    return await readRawCollectionsNamespace(
+      this.rootPath,
+      await this.resolveUserId(options.userId ?? this.userId),
+    );
   }
 
   /** Export active collections to portable JSON data. */
-  async export(userId = this.userId): Promise<ExportedSteamCollections> {
-    return exportCollections(await this.list(userId));
+  async export(options: SteamUserOptions = {}): Promise<ExportedSteamCollections> {
+    return exportCollections(await this.list(options));
   }
 
   /** Import portable collection data and write immediately. */
   async import(
     data: ExportedSteamCollections,
-    options: CollectionImportOptions & WriteOptions = {},
-    userId = this.userId,
+    options: SteamCollectionImportOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
       (namespace) => importCollectionsIntoNamespace(namespace, data, options),
       options,
-      userId,
     );
   }
 
   /** Create a collection and write immediately. */
   async create(
     input: CreateCollectionInput,
-    options: WriteOptions = {},
-    userId = this.userId,
+    options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
-    return await this.mutate(
-      (namespace) => createCollectionInNamespace(namespace, input),
-      options,
-      userId,
-    );
+    return await this.mutate((namespace) => createCollectionInNamespace(namespace, input), options);
   }
 
   /** Rename a collection and write immediately. */
   async rename(
     collectionRef: CollectionRef,
     name: string,
-    options: WriteOptions = {},
-    userId = this.userId,
+    options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
       (namespace) => renameCollectionInNamespace(namespace, collectionRef, name),
       options,
-      userId,
     );
   }
 
   /** Soft-delete a collection and write immediately. */
   async delete(
     collectionRef: CollectionRef,
-    options: WriteOptions = {},
-    userId = this.userId,
+    options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
       (namespace) => deleteCollectionInNamespace(namespace, collectionRef),
       options,
-      userId,
     );
   }
 
@@ -110,13 +106,11 @@ export class SteamCollectionsApi {
   async addApps(
     collectionRef: CollectionRef,
     appIds: SteamAppId[],
-    options: WriteOptions = {},
-    userId = this.userId,
+    options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
       (namespace) => addAppsToCollectionInNamespace(namespace, collectionRef, appIds),
       options,
-      userId,
     );
   }
 
@@ -124,56 +118,42 @@ export class SteamCollectionsApi {
   async removeApps(
     collectionRef: CollectionRef,
     appIds: SteamAppId[],
-    options: WriteOptions = {},
-    userId = this.userId,
+    options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
       (namespace) => removeAppsFromCollectionInNamespace(namespace, collectionRef, appIds),
       options,
-      userId,
     );
   }
 
   /** Run multiple edits in memory and write once at the end. */
-  async batch(
-    edit: BatchEdit,
-    options: WriteOptions = {},
-    userId = this.userId,
-  ): Promise<WriteResult> {
-    const editor = await this.edit(options, userId);
+  async batch(edit: BatchEdit, options: SteamWriteOptions = {}): Promise<WriteResult> {
+    const editor = await this.edit(options);
     await edit(editor);
     return await editor.commit();
   }
 
   /** Preview multiple edits without writing them. */
-  async preview(
-    edit: BatchEdit,
-    options: WriteOptions = {},
-    userId = this.userId,
-  ): Promise<CollectionEditPreview> {
-    const editor = await this.edit(options, userId);
+  async preview(edit: BatchEdit, options: SteamWriteOptions = {}): Promise<CollectionEditPreview> {
+    const editor = await this.edit(options);
     await edit(editor);
     return editor.preview();
   }
 
   /** Return a detailed dry-run diff without writing. */
-  async diff(
-    edit: BatchEdit,
-    options: WriteOptions = {},
-    userId = this.userId,
-  ): Promise<CollectionEditDiff> {
-    const editor = await this.edit(options, userId);
+  async diff(edit: BatchEdit, options: SteamWriteOptions = {}): Promise<CollectionEditDiff> {
+    const editor = await this.edit(options);
     await edit(editor);
     return editor.diff();
   }
 
   /** Start an explicit in-memory edit session. Compatible with `await using`. */
-  async edit(options: WriteOptions = {}, userId = this.userId): Promise<SteamCollectionEditor> {
-    const resolvedUserId = await this.resolveUserId(userId);
+  async edit(options: SteamWriteOptions = {}): Promise<SteamCollectionEditor> {
+    const resolvedUserId = await this.resolveUserId(options.userId ?? this.userId);
     return new SteamCollectionEditor(
       this.rootPath,
       resolvedUserId,
-      await this.raw(resolvedUserId),
+      await this.raw({ userId: resolvedUserId }),
       {
         backup: options.backup ?? this.backupOnWrite,
         guardSteamProcess: options.guardSteamProcess,
@@ -183,14 +163,13 @@ export class SteamCollectionsApi {
 
   private async mutate(
     update: (namespace: SteamCloudStorageNamespace) => SteamCloudStorageNamespace,
-    options: WriteOptions,
-    userId: SteamUserId | undefined,
+    options: SteamWriteOptions,
   ): Promise<WriteResult> {
-    const resolvedUserId = await this.resolveUserId(userId);
+    const resolvedUserId = await this.resolveUserId(options.userId ?? this.userId);
     return await writeRawCollectionsNamespace(
       this.rootPath,
       resolvedUserId,
-      update(await this.raw(resolvedUserId)),
+      update(await this.raw({ userId: resolvedUserId })),
       {
         backup: options.backup ?? this.backupOnWrite,
         guardSteamProcess: options.guardSteamProcess,

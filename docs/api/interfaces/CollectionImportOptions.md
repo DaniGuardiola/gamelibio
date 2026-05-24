@@ -8,6 +8,10 @@
 
 Collection import behavior options.
 
+## Extended by
+
+- [`SteamCollectionImportOptions`](SteamCollectionImportOptions.md)
+
 ## Properties
 
 ### mode?

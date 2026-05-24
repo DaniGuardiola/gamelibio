@@ -5,7 +5,13 @@ import {
   readScreenshotsForApp,
 } from "./media";
 import { resolveSteamUserId } from "./paths";
-import type { SteamAppId, SteamRecording, SteamScreenshot, SteamUserId } from "./types";
+import type {
+  SteamAppId,
+  SteamRecording,
+  SteamScreenshot,
+  SteamUserId,
+  SteamUserOptions,
+} from "./types";
 
 /** High-level read API for local Steam media. */
 export class SteamMediaApi {
@@ -15,29 +21,41 @@ export class SteamMediaApi {
   ) {}
 
   /** List screenshots across all apps for a user. */
-  async screenshots(userId = this.userId): Promise<SteamScreenshot[]> {
-    return await readScreenshots(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+  async screenshots(options: SteamUserOptions = {}): Promise<SteamScreenshot[]> {
+    return await readScreenshots(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),
+    );
   }
 
   /** List screenshots for one app and user. */
-  async screenshotsForApp(appId: SteamAppId, userId = this.userId): Promise<SteamScreenshot[]> {
+  async screenshotsForApp(
+    appId: SteamAppId,
+    options: SteamUserOptions = {},
+  ): Promise<SteamScreenshot[]> {
     return await readScreenshotsForApp(
       this.rootPath,
-      await resolveSteamUserId(this.rootPath, userId),
+      await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),
       appId,
     );
   }
 
   /** List game recordings across all apps for a user. */
-  async recordings(userId = this.userId): Promise<SteamRecording[]> {
-    return await readRecordings(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+  async recordings(options: SteamUserOptions = {}): Promise<SteamRecording[]> {
+    return await readRecordings(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),
+    );
   }
 
   /** List game recordings for one app and user. */
-  async recordingsForApp(appId: SteamAppId, userId = this.userId): Promise<SteamRecording[]> {
+  async recordingsForApp(
+    appId: SteamAppId,
+    options: SteamUserOptions = {},
+  ): Promise<SteamRecording[]> {
     return await readRecordingsForApp(
       this.rootPath,
-      await resolveSteamUserId(this.rootPath, userId),
+      await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),
       appId,
     );
   }

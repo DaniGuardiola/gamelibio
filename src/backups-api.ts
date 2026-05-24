@@ -6,7 +6,13 @@ import {
   restoreLatestCollectionBackup,
 } from "./backups";
 import { resolveSteamUserId } from "./paths";
-import type { BackupPruneOptions, SteamBackup, SteamUserId, WriteResult } from "./types";
+import type {
+  SteamBackup,
+  SteamBackupPruneOptions,
+  SteamUserId,
+  SteamUserOptions,
+  WriteResult,
+} from "./types";
 
 /** High-level API for collection backups. */
 export class SteamBackupsApi {
@@ -16,39 +22,46 @@ export class SteamBackupsApi {
   ) {}
 
   /** List collection backups for a user, newest first. */
-  async list(userId = this.userId): Promise<SteamBackup[]> {
-    return await listCollectionBackups(this.rootPath, await this.resolveUserId(userId));
+  async list(options: SteamUserOptions = {}): Promise<SteamBackup[]> {
+    return await listCollectionBackups(
+      this.rootPath,
+      await this.resolveUserId(options.userId ?? this.userId),
+    );
   }
 
   /** Preview collection backups that would be deleted by retention options. */
-  async previewPrune(
-    options: BackupPruneOptions = {},
-    userId = this.userId,
-  ): Promise<SteamBackup[]> {
+  async previewPrune(options: SteamBackupPruneOptions = {}): Promise<SteamBackup[]> {
     return await previewCollectionBackupPrune(
       this.rootPath,
-      await this.resolveUserId(userId),
+      await this.resolveUserId(options.userId ?? this.userId),
       options,
     );
   }
 
   /** Delete collection backups that match retention options. */
-  async prune(options: BackupPruneOptions = {}, userId = this.userId): Promise<SteamBackup[]> {
-    return await pruneCollectionBackups(this.rootPath, await this.resolveUserId(userId), options);
+  async prune(options: SteamBackupPruneOptions = {}): Promise<SteamBackup[]> {
+    return await pruneCollectionBackups(
+      this.rootPath,
+      await this.resolveUserId(options.userId ?? this.userId),
+      options,
+    );
   }
 
   /** Restore one collection backup. */
-  async restore(backupPath: string, userId = this.userId): Promise<WriteResult> {
+  async restore(backupPath: string, options: SteamUserOptions = {}): Promise<WriteResult> {
     return await restoreCollectionBackup(
       this.rootPath,
-      await this.resolveUserId(userId),
+      await this.resolveUserId(options.userId ?? this.userId),
       backupPath,
     );
   }
 
   /** Restore the newest collection backup. */
-  async restoreLatest(userId = this.userId): Promise<WriteResult> {
-    return await restoreLatestCollectionBackup(this.rootPath, await this.resolveUserId(userId));
+  async restoreLatest(options: SteamUserOptions = {}): Promise<WriteResult> {
+    return await restoreLatestCollectionBackup(
+      this.rootPath,
+      await this.resolveUserId(options.userId ?? this.userId),
+    );
   }
 
   private async resolveUserId(userId?: SteamUserId): Promise<SteamUserId> {

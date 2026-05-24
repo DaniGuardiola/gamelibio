@@ -142,15 +142,15 @@ Read known Steam accounts with metadata when available.
 
 ### resolveUserId()
 
-> **resolveUserId**(`userId?`): `Promise`\<`string`\>
+> **resolveUserId**(`options?`): `Promise`\<`string`\>
 
 Resolve a user id, or require an explicit id when multiple collection users exist.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -184,15 +184,15 @@ Read installed app manifests across all known library folders.
 
 ### readCollections()
 
-> **readCollections**(`userId?`): `Promise`\<[`SteamCollection`](../interfaces/SteamCollection.md)[]\>
+> **readCollections**(`options?`): `Promise`\<[`SteamCollection`](../interfaces/SteamCollection.md)[]\>
 
 Read clean collection objects for a user.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -202,15 +202,15 @@ Read clean collection objects for a user.
 
 ### rawCollections()
 
-> **rawCollections**(`userId?`): `Promise`\<[`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)\>
+> **rawCollections**(`options?`): `Promise`\<[`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)\>
 
 Read the raw collection cloudstorage namespace for advanced callers.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -220,7 +220,7 @@ Read the raw collection cloudstorage namespace for advanced callers.
 
 ### writeCollections()
 
-> **writeCollections**(`collections`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **writeCollections**(`collections`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Write clean collection objects back into the user's collection namespace.
 
@@ -232,11 +232,7 @@ Write clean collection objects back into the user's collection namespace.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -246,7 +242,7 @@ Write clean collection objects back into the user's collection namespace.
 
 ### writeRawCollections()
 
-> **writeRawCollections**(`namespace`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **writeRawCollections**(`namespace`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Write a raw collection namespace, with backup enabled by default.
 
@@ -258,11 +254,7 @@ Write a raw collection namespace, with backup enabled by default.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 

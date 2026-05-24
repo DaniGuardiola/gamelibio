@@ -5,6 +5,7 @@ import type {
   SteamAppId,
   SteamLibraryCacheEntry,
   SteamUserId,
+  SteamUserOptions,
 } from "./types";
 
 /** High-level read API for Steam's per-user library cache. */
@@ -15,24 +16,30 @@ export class SteamLibraryCacheApi {
   ) {}
 
   /** Read all per-app library cache entries for a user. */
-  async list(userId = this.userId): Promise<SteamLibraryCacheEntry[]> {
-    return await readLibraryCache(this.rootPath, await resolveSteamUserId(this.rootPath, userId));
+  async list(options: SteamUserOptions = {}): Promise<SteamLibraryCacheEntry[]> {
+    return await readLibraryCache(
+      this.rootPath,
+      await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),
+    );
   }
 
   /** Read one per-app library cache entry for a user. */
-  async app(appId: SteamAppId, userId = this.userId): Promise<SteamLibraryCacheEntry | undefined> {
+  async app(
+    appId: SteamAppId,
+    options: SteamUserOptions = {},
+  ): Promise<SteamLibraryCacheEntry | undefined> {
     return await readLibraryCacheApp(
       this.rootPath,
-      await resolveSteamUserId(this.rootPath, userId),
+      await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),
       appId,
     );
   }
 
   /** Read global achievement progress cache for a user. */
-  async achievementProgress(userId = this.userId): Promise<SteamAchievementProgress[]> {
+  async achievementProgress(options: SteamUserOptions = {}): Promise<SteamAchievementProgress[]> {
     return await readAchievementProgress(
       this.rootPath,
-      await resolveSteamUserId(this.rootPath, userId),
+      await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),
     );
   }
 }

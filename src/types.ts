@@ -54,6 +54,16 @@ export interface CollectionImportOptions {
   preserveIds?: boolean;
 }
 
+/** Options for importing collections through a SteamClient, including user selection. */
+export interface SteamCollectionImportOptions extends CollectionImportOptions, WriteOptions {
+  userId?: SteamUserId;
+}
+
+/** Options for SteamClient APIs that only need optional user selection. */
+export interface SteamUserOptions {
+  userId?: SteamUserId;
+}
+
 /** Value used to find a collection by key or id. */
 export type CollectionRef = string;
 
@@ -262,6 +272,9 @@ export interface WriteOptions {
   guardSteamProcess?: boolean;
 }
 
+/** Write behavior options for SteamClient APIs, including user selection. */
+export interface SteamWriteOptions extends WriteOptions, SteamUserOptions {}
+
 /** Result returned by write operations. */
 export interface WriteResult {
   path: string;
@@ -280,6 +293,9 @@ export interface BackupPruneOptions {
   keepLatest?: number;
   olderThan?: Date;
 }
+
+/** Backup retention options for SteamClient APIs, including user selection. */
+export interface SteamBackupPruneOptions extends BackupPruneOptions, SteamUserOptions {}
 
 /** Summary of collection changes between two in-memory states. */
 export interface CollectionEditPreview {

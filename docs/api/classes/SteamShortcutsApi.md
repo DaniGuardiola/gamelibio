@@ -36,15 +36,15 @@ High-level read API for non-Steam shortcuts.
 
 ### list()
 
-> **list**(`userId?`): `Promise`\<[`SteamShortcut`](../interfaces/SteamShortcut.md)[]\>
+> **list**(`options?`): `Promise`\<[`SteamShortcut`](../interfaces/SteamShortcut.md)[]\>
 
 List non-Steam shortcuts for a user.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -54,15 +54,15 @@ List non-Steam shortcuts for a user.
 
 ### raw()
 
-> **raw**(`userId?`): `Promise`\<[`BinaryVdfObject`](../interfaces/BinaryVdfObject.md)\>
+> **raw**(`options?`): `Promise`\<[`BinaryVdfObject`](../interfaces/BinaryVdfObject.md)\>
 
 Read the raw parsed shortcuts.vdf object.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -72,15 +72,15 @@ Read the raw parsed shortcuts.vdf object.
 
 ### listBackups()
 
-> **listBackups**(`userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+> **listBackups**(`options?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
 List shortcut backups for a user, newest first.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -90,7 +90,7 @@ List shortcut backups for a user, newest first.
 
 ### previewBackupPrune()
 
-> **previewBackupPrune**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+> **previewBackupPrune**(`options?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
 Preview shortcut backups that would be deleted by retention options.
 
@@ -98,11 +98,7 @@ Preview shortcut backups that would be deleted by retention options.
 
 ##### options?
 
-[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamBackupPruneOptions`](../interfaces/SteamBackupPruneOptions.md) = `{}`
 
 #### Returns
 
@@ -112,7 +108,7 @@ Preview shortcut backups that would be deleted by retention options.
 
 ### pruneBackups()
 
-> **pruneBackups**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+> **pruneBackups**(`options?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
 Delete shortcut backups that match retention options.
 
@@ -120,11 +116,7 @@ Delete shortcut backups that match retention options.
 
 ##### options?
 
-[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamBackupPruneOptions`](../interfaces/SteamBackupPruneOptions.md) = `{}`
 
 #### Returns
 
@@ -134,7 +126,7 @@ Delete shortcut backups that match retention options.
 
 ### restoreBackup()
 
-> **restoreBackup**(`backupPath`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **restoreBackup**(`backupPath`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Restore one shortcut backup.
 
@@ -144,9 +136,9 @@ Restore one shortcut backup.
 
 `string`
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -156,15 +148,15 @@ Restore one shortcut backup.
 
 ### restoreLatestBackup()
 
-> **restoreLatestBackup**(`userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **restoreLatestBackup**(`options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Restore the newest shortcut backup.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -174,7 +166,7 @@ Restore the newest shortcut backup.
 
 ### create()
 
-> **create**(`input`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **create**(`input`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Create a shortcut and write immediately.
 
@@ -186,11 +178,7 @@ Create a shortcut and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -200,7 +188,7 @@ Create a shortcut and write immediately.
 
 ### update()
 
-> **update**(`appId`, `patch`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **update**(`appId`, `patch`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Update a shortcut and write immediately.
 
@@ -216,11 +204,7 @@ Update a shortcut and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -230,7 +214,7 @@ Update a shortcut and write immediately.
 
 ### delete()
 
-> **delete**(`appId`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **delete**(`appId`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Delete a shortcut and write immediately.
 
@@ -242,11 +226,7 @@ Delete a shortcut and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -256,7 +236,7 @@ Delete a shortcut and write immediately.
 
 ### batch()
 
-> **batch**(`edit`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **batch**(`edit`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Run multiple edits in memory and write once at the end.
 
@@ -268,11 +248,7 @@ Run multiple edits in memory and write once at the end.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -282,7 +258,7 @@ Run multiple edits in memory and write once at the end.
 
 ### edit()
 
-> **edit**(`options?`, `userId?`): `Promise`\<[`SteamShortcutEditor`](SteamShortcutEditor.md)\>
+> **edit**(`options?`): `Promise`\<[`SteamShortcutEditor`](SteamShortcutEditor.md)\>
 
 Start an explicit in-memory edit session. Compatible with `await using`.
 
@@ -290,11 +266,7 @@ Start an explicit in-memory edit session. Compatible with `await using`.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 

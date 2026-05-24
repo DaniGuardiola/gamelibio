@@ -22,8 +22,9 @@ import type {
   SteamCollection,
   SteamLibraryFolder,
   SteamAccount,
+  SteamWriteOptions,
   SteamUserId,
-  WriteOptions,
+  SteamUserOptions,
   WriteResult,
 } from "./types";
 
@@ -80,8 +81,8 @@ export class SteamClient {
   }
 
   /** Resolve a user id, or require an explicit id when multiple collection users exist. */
-  async resolveUserId(userId = this.userId): Promise<SteamUserId> {
-    return await resolveSteamUserId(this.rootPath, userId);
+  async resolveUserId(options: SteamUserOptions = {}): Promise<SteamUserId> {
+    return await resolveSteamUserId(this.rootPath, options.userId ?? this.userId);
   }
 
   /** Read Steam library folders from steamapps/libraryfolders.vdf. */
@@ -95,22 +96,21 @@ export class SteamClient {
   }
 
   /** Read clean collection objects for a user. */
-  async readCollections(userId = this.userId): Promise<SteamCollection[]> {
-    return await readCollections(this.rootPath, await this.resolveUserId(userId));
+  async readCollections(options: SteamUserOptions = {}): Promise<SteamCollection[]> {
+    return await readCollections(this.rootPath, await this.resolveUserId(options));
   }
 
   /** Read the raw collection cloudstorage namespace for advanced callers. */
-  async rawCollections(userId = this.userId): Promise<SteamCloudStorageNamespace> {
-    return await readRawCollectionsNamespace(this.rootPath, await this.resolveUserId(userId));
+  async rawCollections(options: SteamUserOptions = {}): Promise<SteamCloudStorageNamespace> {
+    return await readRawCollectionsNamespace(this.rootPath, await this.resolveUserId(options));
   }
 
   /** Write clean collection objects back into the user's collection namespace. */
   async writeCollections(
     collections: SteamCollection[],
-    options: WriteOptions = {},
-    userId = this.userId,
+    options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
-    return await writeCollections(this.rootPath, await this.resolveUserId(userId), collections, {
+    return await writeCollections(this.rootPath, await this.resolveUserId(options), collections, {
       backup: options.backup ?? this.backupOnWrite,
       guardSteamProcess: options.guardSteamProcess,
     });
@@ -119,12 +119,11 @@ export class SteamClient {
   /** Write a raw collection namespace, with backup enabled by default. */
   async writeRawCollections(
     namespace: SteamCloudStorageNamespace,
-    options: WriteOptions = {},
-    userId = this.userId,
+    options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await writeRawCollectionsNamespace(
       this.rootPath,
-      await this.resolveUserId(userId),
+      await this.resolveUserId(options),
       namespace,
       {
         backup: options.backup ?? this.backupOnWrite,

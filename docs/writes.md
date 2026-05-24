@@ -15,7 +15,12 @@ if (await isSteamRunning()) {
 Disable the guard only when another safety layer is responsible for process state:
 
 ```ts
-await steam.collections.create({ name: "Co-op", appIds: [111111] }, { guardSteamProcess: false });
+await steam.collections.create(
+  { name: "Co-op", appIds: [111111] },
+  {
+    guardSteamProcess: false,
+  },
+);
 ```
 
 The same guard applies to non-Steam shortcut writes.

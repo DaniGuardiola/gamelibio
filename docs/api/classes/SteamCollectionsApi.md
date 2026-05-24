@@ -36,15 +36,15 @@ High-level collection API. Methods write immediately unless used inside batch/ed
 
 ### list()
 
-> **list**(`userId?`): `Promise`\<[`SteamCollection`](../interfaces/SteamCollection.md)[]\>
+> **list**(`options?`): `Promise`\<[`SteamCollection`](../interfaces/SteamCollection.md)[]\>
 
 Read clean collection objects.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -54,15 +54,15 @@ Read clean collection objects.
 
 ### raw()
 
-> **raw**(`userId?`): `Promise`\<[`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)\>
+> **raw**(`options?`): `Promise`\<[`SteamCloudStorageNamespace`](../type-aliases/SteamCloudStorageNamespace.md)\>
 
 Read the raw collection namespace.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -72,15 +72,15 @@ Read the raw collection namespace.
 
 ### export()
 
-> **export**(`userId?`): `Promise`\<[`ExportedSteamCollections`](../interfaces/ExportedSteamCollections.md)\>
+> **export**(`options?`): `Promise`\<[`ExportedSteamCollections`](../interfaces/ExportedSteamCollections.md)\>
 
 Export active collections to portable JSON data.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -90,7 +90,7 @@ Export active collections to portable JSON data.
 
 ### import()
 
-> **import**(`data`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **import**(`data`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Import portable collection data and write immediately.
 
@@ -102,11 +102,7 @@ Import portable collection data and write immediately.
 
 ##### options?
 
-[`CollectionImportOptions`](../interfaces/CollectionImportOptions.md) & [`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamCollectionImportOptions`](../interfaces/SteamCollectionImportOptions.md) = `{}`
 
 #### Returns
 
@@ -116,7 +112,7 @@ Import portable collection data and write immediately.
 
 ### create()
 
-> **create**(`input`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **create**(`input`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Create a collection and write immediately.
 
@@ -128,11 +124,7 @@ Create a collection and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -142,7 +134,7 @@ Create a collection and write immediately.
 
 ### rename()
 
-> **rename**(`collectionRef`, `name`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **rename**(`collectionRef`, `name`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Rename a collection and write immediately.
 
@@ -158,11 +150,7 @@ Rename a collection and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -172,7 +160,7 @@ Rename a collection and write immediately.
 
 ### delete()
 
-> **delete**(`collectionRef`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **delete**(`collectionRef`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Soft-delete a collection and write immediately.
 
@@ -184,11 +172,7 @@ Soft-delete a collection and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -198,7 +182,7 @@ Soft-delete a collection and write immediately.
 
 ### addApps()
 
-> **addApps**(`collectionRef`, `appIds`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **addApps**(`collectionRef`, `appIds`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Add apps to a collection and write immediately.
 
@@ -214,11 +198,7 @@ Add apps to a collection and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -228,7 +208,7 @@ Add apps to a collection and write immediately.
 
 ### removeApps()
 
-> **removeApps**(`collectionRef`, `appIds`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **removeApps**(`collectionRef`, `appIds`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Remove apps from a collection and write immediately.
 
@@ -244,11 +224,7 @@ Remove apps from a collection and write immediately.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -258,7 +234,7 @@ Remove apps from a collection and write immediately.
 
 ### batch()
 
-> **batch**(`edit`, `options?`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **batch**(`edit`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Run multiple edits in memory and write once at the end.
 
@@ -270,11 +246,7 @@ Run multiple edits in memory and write once at the end.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -284,7 +256,7 @@ Run multiple edits in memory and write once at the end.
 
 ### preview()
 
-> **preview**(`edit`, `options?`, `userId?`): `Promise`\<[`CollectionEditPreview`](../interfaces/CollectionEditPreview.md)\>
+> **preview**(`edit`, `options?`): `Promise`\<[`CollectionEditPreview`](../interfaces/CollectionEditPreview.md)\>
 
 Preview multiple edits without writing them.
 
@@ -296,11 +268,7 @@ Preview multiple edits without writing them.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -310,7 +278,7 @@ Preview multiple edits without writing them.
 
 ### diff()
 
-> **diff**(`edit`, `options?`, `userId?`): `Promise`\<[`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)\>
+> **diff**(`edit`, `options?`): `Promise`\<[`CollectionEditDiff`](../interfaces/CollectionEditDiff.md)\>
 
 Return a detailed dry-run diff without writing.
 
@@ -322,11 +290,7 @@ Return a detailed dry-run diff without writing.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -336,7 +300,7 @@ Return a detailed dry-run diff without writing.
 
 ### edit()
 
-> **edit**(`options?`, `userId?`): `Promise`\<[`SteamCollectionEditor`](SteamCollectionEditor.md)\>
+> **edit**(`options?`): `Promise`\<[`SteamCollectionEditor`](SteamCollectionEditor.md)\>
 
 Start an explicit in-memory edit session. Compatible with `await using`.
 
@@ -344,11 +308,7 @@ Start an explicit in-memory edit session. Compatible with `await using`.
 
 ##### options?
 
-[`WriteOptions`](../interfaces/WriteOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamWriteOptions`](../interfaces/SteamWriteOptions.md) = `{}`
 
 #### Returns
 

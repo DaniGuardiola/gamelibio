@@ -8,6 +8,10 @@
 
 Backup retention options.
 
+## Extended by
+
+- [`SteamBackupPruneOptions`](SteamBackupPruneOptions.md)
+
 ## Properties
 
 ### keepLatest?

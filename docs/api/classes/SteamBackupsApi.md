@@ -32,15 +32,15 @@ High-level API for collection backups.
 
 ### list()
 
-> **list**(`userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+> **list**(`options?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
 List collection backups for a user, newest first.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -50,7 +50,7 @@ List collection backups for a user, newest first.
 
 ### previewPrune()
 
-> **previewPrune**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+> **previewPrune**(`options?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
 Preview collection backups that would be deleted by retention options.
 
@@ -58,11 +58,7 @@ Preview collection backups that would be deleted by retention options.
 
 ##### options?
 
-[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamBackupPruneOptions`](../interfaces/SteamBackupPruneOptions.md) = `{}`
 
 #### Returns
 
@@ -72,7 +68,7 @@ Preview collection backups that would be deleted by retention options.
 
 ### prune()
 
-> **prune**(`options?`, `userId?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
+> **prune**(`options?`): `Promise`\<[`SteamBackup`](../interfaces/SteamBackup.md)[]\>
 
 Delete collection backups that match retention options.
 
@@ -80,11 +76,7 @@ Delete collection backups that match retention options.
 
 ##### options?
 
-[`BackupPruneOptions`](../interfaces/BackupPruneOptions.md) = `{}`
-
-##### userId?
-
-`string` \| `undefined`
+[`SteamBackupPruneOptions`](../interfaces/SteamBackupPruneOptions.md) = `{}`
 
 #### Returns
 
@@ -94,7 +86,7 @@ Delete collection backups that match retention options.
 
 ### restore()
 
-> **restore**(`backupPath`, `userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **restore**(`backupPath`, `options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Restore one collection backup.
 
@@ -104,9 +96,9 @@ Restore one collection backup.
 
 `string`
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
@@ -116,15 +108,15 @@ Restore one collection backup.
 
 ### restoreLatest()
 
-> **restoreLatest**(`userId?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
+> **restoreLatest**(`options?`): `Promise`\<[`WriteResult`](../interfaces/WriteResult.md)\>
 
 Restore the newest collection backup.
 
 #### Parameters
 
-##### userId?
+##### options?
 
-`string` \| `undefined`
+[`SteamUserOptions`](../interfaces/SteamUserOptions.md) = `{}`
 
 #### Returns
 
