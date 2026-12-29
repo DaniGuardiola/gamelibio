@@ -1,15 +1,23 @@
+import { realpath } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { SteamDataNotFoundError } from "./errors";
-import { pathExists } from "./fs";
-import { getLibraryFoldersPath, getUserDataPath } from "./paths";
-import type { SteamDiscoveryOptions } from "./types";
+import { SteamDataNotFoundError } from "./errors.ts";
+import { pathExists } from "./fs.ts";
+import { getLibraryFoldersPath, getUserDataPath } from "./paths.ts";
+import type { SteamDiscoveryOptions } from "./types.ts";
 
 /** Return likely Steam root paths for the current machine. */
-export function getDefaultSteamRootCandidates(homeDirectory = os.homedir()): string[] {
+export function getDefaultSteamRootCandidates(
+  homeDirectory: string = os.homedir(),
+): string[] {
   const candidates = [
     path.join(homeDirectory, ".steam", "steam"),
     path.join(homeDirectory, ".local", "share", "Steam"),
+    path.join(
+      homeDirectory,
+      ".var/app/com.valvesoftware.Steam/.local/share/Steam",
+    ),
+    path.join(homeDirectory, "snap/steam/common/.local/share/Steam"),
     path.join(homeDirectory, "Library", "Application Support", "Steam"),
     "/Applications/Steam.app/Contents/MacOS",
     "/mnt/c/Program Files (x86)/Steam",
@@ -21,22 +29,31 @@ export function getDefaultSteamRootCandidates(homeDirectory = os.homedir()): str
   return Array.from(new Set(candidates));
 }
 
-/** Find Steam roots that look usable for library/userdata reads. */
-export async function findSteamRoots(options: SteamDiscoveryOptions = {}): Promise<string[]> {
+/**
+ * Find Steam roots that look usable for library/userdata reads.
+ * Candidates that lead to the same directory, such as symlinks, count once.
+ */
+export async function findSteamRoots(
+  options: SteamDiscoveryOptions = {},
+): Promise<string[]> {
   const candidates = options.candidates ?? getDefaultSteamRootCandidates();
-  const roots: string[] = [];
+  const rootsByRealPath = new Map<string, string>();
 
   for (const candidate of candidates) {
-    if (await isSteamRoot(candidate)) {
-      roots.push(candidate);
+    if (!(await isSteamRoot(candidate))) continue;
+    const realPath = await realpath(candidate);
+    if (!rootsByRealPath.has(realPath)) {
+      rootsByRealPath.set(realPath, candidate);
     }
   }
 
-  return Array.from(new Set(roots));
+  return Array.from(rootsByRealPath.values());
 }
 
 /** Find one Steam root, or throw if none/multiple are found. */
-export async function findSteamRoot(options: SteamDiscoveryOptions = {}): Promise<string> {
+export async function findSteamRoot(
+  options: SteamDiscoveryOptions = {},
+): Promise<string> {
   const roots = await findSteamRoots(options);
 
   if (roots.length === 1 && roots[0]) return roots[0];
@@ -46,7 +63,9 @@ export async function findSteamRoot(options: SteamDiscoveryOptions = {}): Promis
     );
   }
 
-  throw new SteamDataNotFoundError("No Steam root found. Pass rootPath explicitly.");
+  throw new SteamDataNotFoundError(
+    "No Steam root found. Pass rootPath explicitly.",
+  );
 }
 
 async function isSteamRoot(candidate: string): Promise<boolean> {

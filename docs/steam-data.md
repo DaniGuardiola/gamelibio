@@ -1,126 +1,40 @@
-# Steam data notes
+# Steam data
+
+What each part of gamelibio reads and writes. `<root>` is the Steam folder and `<user>` is a folder in `userdata`, which is what `userId` means everywhere.
+
+| API                                                | Files                                                               | Writes |
+| -------------------------------------------------- | ------------------------------------------------------------------- | ------ |
+| `steam.libraryFolders()`                           | `<root>/steamapps/libraryfolders.vdf`                               |        |
+| `steam.installedApps()`                            | `<library>/steamapps/appmanifest_<app>.acf`                         |        |
+| `steam.accounts()`                                 | `<root>/config/loginusers.vdf` and the folders in `<root>/userdata` |        |
+| `steam.collections`                                | `<user>/config/cloudstorage/cloud-storage-namespace-1.json`         | yes    |
+| `steam.shortcuts`                                  | `<user>/config/shortcuts.vdf`                                       | yes    |
+| `steam.libraryCache.list()`, `app()`               | `<user>/config/librarycache/<app>.json`                             |        |
+| `steam.libraryCache.achievementProgress()`         | `<user>/config/librarycache/achievement_progress.json`              |        |
+| `steam.media.screenshots()`, `screenshotsForApp()` | `<user>/760/remote/<app>/screenshots` and its `thumbnails`          |        |
+| `steam.media.recordings()`, `recordingsForApp()`   | `<user>/gamerecordings/timelines` and `<user>/gamerecordings/video` |        |
+| `steam.artwork`                                    | `<root>/appcache/librarycache/<app>`                                |        |
+
+Backups are next to the file they copy, with the time in the name: `shortcuts.vdf.2026-05-06T09-00-00-508Z.bak`. Only the users that could read the file can read them. Files with other names are never listed or deleted.
 
 ## Library folders
 
-Read from:
-
-```text
-<steam-root>/steamapps/libraryfolders.vdf
-```
-
-The API returns typed folders:
-
-- `path`: usable local path, normalized for WSL when possible.
-- `steamPath`: original Steam path from the VDF.
-- `apps`: app id to size map from Steam.
-- `raw`: original parsed VDF object.
-
-## Installed apps
-
-Read from:
-
-```text
-<library-path>/steamapps/appmanifest_<appid>.acf
-```
-
-The API returns app id, name, install dir, size, timestamps, manifest path, library path, and raw manifest data.
-
-## Artwork
-
-Read from:
-
-```text
-<steam-root>/appcache/librarycache/<app-id>/
-```
-
-The API returns local paths for cached header, capsule, hero, hero blur, logo, and custom image files.
-
-## Screenshots
-
-Read from:
-
-```text
-<steam-root>/userdata/<user-id>/760/remote/<app-id>/screenshots/
-<steam-root>/userdata/<user-id>/760/remote/<app-id>/screenshots/thumbnails/
-```
-
-The API returns screenshot paths, thumbnail paths when present, app ids, file names, and timestamps parsed from Steam's screenshot file names.
-
-## Recordings
-
-Read from:
-
-```text
-<steam-root>/userdata/<user-id>/gamerecordings/timelines/
-<steam-root>/userdata/<user-id>/gamerecordings/video/
-```
-
-The API returns timeline paths, matching video directories when found, chunk paths, app ids, recording timestamps, and raw timeline JSON.
-
-## Library cache metadata
-
-Read from:
-
-```text
-<steam-root>/userdata/<user-id>/config/librarycache/<appid>.json
-<steam-root>/userdata/<user-id>/config/librarycache/achievement_progress.json
-```
-
-The API returns per-app achievement cache data, global achievement progress rows, and raw cache entries.
-
-## Non-Steam shortcuts
-
-Read from:
-
-```text
-<steam-root>/userdata/<user-id>/config/shortcuts.vdf
-```
-
-The API returns app id, app name, executable, start directory, launch options, tags, Steam overlay/config flags, last played time, and raw shortcut data.
-
-Shortcut writes use the same file, with backups and Steam process guards enabled by default.
+`path` is the folder to use, and `steamPath` is what Steam wrote. They only differ on WSL, where `D:\SteamLibrary` becomes `/mnt/d/SteamLibrary` if Steam's own folder is on the same drive.
 
 ## Collections
 
-Modern Steam collections are read from:
+The file is a JSON array of `[key, entry]` pairs. Collections have keys like `user-collections.<id>`, and other keys are left alone.
 
-```text
-<steam-root>/userdata/<user-id>/config/cloudstorage/cloud-storage-namespace-1.json
-```
+- Deleting a collection only marks it as deleted, like Steam does. `list()` returns those too, with `isDeleted: true`.
+- Steam has two lists for each collection: added apps (`appIds`) and removed apps (`removedAppIds`).
+- Dynamic collections have a `filterSpec`. Steam applies those filters, so the apps that match aren't in `appIds`.
 
-Collection entries use keys like:
+## Shortcuts
 
-```text
-user-collections.<id>
-```
+`shortcuts.vdf` is binary. gamelibio reads the field types Steam uses in this file (objects, strings and 32-bit integers) and throws if it finds another one.
 
-The API exposes:
+App ids of shortcuts are signed 32-bit integers in the file, usually negative. Other places, like artwork file names, use the same id unsigned: `appId >>> 0`. Methods accept both, and collections use the unsigned one.
 
-- `id`
-- `name`
-- `appIds`
-- `removedAppIds`
-- `isDeleted`
-- `key`
-- `timestamp`
-- `version`
-- `raw`
+## Text VDF
 
-## Accounts
-
-Account metadata is read from:
-
-```text
-<steam-root>/config/loginusers.vdf
-```
-
-The local `userdata` id is derived from SteamID64 when login metadata is available.
-
-## Current assumptions
-
-- Steam is closed while writing.
-- `rootPath` can be explicit or discovered from common install locations.
-- Collection storage uses the modern cloudstorage JSON file.
-- Library cache storage uses per-user JSON files.
-- VDF values are represented as strings, matching Steam files.
-- `shortcuts.vdf` is binary VDF.
+`parseVdf` returns every value as a string. It doesn't support conditions such as `[$WIN32]`, and throws if it finds one.

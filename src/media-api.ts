@@ -3,15 +3,15 @@ import {
   readRecordingsForApp,
   readScreenshots,
   readScreenshotsForApp,
-} from "./media";
-import { resolveSteamUserId } from "./paths";
+} from "./media.ts";
+import { resolveSteamUserId } from "./paths.ts";
 import type {
   SteamAppId,
   SteamRecording,
   SteamScreenshot,
   SteamUserId,
   SteamUserOptions,
-} from "./types";
+} from "./types.ts";
 
 /** High-level read API for local Steam media. */
 export class SteamMediaApi {
@@ -21,7 +21,9 @@ export class SteamMediaApi {
   ) {}
 
   /** List screenshots across all apps for a user. */
-  async screenshots(options: SteamUserOptions = {}): Promise<SteamScreenshot[]> {
+  async screenshots(
+    options: SteamUserOptions = {},
+  ): Promise<SteamScreenshot[]> {
     return await readScreenshots(
       this.rootPath,
       await resolveSteamUserId(this.rootPath, options.userId ?? this.userId),

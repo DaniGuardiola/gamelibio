@@ -1,0 +1,24 @@
+name: 🐛 Report a bug
+description: Something doesn't work as it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can I reproduce it?
+      description: A small code example. If you paste contents of Steam's files, take out account names and ids.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Of gamelibio, Node.js or Bun, and your operating system. Also how you installed Steam (for example, Flatpak).
+    validations:
+      required: true

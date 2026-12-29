@@ -1,8 +1,12 @@
 import path from "node:path";
-import { pathExists, readTextFile } from "./fs";
-import { getCollectionsPath, listSteamUserIds } from "./paths";
-import type { SteamAccount, SteamUserId, VdfObject } from "./types";
-import { asVdfObject, parseVdf } from "./vdf";
+import { pathExists, readTextFile } from "./fs.ts";
+import {
+  getCollectionsPath,
+  isSteamUserId,
+  listSteamUserIds,
+} from "./paths.ts";
+import type { SteamAccount, SteamUserId, VdfObject } from "./types.ts";
+import { asVdfObject, parseVdf } from "./vdf.ts";
 
 const STEAM_ID64_BASE = 76561197960265728n;
 
@@ -22,7 +26,9 @@ export function userIdToSteamId64(userId: SteamUserId): string {
 }
 
 /** Read known Steam accounts by combining userdata folders with loginusers.vdf metadata. */
-export async function readSteamAccounts(rootPath: string): Promise<SteamAccount[]> {
+export async function readSteamAccounts(
+  rootPath: string,
+): Promise<SteamAccount[]> {
   const userIds = await listSteamUserIds(rootPath);
   const loginUsers = await readLoginUsers(rootPath);
 
@@ -39,6 +45,7 @@ export async function readSteamAccounts(rootPath: string): Promise<SteamAccount[
 
   for (const [steamId64, raw] of Object.entries(loginUsers)) {
     const userId = steamId64ToUserId(steamId64);
+    if (!isSteamUserId(userId)) continue;
     const existing = accountsByUserId.get(userId);
 
     accountsByUserId.set(userId, {
@@ -48,7 +55,8 @@ export async function readSteamAccounts(rootPath: string): Promise<SteamAccount[
       personaName: stringValue(raw.PersonaName),
       mostRecent: raw.MostRecent === "1",
       hasCollections:
-        existing?.hasCollections ?? (await pathExists(getCollectionsPath(rootPath, userId))),
+        existing?.hasCollections ??
+        (await pathExists(getCollectionsPath(rootPath, userId))),
       raw,
     });
   }
@@ -70,7 +78,9 @@ export function parseLoginUsers(root: VdfObject): Record<string, VdfObject> {
   );
 }
 
-async function readLoginUsers(rootPath: string): Promise<Record<string, VdfObject>> {
+async function readLoginUsers(
+  rootPath: string,
+): Promise<Record<string, VdfObject>> {
   const loginUsersPath = getLoginUsersPath(rootPath);
   if (!(await pathExists(loginUsersPath))) return {};
   return parseLoginUsers(parseVdf(await readTextFile(loginUsersPath)));

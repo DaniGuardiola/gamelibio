@@ -1,5 +1,5 @@
-import { readArtwork, readArtworkForApp } from "./artwork";
-import type { SteamAppId, SteamArtworkPaths } from "./types";
+import { readArtwork, readArtworkForApp } from "./artwork.ts";
+import type { SteamAppId, SteamArtworkPaths } from "./types.ts";
 
 /** High-level read API for Steam's cached app artwork paths. */
 export class SteamArtworkApi {

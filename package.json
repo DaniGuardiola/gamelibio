@@ -1,10 +1,20 @@
 {
   "name": "gamelibio",
-  "version": "0.0.3",
-  "description": "Async TypeScript APIs for local Steam library data.",
+  "version": "0.1.0",
+  "description": "Read and edit your local Steam library from TypeScript.",
+  "keywords": [
+    "steam",
+    "steamdeck",
+    "library",
+    "collections",
+    "shortcuts",
+    "vdf"
+  ],
   "homepage": "https://github.com/DaniGuardiola/gamelibio#readme",
-  "bugs": {
-    "url": "https://github.com/DaniGuardiola/gamelibio/issues"
+  "bugs": "https://github.com/DaniGuardiola/gamelibio/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaniGuardiola/gamelibio.git"
   },
   "license": "MIT",
   "author": {
@@ -12,16 +22,8 @@
     "email": "github.contact@alias.dio.la",
     "url": "https://dio.la/"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/DaniGuardiola/gamelibio.git"
-  },
-  "files": [
-    "dist"
-  ],
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "exports": {
     "./package.json": "./package.json",
     ".": {
@@ -33,32 +35,26 @@
       "default": "./dist/steam.js"
     }
   },
-  "publishConfig": {
-    "access": "public"
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
   },
   "scripts": {
-    "build": "bun run clean && bun build src/index.ts src/steam.ts --outdir dist --target bun --format esm && tsc -p tsconfig.build.json",
-    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
-    "docs:api": "typedoc",
-    "fmt": "oxfmt .",
-    "fmt:check": "oxfmt . --check",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint --fix .",
-    "release": "bun run build && changeset publish",
-    "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check:package": "scripts/check-package.sh",
+    "prepack": "bun run build"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.0",
-    "@tsconfig/strictest": "^2.0.8",
-    "@types/bun": "latest",
-    "bun-types": "^1.3.13",
-    "oxfmt": "^0.48.0",
-    "oxlint": "^1.63.0",
-    "oxlint-tsgolint": "^0.22.1",
-    "typedoc": "^0.28.19",
-    "typedoc-plugin-markdown": "^4.11.0",
-    "typescript": "^6.0.3"
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@changesets/cli": "^3.2.0",
+    "@types/bun": "^1.5.0",
+    "publint": "^0.3.25",
+    "typescript": "^7.1.2"
   },
-  "packageManager": "bun@1.3.13"
+  "packageManager": "bun@1.5.0"
 }
