@@ -29,6 +29,7 @@
   Each skipped entry is reported as a process warning. Pass `onSkipped` to `SteamClient`, or to the function, to handle them yourself. Shortcuts that can't be read stay in the file when you write.
   
   Shortcuts without some fields, such as `IsHidden`, are no longer an error. They get the default value. Field names now match in any case, because some files have `appname` instead of `AppName`.
+- **Breaking:** `discover()` also finds Steam when it was installed with Flatpak or Snap. If there is another installation too, or a folder left from one, it throws. Pass `rootPath` or `candidates` to choose.
 - **Breaking:** Changing a deleted collection throws, instead of having no visible effect. `create()` can reuse its id.
 - **Breaking:** `prune()` throws if `keepLatest` isn't a whole number from 0, or if `olderThan` isn't a valid date. `NaN` deleted every backup.
 - **Breaking:** Writing shortcuts throws if the file has text that isn't valid UTF-8, or repeated entries. They were changed or lost. Updating or deleting also throws if several shortcuts have the same id.
@@ -37,8 +38,7 @@
 
 - Stop when a file can't be read. An error of the disk was taken for a missing file, which was then replaced without a backup.
 - Import into the live collection when there is a deleted one with the same name. Importing with `"merge"` also keeps the apps removed by hand.
-- Save the app ids of shortcuts in collections as unsigned numbers, like Steam does.
-- Find Steam when it was installed with Flatpak or Snap.
+- Save the app ids of shortcuts in collections as unsigned numbers, like Steam does. Adding ids that aren't whole 32-bit numbers throws, instead of ignoring them.
 - Make backups safer:
   
   - If making a backup fails halfway, for example because the disk is full, it doesn't leave an incomplete one that would be restored later.

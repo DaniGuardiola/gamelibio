@@ -214,7 +214,8 @@ export function selectBackupsToPrune(
     return [];
   }
 
-  const keepLatest = options.keepLatest ?? 0;
+  // Not "??", because null is what JSON makes of NaN, and would delete everything.
+  const { keepLatest = 0 } = options;
   if (!Number.isInteger(keepLatest) || keepLatest < 0) {
     throw new RangeError(`Invalid keepLatest: ${keepLatest}`);
   }

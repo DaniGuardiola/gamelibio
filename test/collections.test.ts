@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { diffCollectionChanges } from "../src/collection-session.ts";
 import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -235,6 +236,12 @@ describe("collection edits", () => {
       { id: "a", name: "B", isDeleted: false },
     ]);
     expect(created).toHaveLength(1);
+    expect(diffCollectionChanges(deleted, created)).toMatchObject({
+      created: [{ id: "a", name: "B" }],
+      deleted: [],
+      renamed: [],
+      appChanges: [],
+    });
   });
 
   test("never changes entries that aren't collections", () => {
@@ -323,6 +330,41 @@ describe("collection import and export", () => {
     expect(parseCollections(next)).toMatchObject([
       { id: "a", appIds: [111111], isDeleted: false },
     ]);
+  });
+
+  test("matches every collection by name before matching by id", () => {
+    const next = importCollectionsIntoNamespace(
+      createCollectionInNamespace([], {
+        id: "a",
+        name: "Old",
+        filterSpec: { search: "old" },
+      }),
+      {
+        version: 1,
+        collections: [
+          { id: "a", name: "New", appIds: [111111] },
+          { id: "b", name: "Old", appIds: [222222] },
+        ],
+      },
+      { preserveIds: true },
+    );
+
+    expect(parseCollections(next)).toMatchObject([
+      { id: "uc-new", name: "New", appIds: [111111] },
+      { id: "a", name: "Old", appIds: [222222], filterSpec: { search: "old" } },
+    ]);
+  });
+
+  test("can update a collection with ids that are out of range", () => {
+    const namespace = createCollectionInNamespace([], { id: "a", name: "A" });
+    const next = importCollectionsIntoNamespace(namespace, {
+      version: 1,
+      collections: [{ name: "A", appIds: [2 ** 40, 111111] }],
+    });
+    const removed = removeAppsFromCollectionInNamespace(next, "a", [2 ** 40]);
+
+    expect(parseCollections(next)[0]!.appIds).toEqual([2 ** 40, 111111]);
+    expect(parseCollections(removed)[0]!.appIds).toEqual([111111]);
   });
 
   test("doesn't overwrite a collection it just imported", () => {

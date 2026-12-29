@@ -109,7 +109,7 @@ await steam.shortcuts.pruneBackups({ keepLatest: 10 });
 ## Good to know
 
 - This is an early version. Its tests run on Linux, macOS and Windows with made-up Steam folders, not with a real installation or on WSL. Keep the backups until you've seen your changes in Steam.
-- Files are replaced in one step, so a crash doesn't leave them half written. If a file can't be read, or has text that would be lost, writes throw and change nothing. Writes from the same process wait for each other. Writes from different processes don't.
+- Files are replaced in one step, so a crash doesn't leave them half written. If a file can't be read, writes throw and change nothing. Writes from the same process wait for each other. Writes from different processes don't.
 - The check for a running Steam looks at the process list. If it can't read it, it assumes that Steam is closed. To skip the check, pass `{ guardSteamProcess: false }` to a write.
 - Writes throw if the file, or one of the user's folders in `userdata`, is a link. It could lead to the files of another user.
 - Damaged app manifests, shortcuts and achievement files are skipped, with a process warning for each one. To handle them yourself, pass `onSkipped` to `SteamClient`. A damaged collection isn't skipped: `collections.list()` throws.

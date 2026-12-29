@@ -87,7 +87,7 @@ await steam.collections.import(data, { mode: "replace" });
 
 Imported collections with the same name become one. If two of them have different filters, `import` throws and writes nothing. A collection without filters keeps the ones it had with `"merge"`, and loses them with `"replace"`.
 
-An export has the apps of a normal collection or the filters of a dynamic one. It doesn't have the apps you removed by hand from a dynamic collection. Importing keeps those with `"merge"`, except for the ones in the export, and clears them with `"replace"`.
+An export has the apps of each collection, and the filters of dynamic ones. For those, it doesn't have the apps that match the filters, or the ones you removed by hand. Importing keeps those with `"merge"`, except for the ones in the export, and clears them with `"replace"`.
 
 ### steam.backups
 

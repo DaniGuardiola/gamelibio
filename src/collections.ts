@@ -218,8 +218,8 @@ export function applyCollections(
       ...value,
       id: collection.id,
       name: collection.name,
-      added: collection.appIds.map(toUnsigned),
-      removed: collection.removedAppIds.map(toUnsigned),
+      added: unique(collection.appIds.map(toUnsigned)),
+      removed: unique(collection.removedAppIds.map(toUnsigned)),
       // Objects made for 0.0.3 don't have the property, and must not remove the filters.
       ...("filterSpec" in collection && { filterSpec: collection.filterSpec }),
     });
@@ -260,17 +260,24 @@ export function importCollectionsIntoNamespace(
   const current = parseCollections(namespace).filter(
     (collection) => !collection.isDeleted,
   );
-  let next = namespace;
+  const inputs = mergeByName(data.collections);
+  const matches = new Map<ExportedSteamCollection, SteamCollection>();
+  // Each one is only matched once, so an import can't undo part of itself. Names go first.
+  const matchBy = (field: "name" | "id") => {
+    for (const input of inputs) {
+      const index = current.findIndex((item) => item[field] === input[field]);
+      if (matches.has(input) || index === -1) continue;
+      matches.set(input, current.splice(index, 1)[0]!);
+    }
+  };
+  matchBy("name");
+  if (options.preserveIds) matchBy("id");
 
-  for (const input of mergeByName(data.collections)) {
+  let next = namespace;
+  for (const input of inputs) {
     const { id, name, appIds, filterSpec } = input;
-    const importId = options.preserveIds === true ? id : undefined;
-    const match =
-      current.find((collection) => collection.name === name) ??
-      current.find((collection) => collection.id === importId);
+    const match = matches.get(input);
     if (match) {
-      // Each one is only matched once, so an import can't undo part of itself.
-      current.splice(current.indexOf(match), 1);
       next = updateCollectionValue(next, match.key, (value) => ({
         ...value,
         name,
@@ -280,9 +287,9 @@ export function importCollectionsIntoNamespace(
         ...((replace || filterSpec) && { filterSpec }),
       }));
     } else {
-      const isUsed = importId !== undefined && isLive(next, importId);
+      const canKeepId = options.preserveIds && id && !isLive(next, id);
       next = createCollectionInNamespace(next, {
-        id: isUsed ? undefined : importId,
+        id: canKeepId ? id : undefined,
         name,
         appIds,
         filterSpec,
@@ -306,7 +313,10 @@ function mergeByName(
   for (const collection of collections) {
     const name = normalizeCollectionName(collection.name);
     const previous = byName.get(name) ?? { ...collection, appIds: [] };
-    const appIds = unique([...previous.appIds, ...toAppIds(collection.appIds)]);
+    const appIds = unique([
+      ...previous.appIds,
+      ...numberArray(collection.appIds).map(toUnsigned),
+    ]);
     const filterSpec = previous.filterSpec ?? collection.filterSpec;
     if (
       collection.filterSpec &&
@@ -388,7 +398,7 @@ export function addAppsToCollectionInNamespace(
   const added = toAppIds(appIds);
   return updateCollectionValue(namespace, collectionRef, (value) => ({
     ...value,
-    added: unique([...numberArray(value.added), ...added]),
+    added: unique([...numberArray(value.added).map(toUnsigned), ...added]),
     removed: withoutApps(value.removed, added),
   }));
 }
@@ -399,11 +409,15 @@ export function removeAppsFromCollectionInNamespace(
   collectionRef: CollectionRef,
   appIds: SteamAppId[],
 ): SteamCloudStorageNamespace {
-  const removed = toAppIds(appIds);
+  // Not checked, so that wrong ids can be removed too.
+  const removed = appIds.map(toUnsigned);
   return updateCollectionValue(namespace, collectionRef, (value) => ({
     ...value,
     added: withoutApps(value.added, removed),
-    removed: unique([...numberArray(value.removed), ...removed]),
+    removed: unique([
+      ...numberArray(value.removed).map(toUnsigned),
+      ...removed,
+    ]),
   }));
 }
 

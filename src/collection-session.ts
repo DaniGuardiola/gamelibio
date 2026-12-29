@@ -138,8 +138,14 @@ function previewCollectionChanges(
   before: SteamCollection[],
   after: SteamCollection[],
 ): CollectionEditPreview {
+  const liveKeys = new Set(
+    after.filter((item) => !item.isDeleted).map((item) => item.key),
+  );
+  // Without the ones that were deleted and created again.
   const beforeByKey = new Map(
-    before.map((collection) => [collection.key, collection]),
+    before
+      .filter((item) => !item.isDeleted || !liveKeys.has(item.key))
+      .map((collection) => [collection.key, collection]),
   );
   const created = after.filter(
     (collection) => !beforeByKey.has(collection.key),

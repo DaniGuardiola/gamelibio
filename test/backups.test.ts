@@ -493,7 +493,7 @@ describe("backup pruning", () => {
   });
 
   test("rejects values that would delete too much or nothing", () => {
-    for (const keepLatest of [Number.NaN, -1, 1.5]) {
+    for (const keepLatest of [Number.NaN, -1, 1.5, null as never]) {
       expect(() => selectBackupsToPrune([], { keepLatest })).toThrow(
         RangeError,
       );
