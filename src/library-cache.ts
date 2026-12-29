@@ -1,21 +1,31 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { SteamDataParseError } from "./errors";
-import { pathExists } from "./fs";
-import { getAchievementProgressPath, getLibraryCacheAppPath, getLibraryCachePath } from "./paths";
+import { SteamDataParseError } from "./errors.ts";
+import { pathExists } from "./fs.ts";
+import {
+  getAchievementProgressPath,
+  getLibraryCacheAppPath,
+  getLibraryCachePath,
+} from "./paths.ts";
+import { reportUnreadable } from "./skipped.ts";
 import type {
   SteamAchievementProgress,
   SteamAppId,
   SteamCachedAchievement,
   SteamLibraryCacheEntry,
   SteamLibraryCacheNamespace,
+  SteamReadOptions,
   SteamUserId,
-} from "./types";
+} from "./types.ts";
 
-/** Read all per-app library cache entries for a user. */
+/**
+ * Read all per-app library cache entries for a user.
+ * Entries that can't be read are skipped and reported.
+ */
 export async function readLibraryCache(
   rootPath: string,
   userId: SteamUserId,
+  options: SteamReadOptions = {},
 ): Promise<SteamLibraryCacheEntry[]> {
   const cachePath = getLibraryCachePath(rootPath, userId);
   if (!(await pathExists(cachePath))) return [];
@@ -26,9 +36,18 @@ export async function readLibraryCache(
     .map((entry) => Number(path.basename(entry.name, ".json")))
     .sort((left, right) => left - right);
 
-  return (
-    await Promise.all(appIds.map((appId) => readLibraryCacheApp(rootPath, userId, appId)))
-  ).filter((entry): entry is SteamLibraryCacheEntry => entry !== undefined);
+  const cache = await Promise.all(
+    appIds.map(async (appId) => {
+      try {
+        return await readLibraryCacheApp(rootPath, userId, appId);
+      } catch (error) {
+        const filePath = getLibraryCacheAppPath(rootPath, userId, appId);
+        reportUnreadable(`Skipped ${filePath}`, error, options);
+        return undefined;
+      }
+    }),
+  );
+  return cache.filter((entry) => entry !== undefined);
 }
 
 /** Read one per-app library cache entry for a user. Missing files return undefined. */
@@ -39,7 +58,11 @@ export async function readLibraryCacheApp(
 ): Promise<SteamLibraryCacheEntry | undefined> {
   const cachePath = getLibraryCacheAppPath(rootPath, userId, appId);
   if (!(await pathExists(cachePath))) return undefined;
-  return parseLibraryCacheApp(appId, cachePath, await readFile(cachePath, "utf8"));
+  return parseLibraryCacheApp(
+    appId,
+    cachePath,
+    await readFile(cachePath, "utf8"),
+  );
 }
 
 /** Read global achievement progress cache for a user. */
@@ -70,7 +93,9 @@ export function parseLibraryCacheApp(
 }
 
 /** Parse global achievement progress JSON. */
-export function parseAchievementProgress(contents: string): SteamAchievementProgress[] {
+export function parseAchievementProgress(
+  contents: string,
+): SteamAchievementProgress[] {
   const raw = parseJsonObject(contents, "achievement progress cache");
   const mapCache = raw.mapCache;
   if (!Array.isArray(mapCache)) return [];
@@ -108,7 +133,8 @@ export function parseAchievementProgress(contents: string): SteamAchievementProg
 
 function parseCacheNamespace(contents: string): SteamLibraryCacheNamespace {
   const value = parseJson(contents, "library cache");
-  if (!Array.isArray(value)) throw new SteamDataParseError("Expected library cache to be an array");
+  if (!Array.isArray(value))
+    throw new SteamDataParseError("Expected library cache to be an array");
   return value as SteamLibraryCacheNamespace;
 }
 
@@ -150,9 +176,13 @@ function readAchievementList(value: unknown): SteamCachedAchievement[] {
   });
 }
 
-function parseJsonObject(contents: string, label: string): Record<string, unknown> {
+function parseJsonObject(
+  contents: string,
+  label: string,
+): Record<string, unknown> {
   const value = parseJson(contents, label);
-  if (!isRecord(value)) throw new SteamDataParseError(`Expected ${label} to be an object`);
+  if (!isRecord(value))
+    throw new SteamDataParseError(`Expected ${label} to be an object`);
   return value;
 }
 
@@ -160,36 +190,59 @@ function parseJson(contents: string, label: string): unknown {
   try {
     return JSON.parse(contents);
   } catch (error) {
-    throw new SteamDataParseError(`Failed to parse ${label}: ${(error as Error).message}`);
+    throw new SteamDataParseError(
+      `Failed to parse ${label}: ${(error as Error).message}`,
+    );
   }
 }
 
-function getString(object: Record<string, unknown>, key: string, fallback: string): string {
+function getString(
+  object: Record<string, unknown>,
+  key: string,
+  fallback: string,
+): string {
   const value = object[key];
   return typeof value === "string" ? value : fallback;
 }
 
-function getOptionalString(object: Record<string, unknown>, key: string): string | undefined {
+function getOptionalString(
+  object: Record<string, unknown>,
+  key: string,
+): string | undefined {
   const value = object[key];
   return typeof value === "string" && value.length > 0 ? value : undefined;
 }
 
-function getNumber(object: Record<string, unknown>, key: string, fallback: number): number {
+function getNumber(
+  object: Record<string, unknown>,
+  key: string,
+  fallback: number,
+): number {
   const value = object[key];
   return typeof value === "number" ? value : fallback;
 }
 
-function getOptionalNumber(object: Record<string, unknown>, key: string): number | undefined {
+function getOptionalNumber(
+  object: Record<string, unknown>,
+  key: string,
+): number | undefined {
   const value = object[key];
   return typeof value === "number" ? value : undefined;
 }
 
-function getBoolean(object: Record<string, unknown>, key: string, fallback: boolean): boolean {
+function getBoolean(
+  object: Record<string, unknown>,
+  key: string,
+  fallback: boolean,
+): boolean {
   const value = object[key];
   return typeof value === "boolean" ? value : fallback;
 }
 
-function getOptionalBoolean(object: Record<string, unknown>, key: string): boolean | undefined {
+function getOptionalBoolean(
+  object: Record<string, unknown>,
+  key: string,
+): boolean | undefined {
   const value = object[key];
   return typeof value === "boolean" ? value : undefined;
 }

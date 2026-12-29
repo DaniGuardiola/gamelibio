@@ -1,13 +1,16 @@
 import path from "node:path";
 
-export function normalizeSteamPath(steamPath: string, rootPath: string): string {
+export function normalizeSteamPath(
+  steamPath: string,
+  rootPath: string,
+): string {
   if (!isWindowsAbsolutePath(steamPath)) return steamPath;
 
   const rootDrive = windowsDriveFromMountedPath(rootPath);
   const steamDrive = steamPath.slice(0, 1).toLowerCase();
 
   if (rootDrive && rootDrive === steamDrive) {
-    return path.join(
+    return path.posix.join(
       `/mnt/${steamDrive}`,
       ...steamPath
         .slice(3)

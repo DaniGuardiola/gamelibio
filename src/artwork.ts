@@ -1,11 +1,13 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
-import { listFiles, pathExists } from "./fs";
-import { getArtworkCacheAppPath, getArtworkCachePath } from "./paths";
-import type { SteamAppId, SteamArtworkPaths } from "./types";
+import { listFiles, pathExists } from "./fs.ts";
+import { getArtworkCacheAppPath, getArtworkCachePath } from "./paths.ts";
+import type { SteamAppId, SteamArtworkPaths } from "./types.ts";
 
 /** Read cached artwork paths for all apps with appcache/librarycache entries. */
-export async function readArtwork(rootPath: string): Promise<SteamArtworkPaths[]> {
+export async function readArtwork(
+  rootPath: string,
+): Promise<SteamArtworkPaths[]> {
   const cachePath = getArtworkCachePath(rootPath);
   if (!(await pathExists(cachePath))) return [];
 
@@ -15,7 +17,9 @@ export async function readArtwork(rootPath: string): Promise<SteamArtworkPaths[]
     .map((entry) => Number(entry.name))
     .sort((left, right) => left - right);
 
-  return await Promise.all(appIds.map((appId) => readArtworkForApp(rootPath, appId)));
+  return await Promise.all(
+    appIds.map((appId) => readArtworkForApp(rootPath, appId)),
+  );
 }
 
 /** Read cached artwork paths for one app. Missing directories return an empty shape. */
@@ -34,7 +38,9 @@ export function parseArtworkPaths(
   directoryPath: string,
   files: string[],
 ): SteamArtworkPaths {
-  const byName = new Map(files.map((filePath) => [path.basename(filePath), filePath]));
+  const byName = new Map(
+    files.map((filePath) => [path.basename(filePath), filePath]),
+  );
   const known = new Set([
     "header.jpg",
     "library_header.jpg",
@@ -53,7 +59,9 @@ export function parseArtworkPaths(
     hero: byName.get("library_hero.jpg"),
     heroBlur: byName.get("library_hero_blur.jpg"),
     logo: byName.get("logo.png"),
-    customImages: files.filter((filePath) => !known.has(path.basename(filePath))),
+    customImages: files.filter(
+      (filePath) => !known.has(path.basename(filePath)),
+    ),
     files,
   };
 }

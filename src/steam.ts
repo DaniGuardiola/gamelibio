@@ -3,7 +3,7 @@ export {
   SteamDataNotFoundError,
   SteamDataParseError,
   SteamRunningError,
-} from "./errors";
+} from "./errors.ts";
 export {
   listCollectionBackups,
   listShortcutBackups,
@@ -17,17 +17,21 @@ export {
   restoreLatestShortcutBackup,
   restoreShortcutBackup,
   selectBackupsToPrune,
-} from "./backups";
-export { SteamBackupsApi } from "./backups-api";
-export { parseArtworkPaths, readArtwork, readArtworkForApp } from "./artwork";
-export { SteamArtworkApi } from "./artwork-api";
+} from "./backups.ts";
+export { SteamBackupsApi } from "./backups-api.ts";
+export {
+  parseArtworkPaths,
+  readArtwork,
+  readArtworkForApp,
+} from "./artwork.ts";
+export { SteamArtworkApi } from "./artwork-api.ts";
 export {
   getLoginUsersPath,
   parseLoginUsers,
   readSteamAccounts,
   steamId64ToUserId,
   userIdToSteamId64,
-} from "./accounts";
+} from "./accounts.ts";
 export {
   addAppsToCollectionInNamespace,
   applyCollections,
@@ -43,25 +47,32 @@ export {
   renameCollectionInNamespace,
   writeCollections,
   writeRawCollectionsNamespace,
-} from "./collections";
-export { diffCollectionChanges, SteamCollectionEditor } from "./collection-session";
-export { SteamCollectionsApi } from "./collections-api";
-export { findSteamRoot, findSteamRoots, getDefaultSteamRootCandidates } from "./discovery";
-export type { BatchEdit } from "./collections-api";
+} from "./collections.ts";
+export {
+  diffCollectionChanges,
+  SteamCollectionEditor,
+} from "./collection-session.ts";
+export { SteamCollectionsApi } from "./collections-api.ts";
+export {
+  findSteamRoot,
+  findSteamRoots,
+  getDefaultSteamRootCandidates,
+} from "./discovery.ts";
+export type { BatchEdit } from "./collections-api.ts";
 export {
   parseAchievementProgress,
   parseLibraryCacheApp,
   readAchievementProgress,
   readLibraryCache,
   readLibraryCacheApp,
-} from "./library-cache";
-export { SteamLibraryCacheApi } from "./library-cache-api";
+} from "./library-cache.ts";
+export { SteamLibraryCacheApi } from "./library-cache-api.ts";
 export {
   parseLibraryFolders,
   readAppManifest,
   readInstalledApps,
   readLibraryFolders,
-} from "./library-folders";
+} from "./library-folders.ts";
 export {
   parseSteamRecordingTimelineName,
   parseSteamRecordingVideoName,
@@ -70,9 +81,9 @@ export {
   readRecordingsForApp,
   readScreenshots,
   readScreenshotsForApp,
-} from "./media";
-export { SteamMediaApi } from "./media-api";
-export { parseBinaryVdf, stringifyBinaryVdf } from "./binary-vdf";
+} from "./media.ts";
+export { SteamMediaApi } from "./media-api.ts";
+export { parseBinaryVdf, stringifyBinaryVdf } from "./binary-vdf.ts";
 export {
   createShortcut,
   createShortcutAppId,
@@ -84,11 +95,11 @@ export {
   stringifyShortcuts,
   updateShortcut,
   writeShortcuts,
-} from "./shortcuts";
-export { SteamShortcutEditor } from "./shortcut-session";
-export { SteamShortcutsApi } from "./shortcuts-api";
-export type { ShortcutBatchEdit } from "./shortcuts-api";
-export { assertSteamClosed, isSteamRunning } from "./process";
+} from "./shortcuts.ts";
+export { SteamShortcutEditor } from "./shortcut-session.ts";
+export { SteamShortcutsApi } from "./shortcuts-api.ts";
+export type { ShortcutBatchEdit } from "./shortcuts-api.ts";
+export { assertSteamClosed, isSteamRunning } from "./process.ts";
 export {
   getCollectionsPath,
   getAchievementProgressPath,
@@ -107,9 +118,9 @@ export {
   getScreenshotThumbnailsPath,
   listSteamUserIds,
   resolveSteamUserId,
-} from "./paths";
-export { SteamClient } from "./steam-client";
-export { asVdfObject, parseVdf, stringifyVdf } from "./vdf";
+} from "./paths.ts";
+export { SteamClient } from "./steam-client.ts";
+export { asVdfObject, parseVdf, stringifyVdf } from "./vdf.ts";
 export type {
   InstalledSteamApp,
   BackupPruneOptions,
@@ -120,6 +131,7 @@ export type {
   CollectionImportOptions,
   CreateCollectionInput,
   CreateShortcutInput,
+  DeepReadonly,
   ExportedSteamCollection,
   ExportedSteamCollections,
   SteamAppId,
@@ -141,6 +153,7 @@ export type {
   SteamLibraryCacheSection,
   SteamLibraryFolder,
   SteamRawCollectionEntry,
+  SteamReadOptions,
   SteamRecording,
   SteamShortcut,
   SteamScreenshot,
@@ -153,4 +166,4 @@ export type {
   VdfValue,
   WriteOptions,
   WriteResult,
-} from "./types";
+} from "./types.ts";

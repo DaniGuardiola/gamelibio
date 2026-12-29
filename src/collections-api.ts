@@ -8,10 +8,10 @@ import {
   readRawCollectionsNamespace,
   removeAppsFromCollectionInNamespace,
   renameCollectionInNamespace,
-  writeRawCollectionsNamespace,
-} from "./collections";
-import { SteamCollectionEditor } from "./collection-session";
-import { resolveSteamUserId } from "./paths";
+  updateCollectionsFile,
+} from "./collections.ts";
+import { SteamCollectionEditor } from "./collection-session.ts";
+import { resolveSteamUserId } from "./paths.ts";
 import type {
   CollectionEditDiff,
   CollectionEditPreview,
@@ -26,10 +26,12 @@ import type {
   SteamUserOptions,
   SteamWriteOptions,
   WriteResult,
-} from "./types";
+} from "./types.ts";
 
 /** Callback used by collection batch edits. */
-export type BatchEdit = (collections: SteamCollectionEditor) => void | Promise<void>;
+export type BatchEdit = (
+  collections: SteamCollectionEditor,
+) => void | Promise<void>;
 
 /** High-level collection API. Methods write immediately unless used inside batch/edit. */
 export class SteamCollectionsApi {
@@ -48,7 +50,9 @@ export class SteamCollectionsApi {
   }
 
   /** Read the raw collection namespace. */
-  async raw(options: SteamUserOptions = {}): Promise<SteamCloudStorageNamespace> {
+  async raw(
+    options: SteamUserOptions = {},
+  ): Promise<SteamCloudStorageNamespace> {
     return await readRawCollectionsNamespace(
       this.rootPath,
       await this.resolveUserId(options.userId ?? this.userId),
@@ -56,7 +60,9 @@ export class SteamCollectionsApi {
   }
 
   /** Export active collections to portable JSON data. */
-  async export(options: SteamUserOptions = {}): Promise<ExportedSteamCollections> {
+  async export(
+    options: SteamUserOptions = {},
+  ): Promise<ExportedSteamCollections> {
     return exportCollections(await this.list(options));
   }
 
@@ -76,7 +82,10 @@ export class SteamCollectionsApi {
     input: CreateCollectionInput,
     options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
-    return await this.mutate((namespace) => createCollectionInNamespace(namespace, input), options);
+    return await this.mutate(
+      (namespace) => createCollectionInNamespace(namespace, input),
+      options,
+    );
   }
 
   /** Rename a collection and write immediately. */
@@ -86,7 +95,8 @@ export class SteamCollectionsApi {
     options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
-      (namespace) => renameCollectionInNamespace(namespace, collectionRef, name),
+      (namespace) =>
+        renameCollectionInNamespace(namespace, collectionRef, name),
       options,
     );
   }
@@ -109,7 +119,8 @@ export class SteamCollectionsApi {
     options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
-      (namespace) => addAppsToCollectionInNamespace(namespace, collectionRef, appIds),
+      (namespace) =>
+        addAppsToCollectionInNamespace(namespace, collectionRef, appIds),
       options,
     );
   }
@@ -121,35 +132,47 @@ export class SteamCollectionsApi {
     options: SteamWriteOptions = {},
   ): Promise<WriteResult> {
     return await this.mutate(
-      (namespace) => removeAppsFromCollectionInNamespace(namespace, collectionRef, appIds),
+      (namespace) =>
+        removeAppsFromCollectionInNamespace(namespace, collectionRef, appIds),
       options,
     );
   }
 
   /** Run multiple edits in memory and write once at the end. */
-  async batch(edit: BatchEdit, options: SteamWriteOptions = {}): Promise<WriteResult> {
+  async batch(
+    edit: BatchEdit,
+    options: SteamWriteOptions = {},
+  ): Promise<WriteResult> {
     const editor = await this.edit(options);
     await edit(editor);
     return await editor.commit();
   }
 
   /** Preview multiple edits without writing them. */
-  async preview(edit: BatchEdit, options: SteamWriteOptions = {}): Promise<CollectionEditPreview> {
+  async preview(
+    edit: BatchEdit,
+    options: SteamWriteOptions = {},
+  ): Promise<CollectionEditPreview> {
     const editor = await this.edit(options);
     await edit(editor);
     return editor.preview();
   }
 
   /** Return a detailed dry-run diff without writing. */
-  async diff(edit: BatchEdit, options: SteamWriteOptions = {}): Promise<CollectionEditDiff> {
+  async diff(
+    edit: BatchEdit,
+    options: SteamWriteOptions = {},
+  ): Promise<CollectionEditDiff> {
     const editor = await this.edit(options);
     await edit(editor);
     return editor.diff();
   }
 
-  /** Start an explicit in-memory edit session. Compatible with `await using`. */
+  /** Start an explicit in-memory edit session. Only `commit()` writes it. */
   async edit(options: SteamWriteOptions = {}): Promise<SteamCollectionEditor> {
-    const resolvedUserId = await this.resolveUserId(options.userId ?? this.userId);
+    const resolvedUserId = await this.resolveUserId(
+      options.userId ?? this.userId,
+    );
     return new SteamCollectionEditor(
       this.rootPath,
       resolvedUserId,
@@ -162,14 +185,15 @@ export class SteamCollectionsApi {
   }
 
   private async mutate(
-    update: (namespace: SteamCloudStorageNamespace) => SteamCloudStorageNamespace,
+    update: (
+      namespace: SteamCloudStorageNamespace,
+    ) => SteamCloudStorageNamespace,
     options: SteamWriteOptions,
   ): Promise<WriteResult> {
-    const resolvedUserId = await this.resolveUserId(options.userId ?? this.userId);
-    return await writeRawCollectionsNamespace(
+    return await updateCollectionsFile(
       this.rootPath,
-      resolvedUserId,
-      update(await this.raw({ userId: resolvedUserId })),
+      await this.resolveUserId(options.userId ?? this.userId),
+      update,
       {
         backup: options.backup ?? this.backupOnWrite,
         guardSteamProcess: options.guardSteamProcess,

@@ -1,17 +1,24 @@
-import { createShortcut, deleteShortcut, updateShortcut, writeShortcuts } from "./shortcuts";
+import { getShortcutsPath } from "./paths.ts";
+import {
+  createShortcut,
+  deleteShortcut,
+  updateShortcut,
+  updateShortcutsFile,
+} from "./shortcuts.ts";
+import { StagedEdits } from "./staged-edits.ts";
 import type {
   CreateShortcutInput,
+  DeepReadonly,
   SteamShortcut,
   SteamUserId,
   UpdateShortcutInput,
   WriteOptions,
   WriteResult,
-} from "./types";
+} from "./types.ts";
 
 /** In-memory shortcut editor. Changes are written only when commit is called. */
 export class SteamShortcutEditor {
-  private shortcutsValue: SteamShortcut[];
-  private committed = false;
+  private readonly staged: StagedEdits<SteamShortcut[]>;
 
   constructor(
     private readonly rootPath: string,
@@ -19,46 +26,43 @@ export class SteamShortcutEditor {
     shortcuts: SteamShortcut[],
     private readonly writeOptions: WriteOptions = {},
   ) {
-    this.shortcutsValue = structuredClone(shortcuts);
+    this.staged = new StagedEdits(shortcuts);
   }
 
-  /** Return current in-memory shortcuts. */
-  shortcuts(): SteamShortcut[] {
-    return this.shortcutsValue;
+  /** Return current in-memory shortcuts, frozen. */
+  shortcuts(): DeepReadonly<SteamShortcut[]> {
+    return this.staged.current;
   }
 
   /** Create a shortcut in memory. */
   create(input: CreateShortcutInput): this {
-    this.shortcutsValue = createShortcut(this.shortcutsValue, input);
+    const shortcut = structuredClone(input);
+    this.staged.add((shortcuts) => createShortcut(shortcuts, shortcut));
     return this;
   }
 
   /** Update a shortcut in memory by app id. */
   update(appId: number, patch: UpdateShortcutInput): this {
-    this.shortcutsValue = updateShortcut(this.shortcutsValue, appId, patch);
+    const changes = structuredClone(patch);
+    this.staged.add((shortcuts) => updateShortcut(shortcuts, appId, changes));
     return this;
   }
 
   /** Delete a shortcut in memory by app id. */
   delete(appId: number): this {
-    this.shortcutsValue = deleteShortcut(this.shortcutsValue, appId);
+    this.staged.add((shortcuts) => deleteShortcut(shortcuts, appId));
     return this;
   }
 
-  /** Write current in-memory shortcuts to disk. */
+  /** Write the staged changes to disk. Without changes, nothing is written. */
   async commit(options: WriteOptions = {}): Promise<WriteResult> {
-    const result = await writeShortcuts(this.rootPath, this.userId, this.shortcutsValue, {
-      ...this.writeOptions,
-      ...options,
-    });
-    this.committed = true;
-    return result;
-  }
-
-  /** Commit automatically when used with `await using`. */
-  async [Symbol.asyncDispose](): Promise<void> {
-    if (!this.committed) {
-      await this.commit();
-    }
+    return await this.staged.commit(
+      getShortcutsPath(this.rootPath, this.userId),
+      (update) =>
+        updateShortcutsFile(this.rootPath, this.userId, update, {
+          ...this.writeOptions,
+          ...options,
+        }),
+    );
   }
 }

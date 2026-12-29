@@ -1,5 +1,5 @@
-import { SteamDataParseError } from "./errors";
-import type { VdfObject, VdfValue } from "./types";
+import { SteamDataParseError } from "./errors.ts";
+import type { VdfObject, VdfValue } from "./types.ts";
 
 type Token =
   | { type: "string"; value: string; line: number; column: number }
@@ -15,48 +15,31 @@ export function parseVdf(input: string): VdfObject {
     return tokens[index++];
   }
 
-  function peek(): Token | undefined {
-    return tokens[index];
-  }
-
-  function parseObject(): VdfObject {
+  function parseObject(opening?: Token): VdfObject {
     const object: VdfObject = {};
 
-    while (index < tokens.length) {
+    while (true) {
       const key = next();
-      if (!key) break;
-      if (key.type === "close") break;
+      if (!key) {
+        if (opening) throw parseError('Missing "}" for the "{"', opening);
+        return object;
+      }
+      if (key.type === "close" && opening) return object;
       if (key.type !== "string") {
         throw parseError("Expected VDF key", key);
       }
 
       const value = next();
-      if (!value) {
-        throw parseError(`Expected value for key "${key.value}"`, key);
+      if (!value || value.type === "close") {
+        throw parseError(`Expected value for key "${key.value}"`, value ?? key);
       }
 
-      if (value.type === "string") {
-        object[key.value] = value.value;
-        continue;
-      }
-
-      if (value.type === "open") {
-        object[key.value] = parseObject();
-        continue;
-      }
-
-      throw parseError(`Expected value for key "${key.value}"`, value);
+      object[key.value] =
+        value.type === "string" ? value.value : parseObject(value);
     }
-
-    return object;
   }
 
-  const root = parseObject();
-  const extra = peek();
-  if (extra) {
-    throw parseError("Unexpected token after VDF root", extra);
-  }
-  return root;
+  return parseObject();
 }
 
 /** Serialize a nested object as Valve Data Format text. */
@@ -130,11 +113,23 @@ function tokenize(input: string): Token[] {
     }
 
     if (char === '"') {
-      tokens.push(readQuotedString(input, () => ({ index, line, column }), advance));
+      tokens.push(
+        readQuotedString(input, () => ({ index, line, column }), advance),
+      );
       continue;
     }
 
-    throw new SteamDataParseError(`Unexpected VDF character "${char}" at ${line}:${column}`);
+    if (char === "[") {
+      throw new SteamDataParseError(
+        `VDF conditions are not supported at ${line}:${column}`,
+      );
+    }
+
+    const token: Token = { type: "string", value: "", line, column };
+    while (index < input.length && !/[\s"{}]/.test(input[index]!)) {
+      token.value += advance();
+    }
+    tokens.push(token);
   }
 
   return tokens;
@@ -156,13 +151,15 @@ function readQuotedString(
     }
     if (char === "\\") {
       const escaped = advance();
-      value += escaped === "n" ? "\n" : escaped;
+      value += { n: "\n", t: "\t" }[escaped] ?? escaped;
       continue;
     }
     value += char;
   }
 
-  throw new SteamDataParseError(`Unterminated VDF string at ${start.line}:${start.column}`);
+  throw new SteamDataParseError(
+    `Unterminated VDF string at ${start.line}:${start.column}`,
+  );
 }
 
 function parseError(message: string, token: Token): SteamDataParseError {
@@ -170,6 +167,8 @@ function parseError(message: string, token: Token): SteamDataParseError {
 }
 
 /** Narrow a VDF value to an object. */
-export function asVdfObject(value: VdfValue | undefined): VdfObject | undefined {
+export function asVdfObject(
+  value: VdfValue | undefined,
+): VdfObject | undefined {
   return value && typeof value === "object" ? value : undefined;
 }

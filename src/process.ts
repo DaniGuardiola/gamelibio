@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
+import path from "node:path";
 import { promisify } from "node:util";
-import { SteamRunningError } from "./errors";
+import { SteamRunningError } from "./errors.ts";
 
 const execFileAsync = promisify(execFile);
 
@@ -34,7 +35,11 @@ async function isSteamRunningFromPs(): Promise<boolean> {
 
 async function isSteamRunningFromTasklist(): Promise<boolean> {
   try {
-    const { stdout } = await execFileAsync("tasklist.exe", ["/NH", "/FO", "CSV"]);
+    const { stdout } = await execFileAsync("tasklist.exe", [
+      "/NH",
+      "/FO",
+      "CSV",
+    ]);
     return tasklistOutputHasSteam(stdout);
   } catch {
     return false;
@@ -44,13 +49,15 @@ async function isSteamRunningFromTasklist(): Promise<boolean> {
 export function psOutputHasSteam(output: string): boolean {
   return output
     .split(/\r?\n/)
-    .map((name) => name.trim().toLowerCase())
-    .some((name) => name === "steam" || name === "steam.exe");
+    .map((command) => path.posix.basename(command.trim()).toLowerCase())
+    .some((name) => ["steam", "steam.exe", "steam_osx"].includes(name));
 }
 
 export function tasklistOutputHasSteam(output: string): boolean {
   return output
     .split(/\r?\n/)
     .map((line) => line.trim().toLowerCase())
-    .some((line) => line.startsWith('"steam.exe"') || line.startsWith("steam.exe"));
+    .some(
+      (line) => line.startsWith('"steam.exe"') || line.startsWith("steam.exe"),
+    );
 }
