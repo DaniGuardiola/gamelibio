@@ -409,8 +409,8 @@ export function removeAppsFromCollectionInNamespace(
   collectionRef: CollectionRef,
   appIds: SteamAppId[],
 ): SteamCloudStorageNamespace {
-  // Not checked, so that wrong ids can be removed too.
-  const removed = appIds.map(toUnsigned);
+  // Without the check for 32 bits, so that wrong ids can be removed too.
+  const removed = numberArray(appIds).map(toUnsigned);
   return updateCollectionValue(namespace, collectionRef, (value) => ({
     ...value,
     added: withoutApps(value.added, removed),

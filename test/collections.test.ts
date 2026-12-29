@@ -361,10 +361,16 @@ describe("collection import and export", () => {
       version: 1,
       collections: [{ name: "A", appIds: [2 ** 40, 111111] }],
     });
-    const removed = removeAppsFromCollectionInNamespace(next, "a", [2 ** 40]);
+    const removed = removeAppsFromCollectionInNamespace(next, "a", [
+      2 ** 40,
+      Number.NaN,
+    ]);
 
     expect(parseCollections(next)[0]!.appIds).toEqual([2 ** 40, 111111]);
-    expect(parseCollections(removed)[0]!.appIds).toEqual([111111]);
+    expect(parseCollections(removed)).toMatchObject([
+      { appIds: [111111], removedAppIds: [2 ** 40] },
+    ]);
+    expect(JSON.stringify(removed)).not.toContain("null");
   });
 
   test("doesn't overwrite a collection it just imported", () => {
